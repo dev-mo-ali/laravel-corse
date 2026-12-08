@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laravel Multilingual Setup · Laravel Course</title>
-<meta name="description" content="Translate a Laravel app: UI language files, three database designs for translated content, admin forms, search and fallback.">
+<meta name="description" content="Localize a Laravel 11+ app end to end: language files, helpers, plurals, locale middleware, saved preferences, RTL, dates and numbers, validation, translated database content and tests.">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
 <style type="text/tailwindcss">
 @theme {
@@ -40,6 +40,12 @@
   .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
   .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
   .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+  .flow { @apply my-5 grid gap-2 sm:grid-cols-5; }
+  .flow > div { @apply rounded-xl border border-stone-200 bg-white p-3 text-sm dark:border-stone-800 dark:bg-stone-900; }
+  .flow > div > b { @apply block text-stone-900 dark:text-white; }
+  .flow > div > span { @apply mt-1 block text-xs text-stone-500 dark:text-stone-400; }
+  .toc { @apply my-6 grid gap-x-6 gap-y-1 rounded-xl border border-stone-200 bg-white p-5 text-sm sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-900; }
+  .toc a { @apply text-stone-700 no-underline hover:text-red-700 dark:text-stone-300 dark:hover:text-red-400; }
 }
 </style>
 </head>
@@ -56,99 +62,533 @@
   </div>
 </header>
 <main id="main" class="mx-auto max-w-4xl px-4 py-12">
-<article class="lesson" lang="en" dir="ltr"><p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">Localization</p><h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">Laravel Multilingual Setup</h1><p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">UI translations, three database designs, admin forms, and a worked example: a 20-product catalog in English, Malay and Mandarin.</p><section><h2>Two kinds of translation</h2><p>Interface text belongs in Laravel language files and translation helpers. Product names and descriptions are business content stored in the database. The locale selects which version to display; changing it should not change the product’s SKU, price or identity.</p></section><section><h2>Compare the database designs</h2><div class="tablewrap"><table><thead><tr><th>Design</th><th>Shape</th><th>Add a language</th><th>Tradeoff</th></tr></thead><tbody><tr><td>Dedicated columns</td><td><code>name_en, name_ms, name_zh</code></td><td>Schema migration</td><td>Simple queries; wider table as locales grow.</td></tr><tr><td>JSON columns</td><td><code>name: {en, ms, zh}</code></td><td>Add a key</td><td>Compact structure; per-locale constraints and indexing need planning.</td></tr><tr><td>Translation table</td><td><code>product_translations</code> rows</td><td>Insert rows</td><td>More relationships; useful for translation workflows and reporting.</td></tr></tbody></table></div><p>Translation rows should have a unique constraint on <code>(product_id, locale)</code>. Eager-load the relevant translations, including fallback data, to avoid repeated queries. Ordinary contains searches are different from language-aware full-text search.</p></section><section><h2>Worked example: a small catalog</h2><p>The catalog has <b>20 products</b> in English, Malay and Mandarin, an admin editing form, and customer search. For that scope, <b>Spatie Laravel Translatable with JSON columns</b> is the simplest fit.</p><div class="code"><div class="codebar"><span>Migration excerpt</span><button class="copy">Copy</button></div><pre><code>Schema::create(&#x27;products&#x27;, function (Blueprint $table) {
-    $table-&gt;id();
-    $table-&gt;string(&#x27;sku&#x27;)-&gt;unique();
-    $table-&gt;json(&#x27;name&#x27;);
-    $table-&gt;json(&#x27;description&#x27;)-&gt;nullable();
-    $table-&gt;decimal(&#x27;price&#x27;, 10, 2);
-    $table-&gt;boolean(&#x27;is_active&#x27;)-&gt;default(true);
-    $table-&gt;timestamps();
-});</code></pre></div><div class="code"><div class="codebar"><span>Product model excerpt</span><button class="copy">Copy</button></div><pre><code>use Spatie\Translatable\HasTranslations;
+<article class="lesson" lang="en" dir="ltr">
+<p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">Localization</p>
+<h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">Laravel Multilingual Setup</h1>
+<p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">Translate the interface with language files, detect and persist each visitor’s locale, handle RTL, dates and numbers, then translate the content in your database. Examples use English, Arabic, Malay and Mandarin on Laravel 11 and 12.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#how-it-works">1. How localization works</a>
+  <a href="#language-files">2. Language files</a>
+  <a href="#helpers">3. Translation helpers</a>
+  <a href="#parameters">4. Parameters</a>
+  <a href="#plurals">5. Pluralization</a>
+  <a href="#middleware">6. Locale middleware</a>
+  <a href="#preferences">7. Saving the user’s choice</a>
+  <a href="#blade">8. Blade, switcher and RTL</a>
+  <a href="#dates-numbers">9. Dates and numbers</a>
+  <a href="#validation">10. Validation messages</a>
+  <a href="#api">11. APIs and frontends</a>
+  <a href="#database">12. Translated database content</a>
+  <a href="#admin-form">13. Admin form and search</a>
+  <a href="#testing">14. Testing</a>
+  <a href="#checklist">15. Checklist</a>
+</nav>
+
+<section id="how-it-works"><h2>1. How localization works</h2>
+<p>Laravel ships with everything needed for interface translation: translation strings in a <code>lang</code> directory, helpers that look them up, pluralization and a runtime locale. Every request goes through the same pipeline.</p>
+<div class="flow" role="list">
+  <div role="listitem"><b>Request</b><span>Browser or API client</span></div>
+  <div role="listitem"><b>Detect locale</b><span>Session, user record, URL or <code>Accept-Language</code></span></div>
+  <div role="listitem"><b>Set app locale</b><span><code>App::setLocale()</code> in middleware</span></div>
+  <div role="listitem"><b>Load file</b><span><code>lang/{locale}/messages.php</code></span></div>
+  <div role="listitem"><b>Return string</b><span>Fallback locale if a key is missing</span></div>
+</div>
+<p>The default locale and the fallback locale are set in <code>config/app.php</code> (<code>APP_LOCALE</code> and <code>APP_FALLBACK_LOCALE</code> in <code>.env</code>). The fallback is used whenever the active locale has no entry for a key.</p>
+<h3>Two kinds of translation</h3>
+<p>Interface text (“Save”, “Your balance is :amount”) belongs in language files. Product names and descriptions are business content and belong in the database with one value per locale. The locale selects which version to display; it must never change the record’s SKU, price or identity. Sections 2 to 11 cover interface text; sections 12 and 13 cover database content.</p>
+</section>
+
+<section id="language-files"><h2>2. Language files</h2>
+<p>New Laravel 11+ projects have no <code>lang</code> directory. Publish it once; this also copies the framework’s English <code>validation.php</code>, <code>auth.php</code>, <code>pagination.php</code> and <code>passwords.php</code> so you can translate them.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button class="copy">Copy</button></div><pre><code>php artisan lang:publish</code></pre></div>
+<p>Two formats are supported. <b>PHP arrays</b> use short keys and allow nesting, which suits structured UI text. <b>JSON files</b> use the source sentence itself as the key, which suits apps with many one-off strings.</p>
+<div class="code"><div class="codebar"><span>Directory layout</span><button class="copy">Copy</button></div><pre><code>lang/
+├── en/
+│   ├── messages.php
+│   └── validation.php
+├── ar/
+│   ├── messages.php
+│   └── validation.php
+├── ms/
+│   └── messages.php
+├── en.json
+└── ar.json</code></pre></div>
+<div class="code"><div class="codebar"><span>lang/en/messages.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+return [
+    'welcome' => 'Welcome',
+    'greeting' => 'Hello, :name!',
+    'balance' => 'Your balance is :amount',
+
+    'dashboard' => [
+        'title' => 'Dashboard',
+        'last_login' => 'Last login: :time',
+    ],
+
+    'errors' => [
+        'not_found' => 'The requested resource was not found.',
+        'unauthorized' => 'You are not authorized to perform this action.',
+    ],
+];</code></pre></div>
+<div class="code"><div class="codebar"><span>lang/ar/messages.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+return [
+    'welcome' => 'مرحباً',
+    'greeting' => 'مرحباً يا :name!',
+    'balance' => 'رصيدك هو :amount',
+
+    'dashboard' => [
+        'title' => 'لوحة التحكم',
+        'last_login' => 'آخر تسجيل دخول: :time',
+    ],
+
+    'errors' => [
+        'not_found' => 'المورد المطلوب غير موجود.',
+        'unauthorized' => 'غير مصرح لك بتنفيذ هذا الإجراء.',
+    ],
+];</code></pre></div>
+<div class="code"><div class="codebar"><span>lang/ar.json · source string as key</span><button class="copy">Copy</button></div><pre><code>{
+    "Welcome back!": "مرحباً بعودتك!",
+    "Your cart is empty.": "سلة التسوق فارغة.",
+    "Save changes": "حفظ التغييرات"
+}</code></pre></div>
+<div class="note">Laravel only ships English. For translated <code>validation.php</code> and other framework files in Arabic, Malay or Chinese, the community <a href="https://laravel-lang.com/" rel="noopener">Laravel Lang</a> project is the usual source: <code>composer require --dev laravel-lang/common</code> then <code>php artisan lang:add ar ms zh_CN</code>.</div>
+</section>
+
+<section id="helpers"><h2>3. Translation helpers</h2>
+<p><code>__()</code> is the everyday helper. <code>trans()</code> is identical. Dot notation walks into nested arrays; a plain sentence looks up the JSON files. A missing key is returned unchanged, so a stray <code>messages.nonexistent</code> on screen is a quick sign that a translation is missing.</p>
+<div class="code"><div class="codebar"><span>PHP</span><button class="copy">Copy</button></div><pre><code>__('messages.welcome');            // Welcome  /  مرحباً
+__('messages.dashboard.title');    // Dashboard
+__('Welcome back!');               // JSON lookup by source string
+__('messages.nonexistent');        // "messages.nonexistent" — key echoed back
+
+trans('messages.welcome');         // same as __()
+__('messages.welcome', [], 'ms');  // force a locale for one call</code></pre></div>
+<p>In Blade, <code>{{ __('…') }}</code> and the <code>@lang('…')</code> directive do the same thing. Prefer the <code>{{ }}</code> form: it is escaped like any other output.</p>
+</section>
+
+<section id="parameters"><h2>4. Parameters</h2>
+<p>Placeholders start with a colon. Pass replacements as the second argument. The placeholder’s capitalization controls the value’s capitalization: <code>:name</code> inserts as-is, <code>:Name</code> capitalizes the first letter and <code>:NAME</code> uppercases the whole value.</p>
+<div class="code"><div class="codebar"><span>lang/en/messages.php</span><button class="copy">Copy</button></div><pre><code>'greeting' => 'Hello, :name!',
+'order_confirmation' => 'Order #:id confirmed for :email',
+'promo' => 'Welcome, :Name! Your code is :CODE',</code></pre></div>
+<div class="code"><div class="codebar"><span>PHP</span><button class="copy">Copy</button></div><pre><code>__('messages.greeting', ['name' => 'Sarah']);
+// Hello, Sarah!
+
+__('messages.order_confirmation', ['id' => 1042, 'email' => 'sarah@example.com']);
+// Order #1042 confirmed for sarah@example.com
+
+__('messages.promo', ['name' => 'john', 'code' => 'abc123']);
+// Welcome, John! Your code is ABC123</code></pre></div>
+<p>Word order differs between languages, so keep whole sentences in the language file and let translators move the placeholder. Never build a sentence by concatenating translated fragments.</p>
+</section>
+
+<section id="plurals"><h2>5. Pluralization</h2>
+<p><code>trans_choice()</code> picks a form based on a count. Separate forms with <code>|</code>. Exact values use braces, ranges use brackets and <code>*</code> means “and up”. <code>:count</code> is replaced automatically.</p>
+<div class="code"><div class="codebar"><span>lang/en/messages.php</span><button class="copy">Copy</button></div><pre><code>'notifications' => '{0} No notifications|{1} One notification|[2,*] :count notifications',
+'items_in_cart'  => '{0} Your cart is empty|{1} You have one item|[2,*] You have :count items',
+'apples'         => ':count apple|:count apples',   // simple singular|plural</code></pre></div>
+<div class="code"><div class="codebar"><span>PHP</span><button class="copy">Copy</button></div><pre><code>trans_choice('messages.notifications', 0);   // No notifications
+trans_choice('messages.notifications', 1);   // One notification
+trans_choice('messages.notifications', 5);   // 5 notifications
+trans_choice('messages.apples', 10);         // 10 apples</code></pre></div>
+<p>Arabic has six grammatical plural categories (zero, one, two, few, many, other). Laravel’s message selector knows the Arabic rules, so the simple pipe form maps onto those six categories in order. Explicit ranges are clearer for translators:</p>
+<div class="code"><div class="codebar"><span>lang/ar/messages.php</span><button class="copy">Copy</button></div><pre><code>'notifications' => '{0} لا توجد إشعارات|{1} إشعار واحد|{2} إشعاران|[3,10] :count إشعارات|[11,*] :count إشعاراً',</code></pre></div>
+<p>Malay and Mandarin do not inflect nouns for number, so a single form with <code>:count</code> is enough: <code>':count notifikasi'</code> and <code>':count 条通知'</code>.</p>
+</section>
+
+<section id="middleware"><h2>6. Locale middleware</h2>
+<p>The locale must be set on every request before any view or message is rendered. A middleware is the right place. This version checks, in order: the session, the signed-in user’s saved preference, the browser’s <code>Accept-Language</code> header, and finally the app fallback. Every candidate is checked against an allowlist; never trust a raw header or URL value.</p>
+<div class="code"><div class="codebar"><span>app/Http/Middleware/SetLocale.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Http\Middleware;
+
+use Carbon\Carbon;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class SetLocale
+{
+    public const SUPPORTED = ['en', 'ar', 'ms', 'zh'];
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        $locale = $request->session()->get('locale')
+            ?? $request->user()?->locale
+            ?? $request->getPreferredLanguage(self::SUPPORTED);   // Accept-Language
+
+        if (! in_array($locale, self::SUPPORTED, true)) {
+            $locale = config('app.fallback_locale');
+        }
+
+        app()->setLocale($locale);
+        Carbon::setLocale($locale);   // see section 9
+
+        return $next($request);
+    }
+}</code></pre></div>
+<p><code>getPreferredLanguage()</code> matches the header against your allowlist and understands region tags, so a browser sending <code>zh-CN</code> or <code>ar-SA</code> resolves to <code>zh</code> or <code>ar</code>. If nothing matches it returns the first supported locale.</p>
+<div class="code"><div class="codebar"><span>bootstrap/app.php · Laravel 11+</span><button class="copy">Copy</button></div><pre><code>->withMiddleware(function (Middleware $middleware) {
+    $middleware->web(append: [
+        \App\Http\Middleware\SetLocale::class,
+    ]);
+})</code></pre></div>
+<p>Appending to the <code>web</code> group places the middleware after <code>StartSession</code>, which is required for the session lookup. For a locale-prefixed URL scheme such as <code>/ar/dashboard</code>, read <code>$request->segment(1)</code> first and register the middleware on that route group instead.</p>
+<div class="code"><div class="codebar"><span>routes/web.php · URL-prefix alternative</span><button class="copy">Copy</button></div><pre><code>Route::prefix('{locale}')
+    ->whereIn('locale', SetLocale::SUPPORTED)
+    ->middleware(SetLocale::class)
+    ->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index']);
+    });</code></pre></div>
+</section>
+
+<section id="preferences"><h2>7. Saving the user’s choice</h2>
+<p>Visitors keep their choice in the session. Signed-in users should also have it stored on their record so it follows them across devices.</p>
+<div class="code"><div class="codebar"><span>database/migrations/…_add_locale_to_users_table.php</span><button class="copy">Copy</button></div><pre><code>public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->string('locale', 5)->default('en')->after('email');
+    });
+}
+
+public function down(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->dropColumn('locale');
+    });
+}</code></pre></div>
+<p>Add <code>locale</code> to the <code>$fillable</code> array on <code>User</code>. Then expose one endpoint that changes the language. Use <code>POST</code> rather than <code>GET</code>: it is a state change, it gets CSRF protection for free, and crawlers will not flip languages by following links.</p>
+<div class="code"><div class="codebar"><span>app/Http/Controllers/LanguageController.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Middleware\SetLocale;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+class LanguageController extends Controller
+{
+    public function switch(Request $request, string $locale): RedirectResponse
+    {
+        abort_unless(in_array($locale, SetLocale::SUPPORTED, true), 404);
+
+        $request->session()->put('locale', $locale);
+        $request->user()?->update(['locale' => $locale]);
+
+        return back();
+    }
+}</code></pre></div>
+<div class="code"><div class="codebar"><span>routes/web.php</span><button class="copy">Copy</button></div><pre><code>use App\Http\Controllers\LanguageController;
+
+Route::post('/language/{locale}', [LanguageController::class, 'switch'])
+    ->name('language.switch');</code></pre></div>
+<div class="note">The middleware reads the session before the user record. After the controller writes both, they agree. If an admin changes a user’s locale in the database while that user has an active session, the session value wins until they log out. Clear <code>session('locale')</code> on login if the database should be authoritative.</div>
+</section>
+
+<section id="blade"><h2>8. Blade, language switcher and RTL</h2>
+<p>Mark the document with the active language and direction. Arabic needs <code>dir="rtl"</code>; everything else here is LTR. Tailwind’s logical utilities (<code>ms-</code>, <code>ps-</code>, <code>text-start</code>, <code>border-s</code>) flip automatically with the direction, so one stylesheet serves both.</p>
+<div class="code"><div class="codebar"><span>resources/views/layouts/app.blade.php</span><button class="copy">Copy</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="{{ app()->getLocale() }}"
+      dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}"&gt;
+&lt;head&gt;
+    &lt;title&gt;{{ __('messages.dashboard.title') }}&lt;/title&gt;
+    &lt;script&gt;
+        window.AppLocale = @json([
+            'current'  => app()->getLocale(),
+            'fallback' => config('app.fallback_locale'),
+        ]);
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;x-language-switcher /&gt;
+
+    &lt;h1&gt;{{ __('messages.dashboard.title') }}&lt;/h1&gt;
+    &lt;p class="ms-4 ps-6 text-start"&gt;{{ __('messages.greeting', ['name' => $user->name]) }}&lt;/p&gt;
+    &lt;p&gt;{{ trans_choice('messages.notifications', $notificationCount) }}&lt;/p&gt;
+    &lt;p&gt;{{ __('Welcome back!') }}&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code"><div class="codebar"><span>resources/views/components/language-switcher.blade.php</span><button class="copy">Copy</button></div><pre><code>&lt;nav aria-label="Language" class="flex gap-2"&gt;
+    @foreach (['en' => 'English', 'ar' => 'العربية', 'ms' => 'Bahasa Melayu', 'zh' => '中文'] as $code => $label)
+        &lt;form method="POST" action="{{ route('language.switch', $code) }}"&gt;
+            @csrf
+            &lt;button type="submit" lang="{{ $code }}"
+                    @if (app()->getLocale() === $code) aria-current="true" class="font-bold" @endif&gt;
+                {{ $label }}
+            &lt;/button&gt;
+        &lt;/form&gt;
+    @endforeach
+&lt;/nav&gt;</code></pre></div>
+<p>Each label is written in its own language with a matching <code>lang</code> attribute, so screen readers pronounce it correctly and users can find their language without reading the current one. Keep code samples, SKUs and email addresses LTR inside Arabic pages with <code>dir="ltr"</code> or <code>&lt;bdi&gt;</code>.</p>
+</section>
+
+<section id="dates-numbers"><h2>9. Dates and numbers</h2>
+<p>Translating strings is not enough: “2 hours ago”, month names and the thousands separator all vary. The middleware above already calls <code>Carbon::setLocale()</code>, so Carbon’s human formats follow the request locale.</p>
+<div class="code"><div class="codebar"><span>PHP · Carbon</span><button class="copy">Copy</button></div><pre><code>$date = now();
+
+$date->translatedFormat('l, j F Y');
+// en: Tuesday, 8 December 2026
+// ar: الثلاثاء, 8 ديسمبر 2026
+// ms: Selasa, 8 Disember 2026
+
+$date->subHours(2)->diffForHumans();
+// en: 2 hours ago   ·   ar: قبل ساعتين   ·   ms: 2 jam yang lalu</code></pre></div>
+<p>Laravel’s <code>Number</code> class wraps PHP’s <code>intl</code> extension for grouping, decimals and currency. It uses the app locale by default; pass <code>locale:</code> to override.</p>
+<div class="code"><div class="codebar"><span>PHP · Illuminate\Support\Number</span><button class="copy">Copy</button></div><pre><code>use Illuminate\Support\Number;
+
+Number::format(1234567.89);                       // en: 1,234,567.89
+Number::format(1234567.89, locale: 'de');         // 1.234.567,89
+
+Number::currency(1500, in: 'MYR');                // en: MYR 1,500.00
+Number::currency(1500, in: 'MYR', locale: 'ms');  // RM1,500.00
+Number::currency(99.99, in: 'EUR', locale: 'de'); // 99,99 €</code></pre></div>
+<div class="note">Exact output depends on the ICU data bundled with your PHP build, so assert on these in tests only if your production and CI images match. The <code>intl</code> extension must be installed.</div>
+</section>
+
+<section id="validation"><h2>10. Validation messages</h2>
+<p>Validation errors come from <code>lang/{locale}/validation.php</code>. After <code>lang:publish</code>, copy the English file for each locale and translate the rules you use. The <code>attributes</code> array replaces field names such as <code>email</code> inside messages.</p>
+<div class="code"><div class="codebar"><span>lang/ar/validation.php · excerpt</span><button class="copy">Copy</button></div><pre><code>return [
+    'required' => 'حقل :attribute مطلوب.',
+    'email'    => 'يجب أن يكون :attribute بريداً إلكترونياً صحيحاً.',
+    'min' => [
+        'string'  => 'يجب أن يكون :attribute :min أحرف على الأقل.',
+        'numeric' => 'يجب أن يكون :attribute على الأقل :min.',
+    ],
+    'max' => [
+        'string' => 'يجب ألا يتجاوز :attribute :max حرفاً.',
+    ],
+
+    'attributes' => [
+        'email'    => 'البريد الإلكتروني',
+        'password' => 'كلمة المرور',
+        'name'     => 'الاسم',
+    ],
+];</code></pre></div>
+<p>Mail, notifications, pagination and password-reset text use the same files, so a signed-in Arabic user gets Arabic validation errors with no extra code once the middleware has set the locale.</p>
+</section>
+
+<section id="api"><h2>11. APIs and frontends</h2>
+<p>API clients have no session. Negotiate from <code>Accept-Language</code> with the same allowlist, and return a <b>stable machine-readable code</b> alongside the translated message. Clients branch on the code; humans read the message.</p>
+<div class="code"><div class="codebar"><span>JSON error response</span><button class="copy">Copy</button></div><pre><code>{
+  "success": false,
+  "code": "INSUFFICIENT_BALANCE",
+  "message": "الرصيد غير كافٍ"
+}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Client</th><th>Who translates what</th></tr></thead><tbody>
+<tr><td>Blade / Livewire</td><td>Laravel helpers only.</td></tr>
+<tr><td>Inertia + Vue / React</td><td>Share <code>app()->getLocale()</code> and the needed strings as Inertia props; render with the frontend’s i18n library.</td></tr>
+<tr><td>Standalone SPA (Vue, React, Nuxt)</td><td>Laravel localizes API messages and emails; the SPA localizes its own UI (vue-i18n, react-intl, Nuxt i18n). Keep the allowlist identical on both sides.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="database"><h2>12. Translated database content</h2>
+<p>Language files cannot hold product names that staff edit daily. Content needs one value per locale in the database. There are three common designs.</p>
+<div class="tablewrap"><table><thead><tr><th>Design</th><th>Shape</th><th>Add a language</th><th>Tradeoff</th></tr></thead><tbody>
+<tr><td>Dedicated columns</td><td><code>name_en, name_ms, name_zh</code></td><td>Schema migration</td><td>Simple queries; table widens with every locale.</td></tr>
+<tr><td>JSON column</td><td><code>name: {"en": …, "ms": …, "zh": …}</code></td><td>Add a key</td><td>Compact; per-locale indexing and constraints need planning. Spatie <code>laravel-translatable</code> builds on this.</td></tr>
+<tr><td>Translation table</td><td><code>product_translations</code> rows</td><td>Insert rows</td><td>More joins; best for translation workflows, per-translation metadata and reporting. Astrotomic <code>laravel-translatable</code> builds on this.</td></tr>
+</tbody></table></div>
+<h3>Worked example: a 20-product catalog</h3>
+<p>An insurance catalog with <b>20 products</b> in English, Malay and Mandarin, an admin edit form and customer search. For that scope, <b>Spatie Laravel Translatable with JSON columns</b> is the simplest fit.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button class="copy">Copy</button></div><pre><code>composer require spatie/laravel-translatable</code></pre></div>
+<div class="code"><div class="codebar"><span>database/migrations/…_create_products_table.php</span><button class="copy">Copy</button></div><pre><code>Schema::create('products', function (Blueprint $table) {
+    $table->id();
+    $table->string('sku')->unique();
+    $table->json('name');
+    $table->json('description')->nullable();
+    $table->decimal('price', 10, 2);
+    $table->boolean('is_active')->default(true);
+    $table->timestamps();
+});</code></pre></div>
+<div class="code"><div class="codebar"><span>app/Models/Product.php</span><button class="copy">Copy</button></div><pre><code>use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
 {
     use HasTranslations;
 
-    public array $translatable = [&#x27;name&#x27;, &#x27;description&#x27;];
-    protected $fillable = [&#x27;sku&#x27;, &#x27;name&#x27;, &#x27;description&#x27;, &#x27;price&#x27;, &#x27;is_active&#x27;];
-}</code></pre></div></section><section><h2>Explore the same product in three languages</h2><div class="my-5 grid gap-4 rounded-xl border border-stone-200 bg-white p-5 sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-900"><label class="grid gap-1.5 text-sm font-semibold">Display language<select id="locale" class="rounded-lg border border-stone-300 bg-white px-3 py-2 font-normal dark:border-stone-700 dark:bg-stone-950"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文 · Zhōngwén</option></select></label><label class="grid gap-1.5 text-sm font-semibold">Search across all translations<input id="productSearch" type="search" class="rounded-lg border border-stone-300 bg-white px-3 py-2 font-normal dark:border-stone-700 dark:bg-stone-950" placeholder="Car, Kereta, 汽车"></label><div id="products" class="grid gap-2 sm:col-span-2" aria-live="polite"></div></div><p class="text-sm text-stone-500 dark:text-stone-400">This browser demonstration uses a small example dataset. It is not connected to your application.</p><p><span lang="zh">汽车保险</span> · <i>qìchē bǎoxiǎn</i> means car insurance. <span lang="zh">汽车</span> modifies <span lang="zh">保险</span> without needing 的 here. In 汽, the 氵 radical relates to water or vapor; 车 means vehicle. Pinyin search requires its own search design.</p></section><section><h2>Search and fallback</h2><p>Decide whether a search covers the selected locale or all supported locales. Keep “active product” filtering outside a grouped set of OR conditions so alternate-language matches cannot bypass it.</p><div class="code"><div class="codebar"><span>Equivalent query-builder example</span><button class="copy">Copy</button></div><pre><code>$query = Product::query()-&gt;where(&#x27;is_active&#x27;, true);
+    public array $translatable = ['name', 'description'];
 
-if ($search !== &#x27;&#x27;) {
-    $query-&gt;where(function ($q) use ($search) {
-        $pattern = &#x27;%&#x27;.$search.&#x27;%&#x27;;
-        $q-&gt;where(&#x27;name-&gt;en&#x27;, &#x27;like&#x27;, $pattern)
-          -&gt;orWhere(&#x27;name-&gt;ms&#x27;, &#x27;like&#x27;, $pattern)
-          -&gt;orWhere(&#x27;name-&gt;zh&#x27;, &#x27;like&#x27;, $pattern);
+    protected $fillable = ['sku', 'name', 'description', 'price', 'is_active'];
+}</code></pre></div>
+<div class="code"><div class="codebar"><span>PHP · reading and writing</span><button class="copy">Copy</button></div><pre><code>$product->name;                          // current app locale
+$product->getTranslation('name', 'zh');  // 汽车保险
+$product->getTranslations('name');       // ['en' => …, 'ms' => …, 'zh' => …]
+
+$product->setTranslation('name', 'ms', 'Insurans Kereta')->save();</code></pre></div>
+<h3>Fallback</h3>
+<p>Interface fallback (<code>app.fallback_locale</code>) does not create missing database translations. Configure Spatie’s own fallback so a product with no Mandarin name shows English rather than an empty string.</p>
+<div class="code"><div class="codebar"><span>app/Providers/AppServiceProvider.php</span><button class="copy">Copy</button></div><pre><code>use Spatie\Translatable\Facades\Translatable;
+
+public function boot(): void
+{
+    Translatable::fallback(fallbackLocale: 'en');
+}</code></pre></div>
+<p>Decide this deliberately: an empty field, a visible “not translated yet” badge in the admin, or silent English fallback are all valid policies for different businesses.</p>
+<h3>Try it: one product, three languages</h3>
+<div class="my-5 grid gap-4 rounded-xl border border-stone-200 bg-white p-5 sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-900">
+  <label class="grid gap-1.5 text-sm font-semibold">Display language<select id="locale" class="rounded-lg border border-stone-300 bg-white px-3 py-2 font-normal dark:border-stone-700 dark:bg-stone-950"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文 · Zhōngwén</option></select></label>
+  <label class="grid gap-1.5 text-sm font-semibold">Search across all translations<input id="productSearch" type="search" class="rounded-lg border border-stone-300 bg-white px-3 py-2 font-normal dark:border-stone-700 dark:bg-stone-950" placeholder="Car, Kereta, 汽车"></label>
+  <div id="products" class="grid gap-2 sm:col-span-2" aria-live="polite"></div>
+</div>
+<p class="text-sm text-stone-500 dark:text-stone-400">Browser-only demonstration with sample data; it is not connected to a Laravel app. Notice that the SKU never changes, only the displayed name.</p>
+</section>
+
+<section id="admin-form"><h2>13. Admin form and search</h2>
+<p>The admin form has a general section (SKU, price) and one fieldset per language. With Spatie, inputs are named <code>name[en]</code>, <code>name[ms]</code>, <code>name[zh]</code>, and the array lands directly in the JSON column.</p>
+<div class="code"><div class="codebar"><span>resources/views/admin/products/create.blade.php</span><button class="copy">Copy</button></div><pre><code>&lt;form action="{{ route('admin.products.store') }}" method="POST"&gt;
+    @csrf
+    &lt;input name="sku" value="{{ old('sku') }}"&gt;
+    &lt;input name="price" type="number" min="0" step="0.01" value="{{ old('price') }}"&gt;
+
+    @foreach (['en' => 'English', 'ms' => 'Bahasa Melayu', 'zh' => '中文'] as $code => $label)
+        &lt;fieldset&gt;
+            &lt;legend lang="{{ $code }}"&gt;{{ $label }}&lt;/legend&gt;
+            &lt;input name="name[{{ $code }}]" lang="{{ $code }}" value="{{ old('name.'.$code) }}"&gt;
+            &lt;textarea name="description[{{ $code }}]" lang="{{ $code }}"&gt;{{ old('description.'.$code) }}&lt;/textarea&gt;
+        &lt;/fieldset&gt;
+    @endforeach
+
+    &lt;button type="submit"&gt;{{ __('Create product') }}&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<div class="code"><div class="codebar"><span>app/Http/Controllers/Admin/ProductController.php · store()</span><button class="copy">Copy</button></div><pre><code>// Route is behind auth and an admin authorization check.
+$validated = $request->validate([
+    'sku'   => ['required', 'string', 'max:255', 'unique:products,sku'],
+    'price' => ['required', 'numeric', 'min:0'],
+
+    'name'    => ['required', 'array:en,ms,zh'],
+    'name.en' => ['required', 'string', 'max:255'],
+    'name.ms' => ['required', 'string', 'max:255'],
+    'name.zh' => ['required', 'string', 'max:255'],
+
+    'description'   => ['sometimes', 'array:en,ms,zh'],
+    'description.*' => ['nullable', 'string'],
+]);
+
+$product = Product::create($validated);</code></pre></div>
+<p>This example requires all three names. If translators finish later, relax the <code>ms</code> and <code>zh</code> rules to <code>nullable</code> and rely on the fallback from section 12.</p>
+<div class="tablewrap"><table><thead><tr><th>Design</th><th>English name input</th><th>Stored in</th></tr></thead><tbody>
+<tr><td>Dedicated columns</td><td><code>name_en</code></td><td><code>products.name_en</code></td></tr>
+<tr><td>JSON / Spatie</td><td><code>name[en]</code></td><td><code>products.name</code>, key <code>en</code></td></tr>
+<tr><td>Translation table</td><td><code>translations[en][name]</code></td><td><code>product_translations</code> row with <code>locale = en</code></td></tr>
+</tbody></table></div>
+<p>With a translation table, write the parent and its child rows in one transaction so a failed insert cannot leave a product with no translations.</p>
+<div class="code"><div class="codebar"><span>Translation-table variant</span><button class="copy">Copy</button></div><pre><code>DB::transaction(function () use ($validated) {
+    $product = Product::create([
+        'sku'   => $validated['sku'],
+        'price' => $validated['price'],
+    ]);
+
+    foreach ($validated['translations'] as $locale => $t) {
+        $product->translations()->create([
+            'locale'      => $locale,
+            'name'        => $t['name'],
+            'description' => $t['description'] ?? null,
+        ]);
+    }
+});</code></pre></div>
+<p>Give <code>product_translations</code> a unique index on <code>(product_id, locale)</code> and eager-load translations to avoid one query per product.</p>
+<h3>Searching translated content</h3>
+<p>Decide whether customer search covers only the active locale or every locale. Keep the <code>is_active</code> filter outside the grouped OR conditions so a match in another language cannot bypass it.</p>
+<div class="code"><div class="codebar"><span>PHP · search across all locales</span><button class="copy">Copy</button></div><pre><code>$query = Product::query()->where('is_active', true);
+
+if ($search !== '') {
+    $pattern = '%'.$search.'%';
+
+    $query->where(function ($q) use ($pattern) {
+        $q->where('name->en', 'like', $pattern)
+          ->orWhere('name->ms', 'like', $pattern)
+          ->orWhere('name->zh', 'like', $pattern);
     });
 }
 
-$products = $query-&gt;paginate(15)-&gt;withQueryString();</code></pre></div><p>This is wildcard matching: <code>%</code> and <code>_</code> in the search input have LIKE semantics. Configure translation fallback deliberately; selecting a fallback language does not create missing database translations.</p><div class="note">Some package versions provide a <code>whereTranslationLike()</code> helper. This lesson uses an explicit JSON query, which works the same regardless of package version.</div></section><section><h2>Implementation checklist</h2><ul><li>Validate locale against your supported-language allowlist.</li><li>Set the locale for each request.</li><li>Use translation helpers for interface strings.</li><li>Validate admin translation fields and authorize product edits.</li><li>Choose and test fallback behavior.</li><li>Use RTL for Arabic layouts and LTR for code.</li><li>Test searches and missing translations in every supported language.</li></ul></section><section><h2>Translation files and helpers</h2><div class="code"><div class="codebar"><span>Publish the language directory</span><button class="copy">Copy</button></div><pre><code>php artisan lang:publish</code></pre></div><div class="code"><div class="codebar"><span>PHP language files</span><button class="copy">Copy</button></div><pre><code>// lang/en/messages.php
-return [&#x27;welcome&#x27; =&gt; &#x27;Welcome&#x27;, &#x27;balance&#x27; =&gt; &#x27;Your balance is :amount&#x27;];
+$products = $query->paginate(15)->withQueryString();</code></pre></div>
+<p>This is plain <code>LIKE</code> matching: <code>%</code> and <code>_</code> in user input act as wildcards, and Pinyin search for Chinese needs its own design. Spatie also offers <code>whereLocale()</code> and <code>whereJsonContainsLocale()</code> scopes; the explicit JSON path query above works on every version.</p>
+</section>
 
-// lang/ar/messages.php
-return [&#x27;welcome&#x27; =&gt; &#x27;مرحباً&#x27;, &#x27;balance&#x27; =&gt; &#x27;رصيدك هو :amount&#x27;];</code></pre></div><div class="code"><div class="codebar"><span>Blade</span><button class="copy">Copy</button></div><pre><code>&lt;h1&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/h1&gt;
-&lt;p&gt;{{ __(&#x27;messages.balance&#x27;, [&#x27;amount&#x27; =&gt; &#x27;500 MYR&#x27;]) }}&lt;/p&gt;</code></pre></div><p>PHP files use keys such as <code>messages.welcome</code>. JSON language files can use the source string as the key. Validation, mail, notifications and API messages use the same translation system; product text remains a separate database concern.</p></section><section><h2>Persist and apply the selected locale</h2><p>For web visitors, store a validated locale in the session. For signed-in users, a <code>preferred_locale</code> field can retain the choice across devices. The example below uses a POST preference route with CSRF protection and an allowlist.</p><div class="code"><div class="codebar"><span>Language preference</span><button class="copy">Copy</button></div><pre><code>// routes/web.php
-Route::post(&#x27;/language/{locale}&#x27;, function (string $locale) {
-    abort_unless(in_array($locale, [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;], true), 404);
-    session([&#x27;locale&#x27; =&gt; $locale]);
-    return back();
-})-&gt;name(&#x27;language.switch&#x27;);</code></pre></div><div class="code"><div class="codebar"><span>Middleware body</span><button class="copy">Copy</button></div><pre><code>// Inside SetLocale::handle(), after session middleware
-$supported = [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;];
-$locale = $request-&gt;session()-&gt;get(&#x27;locale&#x27;, config(&#x27;app.locale&#x27;));
-app()-&gt;setLocale(in_array($locale, $supported, true) ? $locale : &#x27;en&#x27;);
-return $next($request);</code></pre></div><div class="code"><div class="codebar"><span>Register middleware</span><button class="copy">Copy</button></div><pre><code>// Inside the existing bootstrap/app.php withMiddleware callback
-$middleware-&gt;web(append: [
-    \App\Http\Middleware\SetLocale::class,
-]);</code></pre></div><div class="code"><div class="codebar"><span>Blade language switch</span><button class="copy">Copy</button></div><pre><code>&lt;form method=&quot;POST&quot; action=&quot;{{ route(&#x27;language.switch&#x27;, &#x27;ms&#x27;) }}&quot;&gt;
-    @csrf
-    &lt;button type=&quot;submit&quot;&gt;Bahasa Melayu&lt;/button&gt;
-&lt;/form&gt;</code></pre></div><p>This lesson uses <code>zh</code> as the Mandarin locale key. Normalize language tags such as HTTP <code>zh-CN</code> to your chosen application locale rather than mixing keys.</p></section><section><h2>RTL and API/frontend boundaries</h2><div class="code"><div class="codebar"><span>Blade + Tailwind logical utilities</span><button class="copy">Copy</button></div><pre><code>&lt;html lang=&quot;{{ app()-&gt;getLocale() }}&quot;
-      dir=&quot;{{ app()-&gt;getLocale() === &#x27;ar&#x27; ? &#x27;rtl&#x27; : &#x27;ltr&#x27; }}&quot;&gt;
+<section id="testing"><h2>14. Testing</h2>
+<p>Feature tests go through the real middleware. Laravel disables CSRF verification in tests, so you can post to the switch route directly.</p>
+<div class="code"><div class="codebar"><span>tests/Feature/LocalizationTest.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
 
-&lt;div class=&quot;ms-4 ps-6 text-start&quot;&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/div&gt;</code></pre></div><p>Logical start/end spacing adapts to direction. Keep code blocks LTR. For APIs, negotiate supported languages from <code>Accept-Language</code>; do not assume that a raw header is a single valid locale.</p><div class="code"><div class="codebar"><span>Stable API code, localized message</span><button class="copy">Copy</button></div><pre><code>{
-  &quot;success&quot;: false,
-  &quot;code&quot;: &quot;INSUFFICIENT_BALANCE&quot;,
-  &quot;message&quot;: &quot;الرصيد غير كافٍ&quot;
-}</code></pre></div><div class="tablewrap"><table><thead><tr><th>Client</th><th>Translation responsibility</th></tr></thead><tbody><tr><td>Blade / Livewire</td><td>Laravel translation helpers</td></tr><tr><td>Inertia + Vue</td><td>Coordinate Laravel and frontend locale data</td></tr><tr><td>Standalone Vue SPA</td><td>Laravel handles backend text; vue-i18n handles UI text</td></tr><tr><td>Nuxt frontend</td><td>Laravel backend localization plus Nuxt i18n</td></tr></tbody></table></div><p>Clients should branch on stable machine-readable error codes, not translated message text.</p></section><section><h2>One admin form, three payload shapes</h2><div class="tablewrap"><table><thead><tr><th>Design</th><th>English name input</th><th>Where it is stored</th></tr></thead><tbody><tr><td>Dedicated columns</td><td><code>name_en</code></td><td>products.name_en</td></tr><tr><td>JSON / Spatie</td><td><code>name[en]</code></td><td>products.name JSON key en</td></tr><tr><td>Manual translation relation</td><td><code>translations[en][name]</code></td><td>product_translations row en</td></tr><tr><td>Astrotomic default locale shape</td><td><code>en[name]</code></td><td>Product translation model</td></tr></tbody></table></div><p>The visual form can have the same general section and language tabs in every design. The input names and persistence logic change. SKU and price belong to general information; each locale supplies its own name and description.</p><div class="code"><div class="codebar"><span>JSON / Spatie form</span><button class="copy">Copy</button></div><pre><code>&lt;form action=&quot;{{ route(&#x27;products.store&#x27;) }}&quot; method=&quot;POST&quot;&gt;
-    @csrf
-    &lt;input name=&quot;sku&quot; value=&quot;{{ old(&#x27;sku&#x27;) }}&quot;&gt;
-    &lt;input name=&quot;price&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.01&quot;&gt;
+namespace Tests\Feature;
 
-    @foreach([&#x27;en&#x27; =&gt; &#x27;English&#x27;, &#x27;ms&#x27; =&gt; &#x27;Bahasa Melayu&#x27;, &#x27;zh&#x27; =&gt; &#x27;Mandarin&#x27;] as $locale =&gt; $label)
-        &lt;fieldset&gt;
-            &lt;legend&gt;{{ $label }}&lt;/legend&gt;
-            &lt;input name=&quot;name[{{ $locale }}]&quot; value=&quot;{{ old(&#x27;name.&#x27;.$locale) }}&quot;&gt;
-            &lt;textarea name=&quot;description[{{ $locale }}]&quot;&gt;{{ old(&#x27;description.&#x27;.$locale) }}&lt;/textarea&gt;
-        &lt;/fieldset&gt;
-    @endforeach
-    &lt;button type=&quot;submit&quot;&gt;Create product&lt;/button&gt;
-&lt;/form&gt;</code></pre></div><div class="code"><div class="codebar"><span>Validation and persistence</span><button class="copy">Copy</button></div><pre><code>// Run only in an authenticated, authorized admin endpoint.
-$validated = $request-&gt;validate([
-    &#x27;sku&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;, &#x27;unique:products,sku&#x27;],
-    &#x27;price&#x27; =&gt; [&#x27;required&#x27;, &#x27;numeric&#x27;, &#x27;min:0&#x27;],
-    &#x27;name&#x27; =&gt; [&#x27;required&#x27;, &#x27;array:en,ms,zh&#x27;],
-    &#x27;name.en&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
-    &#x27;name.ms&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
-    &#x27;name.zh&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
-    &#x27;description&#x27; =&gt; [&#x27;sometimes&#x27;, &#x27;array:en,ms,zh&#x27;],
-    &#x27;description.*&#x27; =&gt; [&#x27;nullable&#x27;, &#x27;string&#x27;],
-]);
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-$product = Product::create($validated);</code></pre></div><p>This example requires all three names. If translations may be completed later, make that a deliberate validation and fallback policy. For plain JSON without Spatie, use array casts. With Spatie, use its translation trait rather than combining both approaches indiscriminately.</p><div class="code"><div class="codebar"><span>Parent and translation rows in one transaction</span><button class="copy">Copy</button></div><pre><code>// Manual relation version, after validating translations.en/ms/zh.name
-DB::transaction(function () use ($validated) {
-    $product = Product::create([
-        &#x27;sku&#x27; =&gt; $validated[&#x27;sku&#x27;],
-        &#x27;price&#x27; =&gt; $validated[&#x27;price&#x27;],
-    ]);
-    foreach ($validated[&#x27;translations&#x27;] as $locale =&gt; $translation) {
-        $product-&gt;translations()-&gt;create([
-            &#x27;locale&#x27; =&gt; $locale,
-            &#x27;name&#x27; =&gt; $translation[&#x27;name&#x27;],
-            &#x27;description&#x27; =&gt; $translation[&#x27;description&#x27;] ?? null,
-        ]);
+class LocalizationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_visitor_can_switch_language(): void
+    {
+        $this->post('/language/ar')
+            ->assertRedirect()
+            ->assertSessionHas('locale', 'ar');
     }
-});</code></pre></div><p>In the three-language relation example, one parent and three child records are written. The transaction prevents a failed translation insert from leaving a partial product.</p></section><section><h2>Spatie versus Astrotomic</h2><div class="tablewrap"><table><thead><tr><th>Concern</th><th>Spatie</th><th>Astrotomic</th></tr></thead><tbody><tr><td>Storage</td><td>JSON attributes on Product</td><td>Product plus translation table/model</td></tr><tr><td>Current locale</td><td><code>$product->name</code></td><td><code>$product->name</code></td></tr><tr><td>Specific locale</td><td><code>getTranslation('name', 'zh')</code></td><td><code>translate('zh')?->name</code></td></tr><tr><td>Per-translation metadata</td><td>Requires additional design</td><td>Natural extension of a translation row</td></tr><tr><td>Admin UI</td><td>You build the form</td><td>You build the form</td></tr><tr><td>Best fit</td><td>Small catalogs such as the 20-product example</td><td>Richer translation workflows</td></tr></tbody></table></div><p>Relation tables suit a system whose translated content keeps growing. For a small catalog with ordinary search, Spatie’s JSON columns keep the schema simpler.</p></section><nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">← All lessons</a></nav></article>
+
+    public function test_unsupported_locale_is_rejected(): void
+    {
+        $this->post('/language/xx')->assertNotFound();
+    }
+
+    public function test_translations_load_for_each_locale(): void
+    {
+        app()->setLocale('en');
+        $this->assertSame('Welcome', __('messages.welcome'));
+
+        app()->setLocale('ar');
+        $this->assertSame('مرحباً', __('messages.welcome'));
+    }
+
+    public function test_pluralization_picks_the_right_form(): void
+    {
+        app()->setLocale('en');
+
+        $this->assertSame('No notifications', trans_choice('messages.notifications', 0));
+        $this->assertSame('One notification', trans_choice('messages.notifications', 1));
+        $this->assertSame('5 notifications', trans_choice('messages.notifications', 5));
+    }
+
+    public function test_browser_language_is_detected(): void
+    {
+        $this->withHeader('Accept-Language', 'ms-MY,ms;q=0.9,en;q=0.8')
+            ->get('/')
+            ->assertOk();
+
+        $this->assertSame('ms', app()->getLocale());
+    }
+
+    public function test_signed_in_user_locale_is_applied(): void
+    {
+        $user = User::factory()->create(['locale' => 'zh']);
+
+        $this->actingAs($user)->get('/dashboard')->assertOk();
+
+        $this->assertSame('zh', app()->getLocale());
+    }
+}</code></pre></div>
+</section>
+
+<section id="checklist"><h2>15. Checklist</h2>
+<ul>
+  <li>One allowlist of supported locales, referenced everywhere (middleware, controller, routes, tests).</li>
+  <li>Locale set by middleware on every request: session, then user record, then <code>Accept-Language</code>, then fallback.</li>
+  <li>Language switch is a <code>POST</code> with CSRF; persist to the user record when signed in.</li>
+  <li>All interface strings go through <code>__()</code> or <code>trans_choice()</code>; no concatenated fragments.</li>
+  <li><code>&lt;html lang dir&gt;</code> set from the locale; logical Tailwind utilities; code and SKUs kept LTR.</li>
+  <li>Carbon locale and <code>Number</code> formatting follow the request locale.</li>
+  <li>Validation and framework files translated for every locale (Laravel Lang helps).</li>
+  <li>API responses carry a stable error code plus a translated message.</li>
+  <li>Database content stored per locale with an explicit fallback policy; admin forms validate every language field.</li>
+  <li>Tests cover switching, rejection of unknown locales, plurals, header detection and the saved preference.</li>
+</ul>
+<p class="text-sm text-stone-500 dark:text-stone-400">Sources: Laravel documentation on localization; <a href="https://oneuptime.com/blog/post/2026-02-03-laravel-multi-language/view" rel="noopener">“How to Build Multi-Language Applications in Laravel”</a> (OneUptime, 2026); Spatie <a href="https://spatie.be/docs/laravel-translatable" rel="noopener">laravel-translatable</a> documentation.</p>
+</section>
+
+<nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">← All lessons</a></nav>
+</article>
 </main>
 <footer class="border-t border-stone-200 dark:border-stone-800">
   <div class="mx-auto max-w-4xl px-4 py-8 text-sm text-stone-500">Laravel Course · Lessons in English and Arabic</div>
@@ -160,6 +600,8 @@ DB::transaction(function () use ($validated) {
     { sku: 'CAR-001', en: 'Car Insurance', ms: 'Insurans Kereta', zh: '汽车保险', pinyin: 'qìchē bǎoxiǎn' },
     { sku: 'LIFE-001', en: 'Life Insurance', ms: 'Insurans Hayat', zh: '人寿保险', pinyin: 'rénshòu bǎoxiǎn' },
     { sku: 'TRAVEL-001', en: 'Travel Insurance', ms: 'Insurans Perjalanan', zh: '旅游保险', pinyin: 'lǚyóu bǎoxiǎn' },
+    { sku: 'HOME-001', en: 'Home Insurance', ms: 'Insurans Rumah', zh: '房屋保险', pinyin: 'fángwū bǎoxiǎn' },
+    { sku: 'HEALTH-001', en: 'Medical Card', ms: 'Kad Perubatan', zh: '医疗卡', pinyin: 'yīliáo kǎ' },
   ];
   const locale = document.getElementById('locale');
   const search = document.getElementById('productSearch');
