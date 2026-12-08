@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Factor Authentication · Laravel Course</title>
+<meta name="description" content="Add TOTP two-factor authentication to Laravel with Fortify: install, enable, confirm with a QR code, recovery codes, the login challenge, enforcing 2FA for admins, and tests.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+  .flow { @apply my-5 grid gap-2 sm:grid-cols-4; }
+  .flow > div { @apply rounded-xl border border-stone-200 bg-white p-3 text-sm dark:border-stone-800 dark:bg-stone-900; }
+  .flow > div > b { @apply block text-stone-900 dark:text-white; }
+  .flow > div > span { @apply mt-1 block text-xs text-stone-500 dark:text-stone-400; }
+  .toc { @apply my-6 grid gap-x-6 gap-y-1 rounded-xl border border-stone-200 bg-white p-5 text-sm sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-900; }
+  .toc a { @apply text-stone-700 no-underline hover:text-red-700 dark:text-stone-300 dark:hover:text-red-400; }
+  .state-btn { @apply cursor-pointer rounded-lg border border-stone-300 px-3 py-1.5 text-sm dark:border-stone-700; }
+  .state-btn[aria-pressed="true"] { @apply border-red-700 bg-red-700 text-white dark:border-red-500 dark:bg-red-600; }
+  .ui-block { @apply flex items-start gap-3 rounded-lg px-3 py-2 text-sm; }
+  .ui-block[data-on="true"] { @apply bg-emerald-50 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100; }
+  .ui-block[data-on="false"] { @apply bg-stone-100 text-stone-400 line-through dark:bg-stone-800 dark:text-stone-500; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">Skip to content</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>Laravel Course
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="index.html#lessons">Lessons</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-4xl px-4 py-12">
+<article class="lesson" lang="en" dir="ltr">
+<p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">Authentication</p>
+<h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">Two-Factor Authentication with Fortify</h1>
+<p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">Add authenticator-app codes to a Laravel login. Fortify supplies the routes, encryption and verification; you build the screens, decide who must use 2FA, and test it. Works on Laravel 11, 12 and 13.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#why">1. What 2FA protects against</a>
+  <a href="#install">2. Install Fortify</a>
+  <a href="#enable">3. Turn on the feature</a>
+  <a href="#model">4. User model and columns</a>
+  <a href="#routes">5. The routes Fortify adds</a>
+  <a href="#password-confirm">6. Password confirmation</a>
+  <a href="#settings">7. The settings page</a>
+  <a href="#challenge">8. The login challenge</a>
+  <a href="#recovery">9. Recovery codes and lost phones</a>
+  <a href="#enforce">10. Require 2FA for admins</a>
+  <a href="#events">11. Events and audit logging</a>
+  <a href="#testing">12. Testing</a>
+  <a href="#checklist">13. Checklist</a>
+</nav>
+
+<section id="why"><h2>1. What 2FA protects against</h2>
+<p>Passwords leak: reused across sites, phished, or dumped in a breach. Attackers replay those lists against your login form, which is called credential stuffing. A second factor means a correct password alone is not enough.</p>
+<p>Fortify implements <b>TOTP</b> (time-based one-time passwords, RFC 6238). The server and the user’s authenticator app share a secret. Both derive a six-digit code from that secret and the current 30-second time window, so the app works offline. Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden and Aegis all support it.</p>
+<div class="flow" role="list">
+  <div role="listitem"><b>1 · Enable</b><span>Fortify generates a secret and recovery codes</span></div>
+  <div role="listitem"><b>2 · Scan</b><span>User scans the QR code into their app</span></div>
+  <div role="listitem"><b>3 · Confirm</b><span>User types one code to prove the scan worked</span></div>
+  <div role="listitem"><b>4 · Log in</b><span>Password, then a code on the challenge page</span></div>
+</div>
+<div class="note">Fortify is a headless backend. It registers routes and controllers but ships no HTML. Every view on this page is yours to build. If you started from a Laravel starter kit, check for <code>config/fortify.php</code> first: Fortify and its 2FA screens may already be installed.</div>
+</section>
+
+<section id="install"><h2>2. Install Fortify</h2>
+<div class="code"><div class="codebar"><span>Terminal</span><button class="copy">Copy</button></div><pre><code>composer require laravel/fortify
+php artisan fortify:install
+php artisan migrate</code></pre></div>
+<p><code>fortify:install</code> publishes four things: <code>config/fortify.php</code>, <code>App\Providers\FortifyServiceProvider</code> (registered for you in <code>bootstrap/providers.php</code>), action classes in <code>app/Actions/Fortify</code>, and a migration that adds the 2FA columns to <code>users</code>.</p>
+<p>Because you are building Blade views, leave <code>'views' => true</code> in the config. Set it to <code>false</code> only for an SPA that talks to Fortify over JSON.</p>
+</section>
+
+<section id="enable"><h2>3. Turn on the feature</h2>
+<div class="code"><div class="codebar"><span>config/fortify.php</span><button class="copy">Copy</button></div><pre><code>use Laravel\Fortify\Features;
+
+'features' => [
+    Features::registration(),
+    Features::resetPasswords(),
+    Features::emailVerification(),
+    Features::updateProfileInformation(),
+    Features::updatePasswords(),
+    Features::twoFactorAuthentication([
+        'confirm' => true,
+        'confirmPassword' => true,
+        // 'window' => 0,
+    ]),
+],</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Effect</th><th>Recommendation</th></tr></thead><tbody>
+<tr><td><code>confirm</code></td><td>2FA is not active until the user submits one valid code. Without it, clicking “Enable” turns 2FA on immediately, and a user who never scanned the QR code is locked out.</td><td>Always <code>true</code>.</td></tr>
+<tr><td><code>confirmPassword</code></td><td>Enabling, disabling and viewing codes require the user to have re-entered their password recently.</td><td>Always <code>true</code>. Someone at an unlocked laptop should not be able to turn 2FA off.</td></tr>
+<tr><td><code>window</code></td><td>How many extra 30-second windows either side of “now” are accepted, to absorb clock drift between server and phone.</td><td>Leave at the default. Each extra window widens the replay window.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="model"><h2>4. User model and columns</h2>
+<p>Add the <code>TwoFactorAuthenticatable</code> trait. It provides the helpers used throughout this lesson: <code>twoFactorQrCodeSvg()</code>, <code>recoveryCodes()</code>, <code>hasEnabledTwoFactorAuthentication()</code> and <code>replaceRecoveryCode()</code>.</p>
+<div class="code"><div class="codebar"><span>app/Models/User.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
+
+class User extends Authenticatable
+{
+    use Notifiable, TwoFactorAuthenticatable;
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+    ];
+}</code></pre></div>
+<p>Hiding the two secret columns keeps them out of JSON responses and <code>toArray()</code>. The published migration adds three nullable columns:</p>
+<div class="tablewrap"><table><thead><tr><th>Column</th><th>Holds</th></tr></thead><tbody>
+<tr><td><code>two_factor_secret</code></td><td>The TOTP shared secret, encrypted with <code>APP_KEY</code>.</td></tr>
+<tr><td><code>two_factor_recovery_codes</code></td><td>A JSON array of eight one-time recovery codes, encrypted with <code>APP_KEY</code>.</td></tr>
+<tr><td><code>two_factor_confirmed_at</code></td><td>When the user confirmed setup. With <code>confirm</code> on, 2FA is active only when this is set.</td></tr>
+</tbody></table></div>
+<div class="note">Both secrets are encrypted with <code>APP_KEY</code>. If you rotate the key, put the old one in <code>APP_PREVIOUS_KEYS</code> so existing secrets still decrypt. Losing the old key silently breaks 2FA for every enrolled user.</div>
+</section>
+
+<section id="routes"><h2>5. The routes Fortify adds</h2>
+<p>All <code>/user/…</code> routes require an authenticated session. With <code>confirmPassword</code> on, they also pass through Laravel’s <code>password.confirm</code> middleware.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th><th>Session <code>status</code> on success</th></tr></thead><tbody>
+<tr><td>POST</td><td><code>/user/two-factor-authentication</code></td><td>Enable: create secret and recovery codes</td><td><code>two-factor-authentication-enabled</code></td></tr>
+<tr><td>POST</td><td><code>/user/confirmed-two-factor-authentication</code></td><td>Confirm with a <code>code</code> from the app</td><td><code>two-factor-authentication-confirmed</code></td></tr>
+<tr><td>DELETE</td><td><code>/user/two-factor-authentication</code></td><td>Disable: clear all three columns</td><td><code>two-factor-authentication-disabled</code></td></tr>
+<tr><td>GET</td><td><code>/user/two-factor-qr-code</code></td><td>JSON <code>{ "svg": … }</code> for JavaScript UIs</td><td>—</td></tr>
+<tr><td>GET</td><td><code>/user/two-factor-secret-key</code></td><td>JSON with the raw secret, for manual entry</td><td>—</td></tr>
+<tr><td>GET</td><td><code>/user/two-factor-recovery-codes</code></td><td>JSON array of current recovery codes</td><td>—</td></tr>
+<tr><td>POST</td><td><code>/user/two-factor-recovery-codes</code></td><td>Regenerate recovery codes</td><td><code>recovery-codes-generated</code></td></tr>
+<tr><td>GET / POST</td><td><code>/two-factor-challenge</code></td><td>Login challenge: <code>code</code> or <code>recovery_code</code></td><td>Redirect to <code>fortify.home</code></td></tr>
+</tbody></table></div>
+<p>Blade forms receive a redirect with the status above. XHR requests get JSON status codes instead: 200 for enable and confirm, 204 for a passed challenge and 422 for a wrong code.</p>
+</section>
+
+<section id="password-confirm"><h2>6. Password confirmation</h2>
+<p>With <code>confirmPassword</code> on, the first visit to any 2FA route redirects to Fortify’s confirm-password screen. Register a view for it, or users hit a dead end.</p>
+<div class="code"><div class="codebar"><span>app/Providers/FortifyServiceProvider.php · boot()</span><button class="copy">Copy</button></div><pre><code>use Laravel\Fortify\Fortify;
+
+public function boot(): void
+{
+    Fortify::loginView(fn () =&gt; view('auth.login'));
+    Fortify::confirmPasswordView(fn () =&gt; view('auth.confirm-password'));
+    Fortify::twoFactorChallengeView(fn () =&gt; view('auth.two-factor-challenge'));
+
+    // ...rate limiters published by fortify:install stay below
+}</code></pre></div>
+<div class="code"><div class="codebar"><span>resources/views/auth/confirm-password.blade.php</span><button class="copy">Copy</button></div><pre><code>&lt;form method="POST" action="{{ route('password.confirm') }}"&gt;
+    @csrf
+    &lt;p&gt;Please confirm your password to continue.&lt;/p&gt;
+
+    &lt;label for="password"&gt;Password&lt;/label&gt;
+    &lt;input id="password" name="password" type="password" required autocomplete="current-password" autofocus&gt;
+    @error('password') &lt;p role="alert"&gt;{{ $message }}&lt;/p&gt; @enderror
+
+    &lt;button type="submit"&gt;Confirm&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p>After a successful confirmation, Laravel remembers it for <code>auth.password_timeout</code> seconds (three hours by default) and sends the user back to the page they asked for.</p>
+</section>
+
+<section id="settings"><h2>7. The settings page</h2>
+<p>A user is in one of three states. The page should show different controls in each, and should never show the QR code or recovery codes once setup is finished.</p>
+<div class="tablewrap"><table><thead><tr><th>State</th><th>Database</th><th>Show</th></tr></thead><tbody>
+<tr><td>Off</td><td><code>two_factor_secret</code> is null</td><td>An “Enable” button.</td></tr>
+<tr><td>Pending</td><td>Secret set, <code>two_factor_confirmed_at</code> null</td><td>QR code, secret key for manual entry, a code input and “Cancel”.</td></tr>
+<tr><td>On</td><td>Both set</td><td>“Regenerate recovery codes” and “Disable”. Recovery codes only immediately after confirming or regenerating.</td></tr>
+</tbody></table></div>
+
+<h3>Try it: what the page renders in each state</h3>
+<div class="my-5 rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+  <div class="flex flex-wrap gap-2" role="group" aria-label="2FA state">
+    <button type="button" class="state-btn" data-state="off" aria-pressed="true">Off</button>
+    <button type="button" class="state-btn" data-state="pending" aria-pressed="false">Pending</button>
+    <button type="button" class="state-btn" data-state="confirmed" aria-pressed="false">Just confirmed</button>
+    <button type="button" class="state-btn" data-state="on" aria-pressed="false">On, later visit</button>
+  </div>
+  <div id="stateBlocks" class="mt-4 grid gap-2" aria-live="polite"></div>
+  <p id="stateNote" class="mt-3 text-sm text-stone-500 dark:text-stone-400"></p>
+</div>
+
+<div class="code"><div class="codebar"><span>resources/views/profile/two-factor.blade.php</span><button class="copy">Copy</button></div><pre><code>@php($user = auth()-&gt;user())
+
+@if (session('status') === 'two-factor-authentication-enabled')
+    &lt;p role="status"&gt;Scan the QR code, then enter a code from your app to finish.&lt;/p&gt;
+@elseif (session('status') === 'two-factor-authentication-confirmed')
+    &lt;p role="status"&gt;Two-factor authentication is on.&lt;/p&gt;
+@endif
+
+@if (is_null($user-&gt;two_factor_secret))
+    {{-- State: off --}}
+    &lt;form method="POST" action="{{ route('two-factor.enable') }}"&gt;
+        @csrf
+        &lt;button type="submit"&gt;Enable two-factor authentication&lt;/button&gt;
+    &lt;/form&gt;
+
+@elseif (is_null($user-&gt;two_factor_confirmed_at))
+    {{-- State: pending — QR shown only until confirmed --}}
+    &lt;div aria-label="QR code"&gt;{!! $user-&gt;twoFactorQrCodeSvg() !!}&lt;/div&gt;
+    &lt;p&gt;Can’t scan? Enter this key: &lt;code&gt;{{ decrypt($user-&gt;two_factor_secret) }}&lt;/code&gt;&lt;/p&gt;
+
+    &lt;form method="POST" action="{{ route('two-factor.confirm') }}"&gt;
+        @csrf
+        &lt;label for="code"&gt;Code from your app&lt;/label&gt;
+        &lt;input id="code" name="code" inputmode="numeric" pattern="[0-9]*"
+               autocomplete="one-time-code" required autofocus&gt;
+        @error('code', 'confirmTwoFactorAuthentication') &lt;p role="alert"&gt;{{ $message }}&lt;/p&gt; @enderror
+        &lt;button type="submit"&gt;Confirm&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;form method="POST" action="{{ route('two-factor.disable') }}"&gt;
+        @csrf @method('DELETE')
+        &lt;button type="submit"&gt;Cancel setup&lt;/button&gt;
+    &lt;/form&gt;
+
+@else
+    {{-- State: on --}}
+    @if (in_array(session('status'), ['two-factor-authentication-confirmed', 'recovery-codes-generated']))
+        &lt;p&gt;Store these recovery codes somewhere safe. Each works once.&lt;/p&gt;
+        &lt;ul&gt;
+            @foreach ($user-&gt;recoveryCodes() as $code)
+                &lt;li&gt;&lt;code&gt;{{ $code }}&lt;/code&gt;&lt;/li&gt;
+            @endforeach
+        &lt;/ul&gt;
+    @endif
+
+    &lt;form method="POST" action="{{ url('/user/two-factor-recovery-codes') }}"&gt;
+        @csrf
+        &lt;button type="submit"&gt;Regenerate recovery codes&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;form method="POST" action="{{ route('two-factor.disable') }}"&gt;
+        @csrf @method('DELETE')
+        &lt;button type="submit"&gt;Disable two-factor authentication&lt;/button&gt;
+    &lt;/form&gt;
+@endif</code></pre></div>
+<p>Notes on this view:</p>
+<ul>
+  <li><b>No Enable button in the pending state.</b> Posting to enable again replaces the secret, so a QR code the user already scanned would stop working.</li>
+  <li><b>The QR code is an inline SVG</b> generated on the server. Use <code>{!! !!}</code> for it because it is trusted markup produced by Fortify, never user input.</li>
+  <li><b>The confirm error bag</b> is named <code>confirmTwoFactorAuthentication</code>, so <code>@error</code> needs the bag name as its second argument.</li>
+  <li><b>Codes appear once.</b> Showing recovery codes or the QR code on every visit turns the settings page into a way to clone the second factor from an unlocked session.</li>
+</ul>
+</section>
+
+<section id="challenge"><h2>8. The login challenge</h2>
+<p>When a user with confirmed 2FA submits a correct password, Fortify does <b>not</b> log them in. It stores their id in the session as <code>login.id</code> and redirects to <code>/two-factor-challenge</code>. Only a valid code completes the login. The JSON login response for SPAs includes <code>"two_factor": true</code> in this case.</p>
+<div class="code"><div class="codebar"><span>resources/views/auth/two-factor-challenge.blade.php</span><button class="copy">Copy</button></div><pre><code>&lt;div x-data="{ recovery: false }"&gt;
+    &lt;form method="POST" action="{{ url('/two-factor-challenge') }}"&gt;
+        @csrf
+
+        &lt;div x-show="! recovery"&gt;
+            &lt;label for="code"&gt;Authentication code&lt;/label&gt;
+            &lt;input id="code" name="code" inputmode="numeric" pattern="[0-9]*"
+                   autocomplete="one-time-code" autofocus x-bind:disabled="recovery"&gt;
+        &lt;/div&gt;
+
+        &lt;div x-show="recovery" x-cloak&gt;
+            &lt;label for="recovery_code"&gt;Recovery code&lt;/label&gt;
+            &lt;input id="recovery_code" name="recovery_code" autocomplete="off"
+                   x-bind:disabled="! recovery"&gt;
+        &lt;/div&gt;
+
+        @error('code') &lt;p role="alert"&gt;{{ $message }}&lt;/p&gt; @enderror
+        @error('recovery_code') &lt;p role="alert"&gt;{{ $message }}&lt;/p&gt; @enderror
+
+        &lt;button type="submit"&gt;Log in&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;button type="button" x-on:click="recovery = ! recovery"&gt;
+        &lt;span x-show="! recovery"&gt;Use a recovery code instead&lt;/span&gt;
+        &lt;span x-show="recovery"&gt;Use an authentication code&lt;/span&gt;
+    &lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<p>The toggle uses Alpine.js. Without Alpine, render two separate forms. Disabling the hidden input matters: Fortify checks <code>code</code> first, and an empty submitted field still counts as present.</p>
+<h3>Rate limiting the challenge</h3>
+<p>A six-digit code has one million possibilities, so the challenge must be throttled. <code>fortify:install</code> publishes a limiter keyed on the pending login, and the config wires it to the challenge route. Keep both.</p>
+<div class="code"><div class="codebar"><span>app/Providers/FortifyServiceProvider.php · published by fortify:install</span><button class="copy">Copy</button></div><pre><code>RateLimiter::for('two-factor', function (Request $request) {
+    return Limit::perMinute(5)-&gt;by($request-&gt;session()-&gt;get('login.id'));
+});</code></pre></div>
+<div class="code"><div class="codebar"><span>config/fortify.php</span><button class="copy">Copy</button></div><pre><code>'limiters' =&gt; [
+    'login' =&gt; 'login',
+    'two-factor' =&gt; 'two-factor',
+],</code></pre></div>
+</section>
+
+<section id="recovery"><h2>9. Recovery codes and lost phones</h2>
+<p>Fortify generates eight recovery codes when 2FA is enabled. Each code works once. When one is used at the challenge, Fortify replaces it with a fresh code, so the user always has eight. Tell users to regenerate after using one, since they have not seen the replacement.</p>
+<div class="tablewrap"><table><thead><tr><th>Situation</th><th>What the user does</th></tr></thead><tbody>
+<tr><td>New phone, old phone still works</td><td>Disable 2FA, enable it again and scan with the new phone.</td></tr>
+<tr><td>Phone lost, recovery codes saved</td><td>Log in with a recovery code, disable 2FA, re-enrol, then regenerate codes.</td></tr>
+<tr><td>Phone lost, no recovery codes</td><td>Contact support. An administrator resets 2FA after verifying identity out of band.</td></tr>
+</tbody></table></div>
+<p>The support reset is a deliberate, audited action. An artisan command keeps it off the web UI and leaves a log entry.</p>
+<div class="code"><div class="codebar"><span>routes/console.php</span><button class="copy">Copy</button></div><pre><code>use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
+
+Artisan::command('two-factor:reset {email} {--reason=}', function (string $email) {
+    $user = User::where('email', $email)-&gt;firstOrFail();
+
+    $user-&gt;forceFill([
+        'two_factor_secret' =&gt; null,
+        'two_factor_recovery_codes' =&gt; null,
+        'two_factor_confirmed_at' =&gt; null,
+    ])-&gt;save();
+
+    Log::warning('2FA reset by operator', [
+        'user_id' =&gt; $user-&gt;id,
+        'reason' =&gt; $this-&gt;option('reason'),
+    ]);
+
+    $this-&gt;info("Two-factor authentication reset for {$email}.");
+})-&gt;purpose('Reset 2FA for a user who lost their device');</code></pre></div>
+<div class="note">Recovery is the weakest link. An attacker who can talk support into a reset bypasses 2FA entirely. Write down what identity proof support requires, and email the user whenever their 2FA is reset.</div>
+</section>
+
+<section id="enforce"><h2>10. Require 2FA for admins</h2>
+<p>Fortify makes 2FA optional per user. To require it for a role, add middleware that sends unenrolled admins to the settings page. The middleware must let through every route the enrolment itself needs, including the password-confirm screen, or admins get stuck in a redirect loop.</p>
+<div class="code"><div class="codebar"><span>app/Http/Middleware/RequireTwoFactor.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class RequireTwoFactor
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $user = $request-&gt;user();
+
+        if (! $user || $user-&gt;hasEnabledTwoFactorAuthentication()) {
+            return $next($request);
+        }
+
+        $allowed = $request-&gt;routeIs('profile.security', 'logout')
+            || $request-&gt;is(
+                'user/two-factor-*',
+                'user/confirmed-two-factor-authentication',
+                'user/confirm-password',
+                'user/confirmed-password-status',
+            );
+
+        if ($allowed) {
+            return $next($request);
+        }
+
+        return redirect()-&gt;route('profile.security')
+            -&gt;with('status', 'two-factor-required');
+    }
+}</code></pre></div>
+<p><code>hasEnabledTwoFactorAuthentication()</code> respects the <code>confirm</code> option, so a pending setup does not count as enrolled. Apply the middleware only to the area that needs it. Here, admin access is decided by a gate, as in the roles and permissions lesson.</p>
+<div class="code"><div class="codebar"><span>routes/web.php</span><button class="copy">Copy</button></div><pre><code>use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Middleware\RequireTwoFactor;
+
+Route::view('/settings/security', 'profile.two-factor')
+    -&gt;middleware('auth')
+    -&gt;name('profile.security');
+
+Route::middleware(['auth', 'can:access-admin', RequireTwoFactor::class])
+    -&gt;prefix('admin')
+    -&gt;name('admin.')
+    -&gt;group(function () {
+        Route::get('/dashboard', DashboardController::class)-&gt;name('dashboard');
+    });</code></pre></div>
+</section>
+
+<section id="events"><h2>11. Events and audit logging</h2>
+<p>Fortify dispatches events in the <code>Laravel\Fortify\Events</code> namespace at each step. Listening to them gives you an audit trail and lets you email users about security changes.</p>
+<div class="tablewrap"><table><thead><tr><th>Event</th><th>Fired when</th></tr></thead><tbody>
+<tr><td><code>TwoFactorAuthenticationEnabled</code></td><td>A secret is generated (pending state).</td></tr>
+<tr><td><code>TwoFactorAuthenticationConfirmed</code></td><td>The user confirms setup with a valid code.</td></tr>
+<tr><td><code>TwoFactorAuthenticationDisabled</code></td><td>2FA is turned off.</td></tr>
+<tr><td><code>TwoFactorAuthenticationChallenged</code></td><td>A correct password leads to the challenge page.</td></tr>
+<tr><td><code>TwoFactorAuthenticationFailed</code></td><td>A wrong code or recovery code is submitted.</td></tr>
+<tr><td><code>RecoveryCodesGenerated</code></td><td>The user regenerates recovery codes.</td></tr>
+<tr><td><code>RecoveryCodeReplaced</code></td><td>A recovery code is used and swapped for a new one.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="codebar"><span>app/Listeners/NotifyTwoFactorDisabled.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Listeners;
+
+use App\Notifications\TwoFactorDisabledNotice;
+use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
+
+class NotifyTwoFactorDisabled
+{
+    public function handle(TwoFactorAuthenticationDisabled $event): void
+    {
+        $event-&gt;user-&gt;notify(new TwoFactorDisabledNotice());
+    }
+}</code></pre></div>
+<p>Laravel discovers listeners in <code>app/Listeners</code> automatically from the type-hinted event, so no registration is needed.</p>
+</section>
+
+<section id="testing"><h2>12. Testing</h2>
+<p>Fortify uses the <code>pragmarx/google2fa</code> library internally. Tests can use it to create a secret and compute the current valid code.</p>
+<div class="code"><div class="codebar"><span>tests/Feature/TwoFactorAuthenticationTest.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PragmaRX\Google2FA\Google2FA;
+use Tests\TestCase;
+
+class TwoFactorAuthenticationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function userWithTwoFactor(string $secret, array $recovery = ['recovery-one']): User
+    {
+        return User::factory()-&gt;create()-&gt;forceFill([
+            'two_factor_secret' =&gt; encrypt($secret),
+            'two_factor_recovery_codes' =&gt; encrypt(json_encode($recovery)),
+            'two_factor_confirmed_at' =&gt; now(),
+        ]);
+    }
+
+    public function test_password_alone_does_not_log_in_a_2fa_user(): void
+    {
+        $user = $this-&gt;userWithTwoFactor(app(Google2FA::class)-&gt;generateSecretKey());
+        $user-&gt;save();
+
+        $this-&gt;post('/login', ['email' =&gt; $user-&gt;email, 'password' =&gt; 'password'])
+            -&gt;assertRedirect('/two-factor-challenge');
+
+        $this-&gt;assertGuest();
+    }
+
+    public function test_valid_code_completes_login(): void
+    {
+        $google2fa = app(Google2FA::class);
+        $secret = $google2fa-&gt;generateSecretKey();
+        $user = $this-&gt;userWithTwoFactor($secret);
+        $user-&gt;save();
+
+        $this-&gt;post('/login', ['email' =&gt; $user-&gt;email, 'password' =&gt; 'password']);
+        $this-&gt;post('/two-factor-challenge', ['code' =&gt; $google2fa-&gt;getCurrentOtp($secret)]);
+
+        $this-&gt;assertAuthenticatedAs($user);
+    }
+
+    public function test_wrong_code_is_rejected(): void
+    {
+        $user = $this-&gt;userWithTwoFactor(app(Google2FA::class)-&gt;generateSecretKey());
+        $user-&gt;save();
+
+        $this-&gt;post('/login', ['email' =&gt; $user-&gt;email, 'password' =&gt; 'password']);
+        $this-&gt;post('/two-factor-challenge', ['code' =&gt; '000000'])
+            -&gt;assertSessionHasErrors('code');
+
+        $this-&gt;assertGuest();
+    }
+
+    public function test_recovery_code_works_once(): void
+    {
+        $user = $this-&gt;userWithTwoFactor(app(Google2FA::class)-&gt;generateSecretKey());
+        $user-&gt;save();
+
+        $this-&gt;post('/login', ['email' =&gt; $user-&gt;email, 'password' =&gt; 'password']);
+        $this-&gt;post('/two-factor-challenge', ['recovery_code' =&gt; 'recovery-one']);
+
+        $this-&gt;assertAuthenticatedAs($user);
+        $this-&gt;assertNotContains('recovery-one', $user-&gt;fresh()-&gt;recoveryCodes());
+    }
+
+    public function test_unenrolled_admin_is_sent_to_security_settings(): void
+    {
+        $admin = User::factory()-&gt;admin()-&gt;create();
+
+        $this-&gt;actingAs($admin)-&gt;get('/admin/dashboard')
+            -&gt;assertRedirect(route('profile.security'));
+    }
+}</code></pre></div>
+<p>The last test assumes an <code>admin()</code> factory state that satisfies your <code>access-admin</code> gate. Adjust it to however your app grants admin access.</p>
+</section>
+
+<section id="checklist"><h2>13. Checklist</h2>
+<ul>
+  <li><code>Features::twoFactorAuthentication()</code> enabled with <code>confirm</code> and <code>confirmPassword</code> both <code>true</code>.</li>
+  <li><code>TwoFactorAuthenticatable</code> on <code>User</code>; secret columns in <code>$hidden</code>.</li>
+  <li>Views registered for login, confirm-password and the two-factor challenge.</li>
+  <li>QR code shown only while pending; recovery codes shown only right after confirming or regenerating.</li>
+  <li>The <code>two-factor</code> rate limiter is still in <code>FortifyServiceProvider</code> and the config.</li>
+  <li>Admin area protected by middleware that exempts the enrolment and password-confirm routes.</li>
+  <li>A written, audited process for resetting 2FA when a user loses their device.</li>
+  <li><code>APP_PREVIOUS_KEYS</code> used whenever <code>APP_KEY</code> is rotated.</li>
+  <li>Events logged; users notified when 2FA is disabled or reset.</li>
+  <li>Tests cover the challenge redirect, valid and invalid codes, single-use recovery codes and admin enforcement.</li>
+</ul>
+<p>TOTP codes can still be phished by a fake login page that relays them in real time. Passkeys (WebAuthn) are bound to your domain and resist that. Treat TOTP as the baseline you ship now, and consider passkeys as a later addition for high-value accounts.</p>
+<p class="text-sm text-stone-500 dark:text-stone-400">Sources: <a href="https://laravel.com/php/docs/fortify#two-factor-authentication" rel="noopener">Laravel Fortify documentation</a>; <a href="https://stackshield.io/blog/laravel-two-factor-authentication-fortify" rel="noopener">“Adding Two-Factor Authentication to Laravel with Fortify”</a> (StackShield, 2026), with its QR code, recovery code and middleware examples corrected.</p>
+</section>
+
+<nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">← All lessons</a></nav>
+</article>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-4xl px-4 py-8 text-sm text-stone-500">Laravel Course · Lessons in English and Arabic</div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script>
+(() => {
+  const blocks = [
+    ['enable', 'Enable button'],
+    ['qr', 'QR code and secret key'],
+    ['confirm', 'Code input and Confirm button'],
+    ['cancel', 'Cancel setup button'],
+    ['codes', 'Recovery codes list'],
+    ['regen', 'Regenerate recovery codes button'],
+    ['disable', 'Disable button'],
+  ];
+  const states = {
+    off: { on: ['enable'], note: 'two_factor_secret is null. Only the Enable button is shown.' },
+    pending: { on: ['qr', 'confirm', 'cancel'], note: 'Secret exists, two_factor_confirmed_at is null. Login is not yet protected.' },
+    confirmed: { on: ['codes', 'regen', 'disable'], note: 'Session status is two-factor-authentication-confirmed, so recovery codes are shown this one time.' },
+    on: { on: ['regen', 'disable'], note: 'A later visit: no QR code and no recovery codes. Regenerating shows a fresh set once.' },
+  };
+  const wrap = document.getElementById('stateBlocks');
+  const note = document.getElementById('stateNote');
+  const buttons = document.querySelectorAll('.state-btn');
+  function render(state) {
+    wrap.replaceChildren();
+    for (const [key, label] of blocks) {
+      const on = states[state].on.includes(key);
+      const row = document.createElement('div');
+      row.className = 'ui-block';
+      row.dataset.on = String(on);
+      row.textContent = (on ? 'Shown: ' : 'Hidden: ') + label;
+      wrap.append(row);
+    }
+    note.textContent = states[state].note;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => render(b.dataset.state)));
+  render('off');
+})();
+</script>
+</body>
+</html>

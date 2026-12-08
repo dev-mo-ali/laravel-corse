@@ -9,9 +9,10 @@
 | Page | Language | Topic |
 |------|----------|-------|
 | `index.html` | EN + AR | Landing page and lesson list |
-| `laravel-ecosystem.html` | EN | Laravel ecosystem map |
-| `laravel-roles-permissions.html` | EN | Roles & permissions with Spatie v8 |
-| `laravel-roles-permissions-ar.html` | AR | Interactive roles & permissions lesson |
-| `laravel-quote-ownership-ar.html` | AR | Quote ownership and status in policies |
-| `laravel-localization.html` | EN | Multilingual setup |
-| `laravel-file-permissions.html` | EN | Secure file permissions for deployment |
+| `ecosystem.html` | EN | Laravel ecosystem map |
+| `roles-permissions.html` | EN | Roles & permissions with Spatie v8 |
+| `roles-permissions-ar.html` | AR | Interactive roles & permissions lesson |
+| `quote-ownership-ar.html` | AR | Quote ownership and status in policies |
+| `two-factor-auth.html` | EN | Two-factor authentication with Fortify |
+| `localization.html` | EN | Multilingual setup |
+| `file-permissions.html` | EN | Secure file permissions for deployment |
