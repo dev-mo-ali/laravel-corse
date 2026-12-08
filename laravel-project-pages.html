@@ -1,0 +1,801 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project conversations · Laravel Notes</title><style>
+:root{--bg:#f6f5f1;--paper:#fff;--ink:#24242a;--muted:#65666e;--line:#e1e1db;--red:#cc4033;--soft:#fbe9e4;--code:#20232d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}body.dark{--bg:#12151b;--paper:#1b2028;--ink:#eeeee9;--muted:#b1b6c0;--line:#343b46;--red:#ff9184;--soft:#3a2525}a{color:var(--red);text-underline-offset:4px}button,input,select{font:inherit}button,select{cursor:pointer}button,.action{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 14px;text-decoration:none}button:hover,.action:hover{border-color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.side{border-inline-end:1px solid var(--line);padding:30px 22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:800;text-decoration:none;color:var(--ink)}.logo{background:var(--red);color:white;display:grid;place-items:center;width:35px;height:35px;border-radius:9px}.side small{display:block;color:var(--muted);margin:20px 0 7px;text-transform:uppercase;letter-spacing:.12em;font-size:10px}.side nav a{display:block;padding:8px 10px;font-size:13px;line-height:1.5;border-radius:7px;color:var(--muted);text-decoration:none;margin:4px 0}.side nav a.active{background:var(--soft);color:var(--red);font-weight:700}.side nav a:hover{background:var(--soft)}main{max-width:1240px;width:100%;padding:30px clamp(22px,5vw,72px) 70px;margin:auto}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:44px;color:var(--muted);font-size:12px}.tools{display:flex;gap:7px}.tools button{font-size:12px;padding:5px 10px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;color:var(--red);font-size:11px;font-weight:800}h1{font-size:clamp(32px,4.5vw,61px);line-height:1.12;letter-spacing:-.045em;max-width:900px;margin:18px 0 20px}h1 span{color:var(--red)}.lead{font-size:18px;max-width:740px;color:var(--muted);margin-bottom:28px}.stats{display:flex;gap:30px;border-block:1px solid var(--line);padding:18px 0;margin:30px 0}.stats b{font-size:27px;display:block;line-height:1.3}.stats span{font-size:12px;color:var(--muted)}.searchline{display:flex;gap:12px;margin:28px 0 12px}input,select{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:12px}.searchline select{width:200px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:23px;position:relative;transition:transform .15s}.card:hover{transform:translateY(-3px);border-color:var(--red)}.card h2{font-size:20px;line-height:1.35;margin:13px 0}.card h2 a{color:var(--ink);text-decoration:none}.card p{font-size:14px;color:var(--muted)}.tag{font:700 10px system-ui;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}.cardfoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.article{max-width:900px}.article h1{font-size:clamp(30px,3.8vw,49px);overflow-wrap:anywhere}.article section{margin:36px 0;padding-top:20px;border-top:1px solid var(--line)}h2{font-size:25px;line-height:1.4;letter-spacing:-.025em}h3{font-size:18px}.article p,.article li{max-width:840px}.article ul,.article ol{padding-inline-start:25px}.muted{color:var(--muted);font-size:13px}.note{background:var(--soft);border-inline-start:3px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin:18px 0}.code{direction:ltr;text-align:left;background:var(--code);color:#edf2fc;border-radius:11px;overflow:hidden;margin:18px 0}.codebar{padding:7px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #414653;color:#b9c4d8;font:12px Consolas,monospace}.codebar button{background:#343b49;color:#fff;border-color:#596276;font-size:12px;padding:3px 10px}pre{margin:0;padding:18px;overflow:auto;line-height:1.65;tab-size:4;font-size:13px}code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}p code,td code,li code{background:var(--soft);padding:2px 4px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line)}th{background:var(--soft)}tr:last-child td{border-bottom:0}.topicgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}details{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:10px}summary{cursor:pointer;font-weight:700}details p{font-size:14px;color:var(--muted)}.demo{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:12px;display:grid;gap:15px}.demo label{font-size:13px;font-weight:600}.product{padding:12px 0;border-bottom:1px solid var(--line)}.product small{display:block;color:var(--muted)}.message{background:var(--paper);padding:18px;border:1px solid var(--line);border-radius:10px;margin:15px 0}.message span{font-size:10px;color:var(--red);letter-spacing:.1em}.footnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}.scope{font-size:12px;color:var(--muted);max-width:800px}footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}.skip{position:fixed;top:-100px;background:var(--paper);padding:10px;z-index:5}.skip:focus{top:0}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:18px 22px}.side small,.side nav{display:none}main{padding:22px}.topbar{margin-bottom:30px}}@media(max-width:560px){.cards,.topicgrid{grid-template-columns:1fr}.searchline{flex-direction:column}.searchline select{width:100%}.stats{gap:24px}.topbar{align-items:start}.tools{flex-wrap:wrap}.lead{font-size:16px}}@media print{.side,.topbar,.tools,.copy,.searchline,.footnav{display:none}.shell{display:block}body{background:#fff;color:#111}main{max-width:none;padding:0}.article{max-width:none}.code{background:#eee;color:#111}pre{white-space:pre-wrap}section{break-inside:auto}a{color:inherit}.cards{display:block}.card{break-inside:avoid;margin-bottom:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><aside class="side"><a class="brand" href="#home"><span class="logo">L</span>Laravel / Notes</a><small>Project conversations</small><nav><a class="" href="#ecosystem" dir="auto">Organize Laravel Categories</a><a class="" href="#roles-implementation" dir="auto">Laravel Roles Permissions Implementation</a><a class="" href="#roles-ar" dir="auto">شرح الأدوار والصلاحيات</a><a class="" href="#file-permissions" dir="auto">Secure Permissions Review</a><a class="" href="#localization" dir="auto">Laravel Multilingual Setup</a><a class="" href="#github-connection" dir="auto">Connect project GitHub</a><a class="" href="#github-pages" dir="auto">Prepare GitHub Pages</a><a class="" href="#greeting" dir="auto">Respond to greeting</a><a class="" href="#previous-attempt" dir="auto">all chats in this projects, make it web pages</a><a class="" href="#previous-attempt-laravel" dir="auto">all chats in this project (Laravel) , make it web pages</a></nav><small>Moh’s project collection</small></aside><main id="main"><header class="topbar"><span>PROJECT / LARAVEL</span><div class="tools"><button id="theme">Light / dark</button><button id="print">Print</button></div></header><div id="homeView"><div class="eyebrow">Your conversations, connected</div><h1>The Laravel<br><span>project notebook.</span></h1><p class="lead">Explore the framework, build access rules, translate your products, and revisit the decisions behind the project.</p><div class="stats"><div><b>10</b><span>Project entries</span></div><div><b>8</b><span>Chats reviewed</span></div><div><b>2</b><span>Failed task records</span></div></div><p class="scope"><b>Coverage:</b> all ten entries visible in the expanded Laravel project list are indexed. These are organized learning pages and conversation records, not verbatim chat exports. Three user-supplied shared chats were reviewed to expand and verify the content. The two failed tasks have status pages. Original attachments are included or linked only where available.</p><div class="searchline"><input id="search" type="search" aria-label="Search conversations" placeholder="Search policies, translations, GitHub…"><select id="category" aria-label="Filter category"><option>All</option><option>Architecture</option><option>Authorization</option><option>Localization</option><option>Operations</option><option>Project history</option></select></div><p class="muted" id="resultCount" aria-live="polite"></p><div class="cards"><article class="card" data-category="Architecture" data-search="organize laravel categories the framework map: fourteen categories, a fintech request flow, and a learning sequence.   a map of the whole application  the original conversation started with twelve framework categories. its html edition expanded the map to fourteen by separating architecture patterns and the specialized ecosystem.    core framework  lifecycle, service container, dependency injection, service providers, facades, configuration, environment variables, artisan, contracts, helpers, packages    routing &amp; http  web and api routes, controllers, middleware, requests, responses, validation, form requests, rate limiting, csrf, cors, sessions, cookies, uploads    database &amp; eloquent  models, relationships, query builder, migrations, seeders, factories, transactions, observers, casts, accessors, scopes, pagination, soft deletes, eager loading    authentication &amp; security  guards, providers, authentication, authorization, policies, gates, sanctum, passport, fortify, hashing, encryption, signed urls, password reset, mfa    frontend &amp; ui  blade, components, slots, livewire, inertia, vue, react, tailwind, vite, alpine, forms, localization    apis &amp; integrations  api resources, versioning, http client, webhooks, notifications, broadcasting, reverb, oauth, third-party sdks, idempotency    background processing  queues, jobs, workers, events, listeners, scheduling, batches, chains, failed jobs, redis, horizon    caching &amp; performance  cache, redis, tags, locks, query optimization, eager loading, octane, opcache, config cache, route cache, view cache    files, mail &amp; notifications  filesystem, storage disks, s3, temporary urls, mailables, queued mail, notifications, sms channels, markdown emails, file validation    testing &amp; code quality  phpunit, pest, unit and feature tests, http tests, database tests, factories, fakes, mocking, dusk, pint, larastan    observability &amp; debugging  logging, exception handling, telescope, pulse, horizon dashboard, pail, sentry, metrics, tracing, health checks    deployment &amp; devops  nginx, php-fpm, supervisor, systemd, cron, docker, sail, forge, vapor, cloud, environment config, ci/cd, aws, scaling    architecture &amp; patterns  services, actions, domain rules, dtos, multi-tenancy, state machines, outbox, transaction boundaries    ai &amp; specialized ecosystem  laravel ai sdk, agents, tools, conversation memory, rag, embeddings, vector search, scout, socialite, cashier, pennant      follow one wallet top-up    route and authenticate:  identify the caller and tenant.   validate and authorize:  check input, capability and wallet ownership.   execute business logic:  coordinate the top-up action and provider integration.   persist:  protect database changes with appropriate transactions and locking.   dispatch background work:  coordinate events and jobs with successful commits.   respond and observe:  return an api resource and record useful operational events.   idempotency and retry behavior belong to the design of a monetary operation. an external payment call is not automatically rolled back by a database transaction.    your learning sequence   framework internals  transactions, locking and database performance  api security and authorization  queues, retries, events and webhooks  testing and maintainability  performance and observability  ai agents, tools and rag  production reliability   the final request in this chat changed the reference links to the laravel 13 documentation structure.  open original ecosystem atlas ↗    original shared conversation  open organize laravel categories ↗  duplicate links supplied in this chat were consolidated. this page is an organized adaptation; the source link retains the original conversation.  "><span class="tag">Architecture</span><h2 dir="auto"><a href="#ecosystem">Organize Laravel Categories</a></h2><p dir="auto">The framework map: fourteen categories, a fintech request flow, and a learning sequence.</p><div class="cardfoot"><span>Reworked discussion</span><span>01 ↗</span></div></article><article class="card" data-category="Authorization" data-search="laravel roles permissions implementation a practical implementation from spatie setup to policies, api routes, scoped queries, and tests.   three decisions, three responsibilities      layer  question  example      authentication  who sent the request?  sanctum identifies the user.    permission  which capability was granted?   quotations.view.own     policy  can this user access this particular record?  check permission and  user_id .        laravel gate  copy    $user-&gt;can(&#x27;quotations.view.own&#x27;); // general capability
+$user-&gt;can(&#x27;view&#x27;, $quotation);   // record-specific decision      design the permission matrix      permission  customer  staff  manager       quotations.create   yes  —  —     quotations.view.own   yes  —  —     quotations.view.any   —  yes  yes     reports.view   —  —  yes      this example is for one organization. in a multi-tenant application, establish the authorized tenant and constrain both list queries and record checks to it.    install and configure  the source lesson uses laravel 13, spatie permission v8, a single user model, integer ids and the  web  permission guard. its api routes use  auth:sanctum . review uuid/ulid keys and tenant-specific roles before migrating.    setup  copy    composer require &quot;spatie/laravel-permission:^8.0&quot;
+php artisan vendor:publish --provider=&quot;spatie\permission\permissionserviceprovider&quot;      setup  copy    php artisan config:clear
+php artisan migrate      setup  copy    use spatie\permission\traits\hasroles;
+
+// inside the existing user class:
+use hasroles;
+
+protected string $guard_name = &#x27;web&#x27;;
+
+protected function getdefaultguardname(): string
+{
+    return $this-&gt;guard_name;
+}      roles and grants in the database      table  purpose       roles   named groups and guard names     permissions   capabilities and guard names     role_has_permissions   permissions included in each role     model_has_roles   roles assigned to a user     model_has_permissions   direct user grants        seed the intended grants    rolesandpermissionsseeder.php  copy    &lt;?php
+
+namespace database\seeders;
+
+use illuminate\database\seeder;
+use spatie\permission\models\permission;
+use spatie\permission\models\role;
+use spatie\permission\permissionregistrar;
+
+class rolesandpermissionsseeder extends seeder
+{
+    public function run(): void
+    {
+        $registrar = app(permissionregistrar::class);
+        $registrar-&gt;forgetcachedpermissions();
+
+        $roles = [
+            &#x27;customer&#x27; =&gt; [&#x27;quotations.create&#x27;, &#x27;quotations.view.own&#x27;],
+            &#x27;staff&#x27;    =&gt; [&#x27;quotations.view.any&#x27;],
+            &#x27;manager&#x27;  =&gt; [&#x27;quotations.view.any&#x27;, &#x27;reports.view&#x27;],
+        ];
+
+        foreach (array_unique(array_merge(...array_values($roles))) as $name) {
+            permission::findorcreate($name, &#x27;web&#x27;);
+        }
+
+        $registrar-&gt;forgetcachedpermissions();
+
+        foreach ($roles as $name =&gt; $permissions) {
+            role::findorcreate($name, &#x27;web&#x27;)-&gt;syncpermissions($permissions);
+        }
+    }
+}     findorcreate()  supports repeated runs.  syncpermissions()  replaces the role’s grants with the declared list, including removing manual additions not in that list.    assign roles on the server    registration  copy    use app\models\user;
+use illuminate\support\facades\db;
+use illuminate\support\facades\hash;
+
+$user = db::transaction(function () use ($validated) {
+    $user = user::create([
+        &#x27;name&#x27; =&gt; $validated[&#x27;name&#x27;],
+        &#x27;email&#x27; =&gt; $validated[&#x27;email&#x27;],
+        &#x27;password&#x27; =&gt; hash::make($validated[&#x27;password&#x27;]),
+    ]);
+
+    $user-&gt;assignrole(&#x27;customer&#x27;);
+
+    return $user;
+});    public registration chooses  customer  in server code. do not use a role supplied in the public request. existing accounts require a separate assignment step.    role assignment  copy    $user-&gt;assignrole(&#x27;staff&#x27;);     // add a role
+$user-&gt;removerole(&#x27;staff&#x27;);     // remove one role
+$user-&gt;syncroles([&#x27;manager&#x27;]);  // replace all role assignments
+$user-&gt;getallpermissions();    // inspect effective spatie grants      enforce ownership with a policy    quotationpolicy.php  copy    &lt;?php
+
+namespace app\policies;
+
+use app\models\quotation;
+use app\models\user;
+
+class quotationpolicy
+{
+    public function viewany(user $user): bool
+    {
+        return $user-&gt;can(&#x27;quotations.view.own&#x27;)
+            || $user-&gt;can(&#x27;quotations.view.any&#x27;);
+    }
+
+    public function view(user $user, quotation $quotation): bool
+    {
+        if ($user-&gt;can(&#x27;quotations.view.any&#x27;)) {
+            return true;
+        }
+
+        return $user-&gt;can(&#x27;quotations.view.own&#x27;)
+            &amp;&amp; (string) $quotation-&gt;user_id === (string) $user-&gt;getkey();
+    }
+
+    public function create(user $user): bool
+    {
+        return $user-&gt;can(&#x27;quotations.create&#x27;);
+    }
+}      routes/api.php  copy    use app\http\controllers\quotationcontroller;
+use app\http\controllers\reportcontroller;
+use app\models\quotation;
+use illuminate\support\facades\route;
+
+route::middleware(&#x27;auth:sanctum&#x27;)-&gt;group(function () {
+    route::get(&#x27;/quotations&#x27;, [quotationcontroller::class, &#x27;index&#x27;])
+        -&gt;can(&#x27;viewany&#x27;, quotation::class);
+
+    route::get(&#x27;/quotations/{quotation}&#x27;, [quotationcontroller::class, &#x27;show&#x27;])
+        -&gt;can(&#x27;view&#x27;, &#x27;quotation&#x27;);
+
+    route::post(&#x27;/quotations&#x27;, [quotationcontroller::class, &#x27;store&#x27;])
+        -&gt;can(&#x27;create&#x27;, quotation::class);
+
+    route::get(&#x27;/reports&#x27;, [reportcontroller::class, &#x27;index&#x27;])
+        -&gt;middleware(&#x27;can:reports.view&#x27;);
+});      filter collections before pagination    quotationcontroller excerpt  copy    use app\http\requests\storequotationrequest;
+use app\http\resources\quotationresource;
+use app\models\quotation;
+use illuminate\http\request;
+
+// inside quotationcontroller:
+public function index(request $request)
+{
+    $user = $request-&gt;user();
+    $query = quotation::query();
+
+    if (! $user-&gt;can(&#x27;quotations.view.any&#x27;)) {
+        $query-&gt;where(&#x27;user_id&#x27;, $user-&gt;getkey());
+    }
+
+    return quotationresource::collection($query-&gt;latest()-&gt;paginate(20));
+}
+
+public function show(quotation $quotation): quotationresource
+{
+    return new quotationresource($quotation);
+}
+
+public function store(storequotationrequest $request): quotationresource
+{
+    $quote = $request-&gt;user()-&gt;quotations()-&gt;create($request-&gt;validated());
+
+    return new quotationresource($quote);
+}     viewany()  authorizes opening the list; the query determines which rows appear. apply the same restriction to search and export. use validated, customer-editable fields when creating a record, and derive ownership from the authenticated account.    test the boundary between customers    pest feature test  copy    use app\models\quotation;
+use app\models\user;
+use database\seeders\rolesandpermissionsseeder;
+use laravel\sanctum\sanctum;
+
+it(&#x27;limits a customer to their own quotes&#x27;, function () {
+    $this-&gt;seed(rolesandpermissionsseeder::class);
+
+    $sara = user::factory()-&gt;create()-&gt;assignrole(&#x27;customer&#x27;);
+    $omar = user::factory()-&gt;create()-&gt;assignrole(&#x27;customer&#x27;);
+    $mine = quotation::factory()-&gt;create([&#x27;user_id&#x27; =&gt; $sara-&gt;id]);
+    $other = quotation::factory()-&gt;create([&#x27;user_id&#x27; =&gt; $omar-&gt;id]);
+
+    sanctum::actingas($sara);
+
+    $this-&gt;getjson(&quot;/api/quotations/{$mine-&gt;id}&quot;)-&gt;assertok();
+    $this-&gt;getjson(&quot;/api/quotations/{$other-&gt;id}&quot;)-&gt;assertforbidden();
+    $this-&gt;getjson(&#x27;/api/quotations&#x27;)
+        -&gt;assertok()
+        -&gt;assertjsoncount(1, &#x27;data&#x27;)
+        -&gt;assertjsonpath(&#x27;data.0.id&#x27;, $mine-&gt;id)
+        -&gt;assertjsonpath(&#x27;meta.total&#x27;, 1);
+});    this test assumes factories, a resource with an  id  field, the shown routes, and  refreshdatabase  configured in the test suite. also test guests, users without permissions, staff access, and cross-tenant access.  open the arabic interactive access lab ↗    original shared conversation  open laravel roles permissions implementation ↗  duplicate links supplied in this chat were consolidated. this page is an organized adaptation; the source link retains the original conversation.  "><span class="tag">Authorization</span><h2 dir="auto"><a href="#roles-implementation">Laravel Roles Permissions Implementation</a></h2><p dir="auto">A practical implementation from Spatie setup to policies, API routes, scoped queries, and tests.</p><div class="cardfoot"><span>Reworked discussion</span><span>02 ↗</span></div></article><article class="card" data-category="Authorization" data-search="شرح الأدوار والصلاحيات شرح عربي للملكية وحالة العرض، مع أمثلة rtl وكود ltr.   الدور والصلاحية وقرار الوصول  أحمد وسارة يحملان الدور نفسه  customer . هذا لا يعني أن سارة تستطيع فتح عرض أحمد. المصادقة تحدد المستخدم، والصلاحية تحدد العملية، والسياسة تفحص السجل وملكيته وحالته.    permission / policy  copy    $user-&gt;can(&#x27;quotes.update.own&#x27;); // صلاحية عامة
+$user-&gt;can(&#x27;update&#x27;, $quote);   // قرار خاص بهذا العرض      قواعد العمل في هذا النقاش      العملية  العميل  الموظف  المدير      إنشاء عرض  لنفسه  —  —    قراءة عرض  عروضه فقط  جميع العروض  جميع العروض    تعديل مسودة  عروضه فقط  —  جميع العروض    تعديل عرض مُرسل  —  —  —      أسماء الصلاحيات هنا تستخدم  quotes.* ، بينما يستخدم الدرس الآخر  quotations.* . هذان مثالان مختلفان؛ اختر تسمية واحدة عند التطبيق.    الملكية والحالة معًا  داخل  quotepolicy::update()  افحص أولًا أن الحالة  draft . بعد ذلك اسمح لصاحب صلاحية تعديل الجميع، أو لصاحب صلاحية تعديل عروضه إذا كان مالك السجل. بذلك يبقى العرض المُرسل غير قابل للتعديل حتى للمدير وفق قاعدة العمل في هذا المثال.  عند الإنشاء يحدد الخادم  user_id  والحالة الابتدائية. وعند التعديل لا تقبل من العميل تغيير الملكية أو حالة سير العمل دون مسار مخوّل.    قائمة العروض تحتاج استعلامًا مقيدًا    بعد السماح بعملية viewany  copy    $query = quote::query();
+
+if (! $user-&gt;can(&#x27;quotes.view.all&#x27;)) {
+    $query-&gt;where(&#x27;user_id&#x27;, $user-&gt;getkey());
+}
+
+return $query-&gt;latest(&#x27;id&#x27;)-&gt;paginate(20);    طبّق القيد نفسه على البحث والتصدير. وفي تطبيق متعدد الشركات، يجب أيضًا تقييد البيانات بالشركة المسموح للمستخدم الوصول إليها.    واجهة المستخدم والاختبارات    blade  copy    @can(&#x27;update&#x27;, $quote)
+    &lt;button type=&quot;submit&quot;&gt;حفظ تعديلات العرض&lt;/button&gt;
+@endcan    يبقى طلب التعديل محميًا على الخادم. اختبر أن سارة تفتح عرضها وتُمنع من عرض أحمد؛ وأن الموظف يقرأ ولا يعدّل؛ وأن المدير يعدّل المسودة ويُمنع من تعديل العرض المُرسل.    تفاصيل التصميم  الحساب في جدول  users . الأدوار تعبّر عن مسؤوليات الوصول. نوع عرض السعر مثل  individual  أو  company  يُخزّن على العرض. العضوية المدفوعة ذات تاريخ انتهاء تحتاج بيانات عضوية وفحص صلاحيتها.  الشرح والفهرس والجداول من اليمين إلى اليسار، والكود والمسارات من اليسار إلى اليمين.  افتح مختبر الوصول والدرس السابق ↗  المختبر السابق يشرح القراءة والإنشاء والتقارير؛ قواعد المسودة والإرسال في هذا الملخص تخص النقاش العربي.  "><span class="tag">Authorization</span><h2 dir="auto"><a href="#roles-ar">شرح الأدوار والصلاحيات</a></h2><p dir="auto">شرح عربي للملكية وحالة العرض، مع أمثلة RTL وكود LTR.</p><div class="cardfoot"><span>Reworked discussion</span><span>03 ↗</span></div></article><article class="card" data-category="Operations" data-search="secure permissions review understand ownership, file versus directory modes, writable paths and setgid.   what the original command did  the question reviewed project ownership by  ubuntu:www-data , directories at  755 , files at  644 , then recursive  775  on laravel’s writable directories.  recursive chmod 775 gives regular files execute permission too. use different permissions for directories and files. match the owner to the actual deployment account.    the reviewed baseline    bash · example paths  copy    project=/var/www/your-project
+sudo chown -r ubuntu:www-data &quot;$project&quot;
+
+# directories: owner rwx, group rx, others no access
+sudo find &quot;$project&quot; -type d -exec chmod 750 {} \;
+# files: owner rw, group r, others no access
+sudo find &quot;$project&quot; -type f -exec chmod 640 {} \;
+
+# laravel writable paths
+sudo find &quot;$project/storage&quot; &quot;$project/bootstrap/cache&quot; \
+  -type d -exec chmod 2770 {} \;
+sudo find &quot;$project/storage&quot; &quot;$project/bootstrap/cache&quot; \
+  -type f -exec chmod 660 {} \;    the setgid bit in  2770  makes newly created entries inherit the directory group. group inheritance does not itself guarantee group write permission for new files; the creation mode and process umask still matter.    check the assumptions    adjust the php-fpm version  copy    id ubuntu
+ps -o user,group,cmd -c php-fpm8.5    this layout assumes the web processes can access the project through the  www-data  group. parent directories must also permit traversal. keep  .env  restricted, and restrict web-process write access to the intended writable locations.  editorial correction: the source answer’s comment described “others” reading/traversing a 750 directory. with 750, others have no access. the comment above matches the actual mode.  "><span class="tag">Operations</span><h2 dir="auto"><a href="#file-permissions">Secure Permissions Review</a></h2><p dir="auto">Understand ownership, file versus directory modes, writable paths and setgid.</p><div class="cardfoot"><span>Reworked discussion</span><span>04 ↗</span></div></article><article class="card" data-category="Localization" data-search="laravel multilingual setup ui translations, three database designs, admin forms, and the 20-product english/malay/mandarin decision.   two kinds of translation  interface text belongs in laravel language files and translation helpers. product names and descriptions are business content stored in the database. the locale selects which version to display; changing it should not change the product’s sku, price or identity.    compare the database designs      design  shape  add a language  tradeoff      dedicated columns   name_en, name_ms, name_zh   schema migration  simple queries; wider table as locales grow.    json columns   name: {en, ms, zh}   add a key  compact structure; per-locale constraints and indexing need planning.    translation table   product_translations  rows  insert rows  more relationships; useful for translation workflows and reporting.      translation rows should have a unique constraint on  (product_id, locale) . eager-load the relevant translations, including fallback data, to avoid repeated queries. ordinary contains searches are different from language-aware full-text search.    the decision in your chat  you specified  20 products , english, malay and mandarin, an admin editing form, and customer search. the discussion chose  spatie laravel translatable with json columns  for that scope.    migration excerpt  copy    schema::create(&#x27;products&#x27;, function (blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;string(&#x27;sku&#x27;)-&gt;unique();
+    $table-&gt;json(&#x27;name&#x27;);
+    $table-&gt;json(&#x27;description&#x27;)-&gt;nullable();
+    $table-&gt;decimal(&#x27;price&#x27;, 10, 2);
+    $table-&gt;boolean(&#x27;is_active&#x27;)-&gt;default(true);
+    $table-&gt;timestamps();
+});      product model excerpt  copy    use spatie\translatable\hastranslations;
+
+class product extends model
+{
+    use hastranslations;
+
+    public array $translatable = [&#x27;name&#x27;, &#x27;description&#x27;];
+    protected $fillable = [&#x27;sku&#x27;, &#x27;name&#x27;, &#x27;description&#x27;, &#x27;price&#x27;, &#x27;is_active&#x27;];
+}      explore the same product in three languages   display language  english  bahasa melayu  中文 · zhōngwén    search across all translations      this browser demonstration uses a small example dataset. it is not connected to your application.   汽车保险  ·  qìchē bǎoxiǎn  means car insurance.  汽车  modifies  保险  without needing 的 here. in 汽, the 氵 radical relates to water or vapor; 车 means vehicle. pinyin search requires its own search design.    search and fallback  decide whether a search covers the selected locale or all supported locales. keep “active product” filtering outside a grouped set of or conditions so alternate-language matches cannot bypass it.    equivalent query-builder example  copy    $query = product::query()-&gt;where(&#x27;is_active&#x27;, true);
+
+if ($search !== &#x27;&#x27;) {
+    $query-&gt;where(function ($q) use ($search) {
+        $pattern = &#x27;%&#x27;.$search.&#x27;%&#x27;;
+        $q-&gt;where(&#x27;name-&gt;en&#x27;, &#x27;like&#x27;, $pattern)
+          -&gt;orwhere(&#x27;name-&gt;ms&#x27;, &#x27;like&#x27;, $pattern)
+          -&gt;orwhere(&#x27;name-&gt;zh&#x27;, &#x27;like&#x27;, $pattern);
+    });
+}
+
+$products = $query-&gt;paginate(15)-&gt;withquerystring();    this is wildcard matching:  %  and  _  in the search input have like semantics. configure translation fallback deliberately; selecting a fallback language does not create missing database translations.  the earlier chat mentioned a version-specific  wheretranslationlike()  helper. this page uses an explicit json query instead of treating that historical package-version claim as verified.    implementation checklist   validate locale against your supported-language allowlist.  set the locale for each request.  use translation helpers for interface strings.  validate admin translation fields and authorize product edits.  choose and test fallback behavior.  use rtl for arabic layouts and ltr for code.  test searches and missing translations in every supported language.   the source chat also requested a detailed tailwind css v4 field guide. this collection uses embedded css so the new pages work offline.    translation files and helpers    publish the language directory  copy    php artisan lang:publish      php language files  copy    // lang/en/messages.php
+return [&#x27;welcome&#x27; =&gt; &#x27;welcome&#x27;, &#x27;balance&#x27; =&gt; &#x27;your balance is :amount&#x27;];
+
+// lang/ar/messages.php
+return [&#x27;welcome&#x27; =&gt; &#x27;مرحباً&#x27;, &#x27;balance&#x27; =&gt; &#x27;رصيدك هو :amount&#x27;];      blade  copy    &lt;h1&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/h1&gt;
+&lt;p&gt;{{ __(&#x27;messages.balance&#x27;, [&#x27;amount&#x27; =&gt; &#x27;500 myr&#x27;]) }}&lt;/p&gt;    php files use keys such as  messages.welcome . json language files can use the source string as the key. validation, mail, notifications and api messages use the same translation system; product text remains a separate database concern.    persist and apply the selected locale  for web visitors, store a validated locale in the session. for signed-in users, a  preferred_locale  field can retain the choice across devices. the example below uses a post preference route with csrf protection and an allowlist.    language preference  copy    // routes/web.php
+route::post(&#x27;/language/{locale}&#x27;, function (string $locale) {
+    abort_unless(in_array($locale, [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;], true), 404);
+    session([&#x27;locale&#x27; =&gt; $locale]);
+    return back();
+})-&gt;name(&#x27;language.switch&#x27;);      middleware body  copy    // inside setlocale::handle(), after session middleware
+$supported = [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;];
+$locale = $request-&gt;session()-&gt;get(&#x27;locale&#x27;, config(&#x27;app.locale&#x27;));
+app()-&gt;setlocale(in_array($locale, $supported, true) ? $locale : &#x27;en&#x27;);
+return $next($request);      register middleware  copy    // inside the existing bootstrap/app.php withmiddleware callback
+$middleware-&gt;web(append: [
+    \app\http\middleware\setlocale::class,
+]);      blade language switch  copy    &lt;form method=&quot;post&quot; action=&quot;{{ route(&#x27;language.switch&#x27;, &#x27;ms&#x27;) }}&quot;&gt;
+    @csrf
+    &lt;button type=&quot;submit&quot;&gt;bahasa melayu&lt;/button&gt;
+&lt;/form&gt;    the early source example used  zh_cn ; its product examples later used  zh . this page consistently uses  zh . normalize language tags such as http  zh-cn  to your chosen application locale rather than mixing keys.    rtl and api/frontend boundaries    blade + tailwind logical utilities  copy    &lt;html lang=&quot;{{ app()-&gt;getlocale() }}&quot;
+      dir=&quot;{{ app()-&gt;getlocale() === &#x27;ar&#x27; ? &#x27;rtl&#x27; : &#x27;ltr&#x27; }}&quot;&gt;
+
+&lt;div class=&quot;ms-4 ps-6 text-start&quot;&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/div&gt;    logical start/end spacing adapts to direction. keep code blocks ltr. for apis, negotiate supported languages from  accept-language ; do not assume that a raw header is a single valid locale.    stable api code, localized message  copy    {
+  &quot;success&quot;: false,
+  &quot;code&quot;: &quot;insufficient_balance&quot;,
+  &quot;message&quot;: &quot;الرصيد غير كافٍ&quot;
+}        client  translation responsibility      blade / livewire  laravel translation helpers    inertia + vue  coordinate laravel and frontend locale data    standalone vue spa  laravel handles backend text; vue-i18n handles ui text    nuxt frontend  laravel backend localization plus nuxt i18n      clients should branch on stable machine-readable error codes, not translated message text.    one admin form, three payload shapes      design  english name input  where it is stored      dedicated columns   name_en   products.name_en    json / spatie   name[en]   products.name json key en    manual translation relation   translations[en][name]   product_translations row en    astrotomic default locale shape   en[name]   product translation model      the visual form can have the same general section and language tabs in every design. the input names and persistence logic change. sku and price belong to general information; each locale supplies its own name and description.    json / spatie form  copy    &lt;form action=&quot;{{ route(&#x27;products.store&#x27;) }}&quot; method=&quot;post&quot;&gt;
+    @csrf
+    &lt;input name=&quot;sku&quot; value=&quot;{{ old(&#x27;sku&#x27;) }}&quot;&gt;
+    &lt;input name=&quot;price&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.01&quot;&gt;
+
+    @foreach([&#x27;en&#x27; =&gt; &#x27;english&#x27;, &#x27;ms&#x27; =&gt; &#x27;bahasa melayu&#x27;, &#x27;zh&#x27; =&gt; &#x27;mandarin&#x27;] as $locale =&gt; $label)
+        &lt;fieldset&gt;
+            &lt;legend&gt;{{ $label }}&lt;/legend&gt;
+            &lt;input name=&quot;name[{{ $locale }}]&quot; value=&quot;{{ old(&#x27;name.&#x27;.$locale) }}&quot;&gt;
+            &lt;textarea name=&quot;description[{{ $locale }}]&quot;&gt;{{ old(&#x27;description.&#x27;.$locale) }}&lt;/textarea&gt;
+        &lt;/fieldset&gt;
+    @endforeach
+    &lt;button type=&quot;submit&quot;&gt;create product&lt;/button&gt;
+&lt;/form&gt;      validation and persistence  copy    // run only in an authenticated, authorized admin endpoint.
+$validated = $request-&gt;validate([
+    &#x27;sku&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;, &#x27;unique:products,sku&#x27;],
+    &#x27;price&#x27; =&gt; [&#x27;required&#x27;, &#x27;numeric&#x27;, &#x27;min:0&#x27;],
+    &#x27;name&#x27; =&gt; [&#x27;required&#x27;, &#x27;array:en,ms,zh&#x27;],
+    &#x27;name.en&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;name.ms&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;name.zh&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;description&#x27; =&gt; [&#x27;sometimes&#x27;, &#x27;array:en,ms,zh&#x27;],
+    &#x27;description.*&#x27; =&gt; [&#x27;nullable&#x27;, &#x27;string&#x27;],
+]);
+
+$product = product::create($validated);    this example requires all three names. if translations may be completed later, make that a deliberate validation and fallback policy. for plain json without spatie, use array casts. with spatie, use its translation trait rather than combining both approaches indiscriminately.    parent and translation rows in one transaction  copy    // manual relation version, after validating translations.en/ms/zh.name
+db::transaction(function () use ($validated) {
+    $product = product::create([
+        &#x27;sku&#x27; =&gt; $validated[&#x27;sku&#x27;],
+        &#x27;price&#x27; =&gt; $validated[&#x27;price&#x27;],
+    ]);
+    foreach ($validated[&#x27;translations&#x27;] as $locale =&gt; $translation) {
+        $product-&gt;translations()-&gt;create([
+            &#x27;locale&#x27; =&gt; $locale,
+            &#x27;name&#x27; =&gt; $translation[&#x27;name&#x27;],
+            &#x27;description&#x27; =&gt; $translation[&#x27;description&#x27;] ?? null,
+        ]);
+    }
+});    in the three-language relation example, one parent and three child records are written. the transaction prevents a failed translation insert from leaving a partial product.    spatie versus astrotomic      concern  spatie  astrotomic      storage  json attributes on product  product plus translation table/model    current locale   $product-&gt;name    $product-&gt;name     specific locale   gettranslation(&#x27;name&#x27;, &#x27;zh&#x27;)    translate(&#x27;zh&#x27;)?-&gt;name     per-translation metadata  requires additional design  natural extension of a translation row    admin ui  you build the form  you build the form    your final scope  selected for the 20-product catalog  considered for richer translation workflows      the initial discussion favored relation tables for a broadly expanding system. after you clarified the small product catalog and ordinary search requirements, the final choice was spatie. the page preserves that final decision. historical community popularity and release-number claims are not treated as a fresh package audit.    original shared conversation  open laravel multilingual setup ↗  duplicate links supplied in this chat were consolidated. this page is an organized adaptation; the source link retains the original conversation.  "><span class="tag">Localization</span><h2 dir="auto"><a href="#localization">Laravel Multilingual Setup</a></h2><p dir="auto">UI translations, three database designs, admin forms, and the 20-product English/Malay/Mandarin decision.</p><div class="cardfoot"><span>Expanded from shared conversation</span><span>05 ↗</span></div></article><article class="card" data-category="Project history" data-search="connect project github the original request to connect the project to github.   request  connect this project to github?    recorded outcome  the reply reported an empty workspace that was not a git repository and asked for a project folder or repository url. no connection was confirmed in this conversation.  the later “prepare github pages” chat identified  dev-mo-ali/laravel-corse .  "><span class="tag">Project history</span><h2 dir="auto"><a href="#github-connection">Connect project GitHub</a></h2><p dir="auto">The original request to connect the project to GitHub.</p><div class="cardfoot"><span>Conversation record</span><span>06 ↗</span></div></article><article class="card" data-category="Project history" data-search="prepare github pages the target folder, repository, and unresolved move from the earlier setup attempts.   your requested destination  you requested  d:\laravel-corse  for the course website and github deployment, then asked to move everything there. the conversation identified  dev-mo-ali/laravel-corse .    what the discussion actually confirmed   the assistant reported that the destination existed but the session could not write there.  after “done”, the assistant reported the repository remote but still reported an old workspace permission boundary.  the final answer supplied a move command for  laravel-access-guide  and  laravel-roles-permissions-ar.html .   these are records of the earlier conversation, not confirmation that a move or deployment succeeded.    using this new package  extract the zip and open  index.html . the bundle contains linked static pages, a searchable index and the recovered arabic lesson. there is no build step. it has not been pushed to github or published.  "><span class="tag">Project history</span><h2 dir="auto"><a href="#github-pages">Prepare GitHub Pages</a></h2><p dir="auto">The target folder, repository, and unresolved move from the earlier setup attempts.</p><div class="cardfoot"><span>Conversation record</span><span>07 ↗</span></div></article><article class="card" data-category="Project history" data-search="respond to greeting the short greeting is included so the accessible chat inventory is accounted for.   conversation   you  hi    assistant  hi! what can i help you with?   1 december 2026 · 5:35 pm, malaysia time.  "><span class="tag">Project history</span><h2 dir="auto"><a href="#greeting">Respond to greeting</a></h2><p dir="auto">The short greeting is included so the accessible chat inventory is accounted for.</p><div class="cardfoot"><span>Conversation record</span><span>08 ↗</span></div></article><article class="card" data-category="Project history" data-search="all chats in this projects, make it web pages an earlier conversion task marked as failed in the project sidebar.   source status  the laravel project sidebar showed this task with a failure indicator. its conversation body was not recovered. no missing messages or results have been invented.    available now  the homepage indexes the recovered discussions and includes this status page to account for the project entry.  "><span class="tag">Project history</span><h2 dir="auto"><a href="#previous-attempt">all chats in this projects, make it web pages</a></h2><p dir="auto">An earlier conversion task marked as failed in the project sidebar.</p><div class="cardfoot"><span>Body unavailable</span><span>09 ↗</span></div></article><article class="card" data-category="Project history" data-search="all chats in this project (laravel) , make it web pages an earlier conversion task marked as failed in the project sidebar.   source status  the laravel project sidebar showed this task with a failure indicator. its conversation body was not recovered. no missing messages or results have been invented.    available now  the homepage indexes the recovered discussions and includes this status page to account for the project entry.  "><span class="tag">Project history</span><h2 dir="auto"><a href="#previous-attempt-laravel">all chats in this project (Laravel) , make it web pages</a></h2><p dir="auto">An earlier conversion task marked as failed in the project sidebar.</p><div class="cardfoot"><span>Body unavailable</span><span>10 ↗</span></div></article></div><div id="empty" hidden>No matching conversations. Try another term.</div></div><div class="pageView" id="view-ecosystem" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Architecture</div><h1>Organize Laravel Categories</h1><p class="lead">The framework map: fourteen categories, a fintech request flow, and a learning sequence.</p><p class="muted">Reworked discussion · Original chat title preserved</p><section><h2>A map of the whole application</h2><p>The original conversation started with twelve framework categories. Its HTML edition expanded the map to fourteen by separating architecture patterns and the specialized ecosystem.</p><div class="topicgrid"><details open><summary>Core framework</summary><p>Lifecycle, service container, dependency injection, service providers, facades, configuration, environment variables, Artisan, contracts, helpers, packages</p></details><details open><summary>Routing &amp; HTTP</summary><p>Web and API routes, controllers, middleware, requests, responses, validation, form requests, rate limiting, CSRF, CORS, sessions, cookies, uploads</p></details><details open><summary>Database &amp; Eloquent</summary><p>Models, relationships, Query Builder, migrations, seeders, factories, transactions, observers, casts, accessors, scopes, pagination, soft deletes, eager loading</p></details><details open><summary>Authentication &amp; security</summary><p>Guards, providers, authentication, authorization, policies, Gates, Sanctum, Passport, Fortify, hashing, encryption, signed URLs, password reset, MFA</p></details><details open><summary>Frontend &amp; UI</summary><p>Blade, components, slots, Livewire, Inertia, Vue, React, Tailwind, Vite, Alpine, forms, localization</p></details><details open><summary>APIs &amp; integrations</summary><p>API resources, versioning, HTTP client, webhooks, notifications, broadcasting, Reverb, OAuth, third-party SDKs, idempotency</p></details><details open><summary>Background processing</summary><p>Queues, jobs, workers, events, listeners, scheduling, batches, chains, failed jobs, Redis, Horizon</p></details><details open><summary>Caching &amp; performance</summary><p>Cache, Redis, tags, locks, query optimization, eager loading, Octane, OPcache, config cache, route cache, view cache</p></details><details open><summary>Files, mail &amp; notifications</summary><p>Filesystem, storage disks, S3, temporary URLs, mailables, queued mail, notifications, SMS channels, Markdown emails, file validation</p></details><details open><summary>Testing &amp; code quality</summary><p>PHPUnit, Pest, unit and feature tests, HTTP tests, database tests, factories, fakes, mocking, Dusk, Pint, Larastan</p></details><details open><summary>Observability &amp; debugging</summary><p>Logging, exception handling, Telescope, Pulse, Horizon dashboard, Pail, Sentry, metrics, tracing, health checks</p></details><details open><summary>Deployment &amp; DevOps</summary><p>Nginx, PHP-FPM, Supervisor, systemd, cron, Docker, Sail, Forge, Vapor, Cloud, environment config, CI/CD, AWS, scaling</p></details><details open><summary>Architecture &amp; patterns</summary><p>Services, actions, domain rules, DTOs, multi-tenancy, state machines, outbox, transaction boundaries</p></details><details open><summary>AI &amp; specialized ecosystem</summary><p>Laravel AI SDK, agents, tools, conversation memory, RAG, embeddings, vector search, Scout, Socialite, Cashier, Pennant</p></details></div></section><section><h2>Follow one wallet top-up</h2><ol><li><b>Route and authenticate:</b> identify the caller and tenant.</li><li><b>Validate and authorize:</b> check input, capability and wallet ownership.</li><li><b>Execute business logic:</b> coordinate the top-up action and provider integration.</li><li><b>Persist:</b> protect database changes with appropriate transactions and locking.</li><li><b>Dispatch background work:</b> coordinate events and jobs with successful commits.</li><li><b>Respond and observe:</b> return an API resource and record useful operational events.</li></ol><div class="note">Idempotency and retry behavior belong to the design of a monetary operation. An external payment call is not automatically rolled back by a database transaction.</div></section><section><h2>Your learning sequence</h2><ol><li>Framework internals</li><li>Transactions, locking and database performance</li><li>API security and authorization</li><li>Queues, retries, events and webhooks</li><li>Testing and maintainability</li><li>Performance and observability</li><li>AI agents, tools and RAG</li><li>Production reliability</li></ol><p>The final request in this chat changed the reference links to the Laravel 13 documentation structure.</p><a class="action" href="https://chatgpt.com/library?file_id=libfile_28dd3eda60308191a02484e73f1310b6&account_id=personal">Open original Ecosystem Atlas ↗</a></section><section><h2>Original shared conversation</h2><a href="https://chatgpt.com/share/6b16cdc3-ecf8-83ec-bbcf-45136d1e42f4">Open Organize Laravel Categories ↗</a><p class="muted">Duplicate links supplied in this chat were consolidated. This page is an organized adaptation; the source link retains the original conversation.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-roles-implementation" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Authorization</div><h1>Laravel Roles Permissions Implementation</h1><p class="lead">A practical implementation from Spatie setup to policies, API routes, scoped queries, and tests.</p><p class="muted">Reworked discussion · Original chat title preserved</p><section><h2>Three decisions, three responsibilities</h2><div class="tablewrap"><table><thead><tr><th>Layer</th><th>Question</th><th>Example</th></tr></thead><tbody><tr><td>Authentication</td><td>Who sent the request?</td><td>Sanctum identifies the user.</td></tr><tr><td>Permission</td><td>Which capability was granted?</td><td><code>quotations.view.own</code></td></tr><tr><td>Policy</td><td>Can this user access this particular record?</td><td>Check permission and <code>user_id</code>.</td></tr></tbody></table></div><div class="code"><div class="codebar"><span>Laravel Gate</span><button class="copy">Copy</button></div><pre><code>$user-&gt;can(&#x27;quotations.view.own&#x27;); // General capability
+$user-&gt;can(&#x27;view&#x27;, $quotation);   // Record-specific decision</code></pre></div></section><section><h2>Design the permission matrix</h2><div class="tablewrap"><table><thead><tr><th>Permission</th><th>Customer</th><th>Staff</th><th>Manager</th></tr></thead><tbody><tr><td><code>quotations.create</code></td><td>Yes</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.own</code></td><td>Yes</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.any</code></td><td>—</td><td>Yes</td><td>Yes</td></tr><tr><td><code>reports.view</code></td><td>—</td><td>—</td><td>Yes</td></tr></tbody></table></div><div class="note">This example is for one organization. In a multi-tenant application, establish the authorized tenant and constrain both list queries and record checks to it.</div></section><section><h2>Install and configure</h2><p>The source lesson uses Laravel 13, Spatie Permission v8, a single User model, integer IDs and the <code>web</code> permission guard. Its API routes use <code>auth:sanctum</code>. Review UUID/ULID keys and tenant-specific roles before migrating.</p><div class="code"><div class="codebar"><span>Setup</span><button class="copy">Copy</button></div><pre><code>composer require &quot;spatie/laravel-permission:^8.0&quot;
+php artisan vendor:publish --provider=&quot;Spatie\Permission\PermissionServiceProvider&quot;</code></pre></div><div class="code"><div class="codebar"><span>Setup</span><button class="copy">Copy</button></div><pre><code>php artisan config:clear
+php artisan migrate</code></pre></div><div class="code"><div class="codebar"><span>Setup</span><button class="copy">Copy</button></div><pre><code>use Spatie\Permission\Traits\HasRoles;
+
+// Inside the existing User class:
+use HasRoles;
+
+protected string $guard_name = &#x27;web&#x27;;
+
+protected function getDefaultGuardName(): string
+{
+    return $this-&gt;guard_name;
+}</code></pre></div></section><section><h2>Roles and grants in the database</h2><div class="tablewrap"><table><thead><tr><th>Table</th><th>Purpose</th></tr></thead><tbody><tr><td><code>roles</code></td><td>Named groups and guard names</td></tr><tr><td><code>permissions</code></td><td>Capabilities and guard names</td></tr><tr><td><code>role_has_permissions</code></td><td>Permissions included in each role</td></tr><tr><td><code>model_has_roles</code></td><td>Roles assigned to a user</td></tr><tr><td><code>model_has_permissions</code></td><td>Direct user grants</td></tr></tbody></table></div></section><section><h2>Seed the intended grants</h2><div class="code"><div class="codebar"><span>RolesAndPermissionsSeeder.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+
+class RolesAndPermissionsSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $registrar = app(PermissionRegistrar::class);
+        $registrar-&gt;forgetCachedPermissions();
+
+        $roles = [
+            &#x27;customer&#x27; =&gt; [&#x27;quotations.create&#x27;, &#x27;quotations.view.own&#x27;],
+            &#x27;staff&#x27;    =&gt; [&#x27;quotations.view.any&#x27;],
+            &#x27;manager&#x27;  =&gt; [&#x27;quotations.view.any&#x27;, &#x27;reports.view&#x27;],
+        ];
+
+        foreach (array_unique(array_merge(...array_values($roles))) as $name) {
+            Permission::findOrCreate($name, &#x27;web&#x27;);
+        }
+
+        $registrar-&gt;forgetCachedPermissions();
+
+        foreach ($roles as $name =&gt; $permissions) {
+            Role::findOrCreate($name, &#x27;web&#x27;)-&gt;syncPermissions($permissions);
+        }
+    }
+}</code></pre></div><p><code>findOrCreate()</code> supports repeated runs. <code>syncPermissions()</code> replaces the role’s grants with the declared list, including removing manual additions not in that list.</p></section><section><h2>Assign roles on the server</h2><div class="code"><div class="codebar"><span>Registration</span><button class="copy">Copy</button></div><pre><code>use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+$user = DB::transaction(function () use ($validated) {
+    $user = User::create([
+        &#x27;name&#x27; =&gt; $validated[&#x27;name&#x27;],
+        &#x27;email&#x27; =&gt; $validated[&#x27;email&#x27;],
+        &#x27;password&#x27; =&gt; Hash::make($validated[&#x27;password&#x27;]),
+    ]);
+
+    $user-&gt;assignRole(&#x27;customer&#x27;);
+
+    return $user;
+});</code></pre></div><p>Public registration chooses <code>customer</code> in server code. Do not use a role supplied in the public request. Existing accounts require a separate assignment step.</p><div class="code"><div class="codebar"><span>Role assignment</span><button class="copy">Copy</button></div><pre><code>$user-&gt;assignRole(&#x27;staff&#x27;);     // Add a role
+$user-&gt;removeRole(&#x27;staff&#x27;);     // Remove one role
+$user-&gt;syncRoles([&#x27;manager&#x27;]);  // Replace all role assignments
+$user-&gt;getAllPermissions();    // Inspect effective Spatie grants</code></pre></div></section><section><h2>Enforce ownership with a policy</h2><div class="code"><div class="codebar"><span>QuotationPolicy.php</span><button class="copy">Copy</button></div><pre><code>&lt;?php
+
+namespace App\Policies;
+
+use App\Models\Quotation;
+use App\Models\User;
+
+class QuotationPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user-&gt;can(&#x27;quotations.view.own&#x27;)
+            || $user-&gt;can(&#x27;quotations.view.any&#x27;);
+    }
+
+    public function view(User $user, Quotation $quotation): bool
+    {
+        if ($user-&gt;can(&#x27;quotations.view.any&#x27;)) {
+            return true;
+        }
+
+        return $user-&gt;can(&#x27;quotations.view.own&#x27;)
+            &amp;&amp; (string) $quotation-&gt;user_id === (string) $user-&gt;getKey();
+    }
+
+    public function create(User $user): bool
+    {
+        return $user-&gt;can(&#x27;quotations.create&#x27;);
+    }
+}</code></pre></div><div class="code"><div class="codebar"><span>routes/api.php</span><button class="copy">Copy</button></div><pre><code>use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\ReportController;
+use App\Models\Quotation;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(&#x27;auth:sanctum&#x27;)-&gt;group(function () {
+    Route::get(&#x27;/quotations&#x27;, [QuotationController::class, &#x27;index&#x27;])
+        -&gt;can(&#x27;viewAny&#x27;, Quotation::class);
+
+    Route::get(&#x27;/quotations/{quotation}&#x27;, [QuotationController::class, &#x27;show&#x27;])
+        -&gt;can(&#x27;view&#x27;, &#x27;quotation&#x27;);
+
+    Route::post(&#x27;/quotations&#x27;, [QuotationController::class, &#x27;store&#x27;])
+        -&gt;can(&#x27;create&#x27;, Quotation::class);
+
+    Route::get(&#x27;/reports&#x27;, [ReportController::class, &#x27;index&#x27;])
+        -&gt;middleware(&#x27;can:reports.view&#x27;);
+});</code></pre></div></section><section><h2>Filter collections before pagination</h2><div class="code"><div class="codebar"><span>QuotationController excerpt</span><button class="copy">Copy</button></div><pre><code>use App\Http\Requests\StoreQuotationRequest;
+use App\Http\Resources\QuotationResource;
+use App\Models\Quotation;
+use Illuminate\Http\Request;
+
+// Inside QuotationController:
+public function index(Request $request)
+{
+    $user = $request-&gt;user();
+    $query = Quotation::query();
+
+    if (! $user-&gt;can(&#x27;quotations.view.any&#x27;)) {
+        $query-&gt;where(&#x27;user_id&#x27;, $user-&gt;getKey());
+    }
+
+    return QuotationResource::collection($query-&gt;latest()-&gt;paginate(20));
+}
+
+public function show(Quotation $quotation): QuotationResource
+{
+    return new QuotationResource($quotation);
+}
+
+public function store(StoreQuotationRequest $request): QuotationResource
+{
+    $quote = $request-&gt;user()-&gt;quotations()-&gt;create($request-&gt;validated());
+
+    return new QuotationResource($quote);
+}</code></pre></div><p><code>viewAny()</code> authorizes opening the list; the query determines which rows appear. Apply the same restriction to search and export. Use validated, customer-editable fields when creating a record, and derive ownership from the authenticated account.</p></section><section><h2>Test the boundary between customers</h2><div class="code"><div class="codebar"><span>Pest feature test</span><button class="copy">Copy</button></div><pre><code>use App\Models\Quotation;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Laravel\Sanctum\Sanctum;
+
+it(&#x27;limits a customer to their own quotes&#x27;, function () {
+    $this-&gt;seed(RolesAndPermissionsSeeder::class);
+
+    $sara = User::factory()-&gt;create()-&gt;assignRole(&#x27;customer&#x27;);
+    $omar = User::factory()-&gt;create()-&gt;assignRole(&#x27;customer&#x27;);
+    $mine = Quotation::factory()-&gt;create([&#x27;user_id&#x27; =&gt; $sara-&gt;id]);
+    $other = Quotation::factory()-&gt;create([&#x27;user_id&#x27; =&gt; $omar-&gt;id]);
+
+    Sanctum::actingAs($sara);
+
+    $this-&gt;getJson(&quot;/api/quotations/{$mine-&gt;id}&quot;)-&gt;assertOk();
+    $this-&gt;getJson(&quot;/api/quotations/{$other-&gt;id}&quot;)-&gt;assertForbidden();
+    $this-&gt;getJson(&#x27;/api/quotations&#x27;)
+        -&gt;assertOk()
+        -&gt;assertJsonCount(1, &#x27;data&#x27;)
+        -&gt;assertJsonPath(&#x27;data.0.id&#x27;, $mine-&gt;id)
+        -&gt;assertJsonPath(&#x27;meta.total&#x27;, 1);
+});</code></pre></div><p>This test assumes factories, a resource with an <code>id</code> field, the shown routes, and <code>RefreshDatabase</code> configured in the test suite. Also test guests, users without permissions, staff access, and cross-tenant access.</p><a class="action" href="#interactive-lab">Open the Arabic interactive access lab ↗</a></section><section><h2>Original shared conversation</h2><a href="https://chatgpt.com/share/6b16cdf4-7c8c-83ec-a311-5a72da09c6a0">Open Laravel Roles Permissions Implementation ↗</a><p class="muted">Duplicate links supplied in this chat were consolidated. This page is an organized adaptation; the source link retains the original conversation.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-roles-ar" hidden><article class="article" lang="ar" dir="rtl"><div class="eyebrow">Authorization</div><h1>شرح الأدوار والصلاحيات</h1><p class="lead">شرح عربي للملكية وحالة العرض، مع أمثلة RTL وكود LTR.</p><p class="muted">Reworked discussion · Original chat title preserved</p><section><h2>الدور والصلاحية وقرار الوصول</h2><p>أحمد وسارة يحملان الدور نفسه <code>customer</code>. هذا لا يعني أن سارة تستطيع فتح عرض أحمد. المصادقة تحدد المستخدم، والصلاحية تحدد العملية، والسياسة تفحص السجل وملكيته وحالته.</p><div class="code"><div class="codebar"><span>Permission / Policy</span><button class="copy">Copy</button></div><pre><code>$user-&gt;can(&#x27;quotes.update.own&#x27;); // صلاحية عامة
+$user-&gt;can(&#x27;update&#x27;, $quote);   // قرار خاص بهذا العرض</code></pre></div></section><section><h2>قواعد العمل في هذا النقاش</h2><div class="tablewrap"><table><thead><tr><th>العملية</th><th>العميل</th><th>الموظف</th><th>المدير</th></tr></thead><tbody><tr><td>إنشاء عرض</td><td>لنفسه</td><td>—</td><td>—</td></tr><tr><td>قراءة عرض</td><td>عروضه فقط</td><td>جميع العروض</td><td>جميع العروض</td></tr><tr><td>تعديل مسودة</td><td>عروضه فقط</td><td>—</td><td>جميع العروض</td></tr><tr><td>تعديل عرض مُرسل</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><div class="note">أسماء الصلاحيات هنا تستخدم <code>quotes.*</code>، بينما يستخدم الدرس الآخر <code>quotations.*</code>. هذان مثالان مختلفان؛ اختر تسمية واحدة عند التطبيق.</div></section><section><h2>الملكية والحالة معًا</h2><p>داخل <code>QuotePolicy::update()</code> افحص أولًا أن الحالة <code>draft</code>. بعد ذلك اسمح لصاحب صلاحية تعديل الجميع، أو لصاحب صلاحية تعديل عروضه إذا كان مالك السجل. بذلك يبقى العرض المُرسل غير قابل للتعديل حتى للمدير وفق قاعدة العمل في هذا المثال.</p><p>عند الإنشاء يحدد الخادم <code>user_id</code> والحالة الابتدائية. وعند التعديل لا تقبل من العميل تغيير الملكية أو حالة سير العمل دون مسار مخوّل.</p></section><section><h2>قائمة العروض تحتاج استعلامًا مقيدًا</h2><div class="code"><div class="codebar"><span>بعد السماح بعملية viewAny</span><button class="copy">Copy</button></div><pre><code>$query = Quote::query();
+
+if (! $user-&gt;can(&#x27;quotes.view.all&#x27;)) {
+    $query-&gt;where(&#x27;user_id&#x27;, $user-&gt;getKey());
+}
+
+return $query-&gt;latest(&#x27;id&#x27;)-&gt;paginate(20);</code></pre></div><p>طبّق القيد نفسه على البحث والتصدير. وفي تطبيق متعدد الشركات، يجب أيضًا تقييد البيانات بالشركة المسموح للمستخدم الوصول إليها.</p></section><section><h2>واجهة المستخدم والاختبارات</h2><div class="code"><div class="codebar"><span>Blade</span><button class="copy">Copy</button></div><pre><code>@can(&#x27;update&#x27;, $quote)
+    &lt;button type=&quot;submit&quot;&gt;حفظ تعديلات العرض&lt;/button&gt;
+@endcan</code></pre></div><p>يبقى طلب التعديل محميًا على الخادم. اختبر أن سارة تفتح عرضها وتُمنع من عرض أحمد؛ وأن الموظف يقرأ ولا يعدّل؛ وأن المدير يعدّل المسودة ويُمنع من تعديل العرض المُرسل.</p></section><section><h2>تفاصيل التصميم</h2><p>الحساب في جدول <code>users</code>. الأدوار تعبّر عن مسؤوليات الوصول. نوع عرض السعر مثل <code>individual</code> أو <code>company</code> يُخزّن على العرض. العضوية المدفوعة ذات تاريخ انتهاء تحتاج بيانات عضوية وفحص صلاحيتها.</p><p>الشرح والفهرس والجداول من اليمين إلى اليسار، والكود والمسارات من اليسار إلى اليمين.</p><a class="action" href="#interactive-lab">افتح مختبر الوصول والدرس السابق ↗</a><p class="muted">المختبر السابق يشرح القراءة والإنشاء والتقارير؛ قواعد المسودة والإرسال في هذا الملخص تخص النقاش العربي.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-file-permissions" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Operations</div><h1>Secure Permissions Review</h1><p class="lead">Understand ownership, file versus directory modes, writable paths and setgid.</p><p class="muted">Reworked discussion · Original chat title preserved</p><section><h2>What the original command did</h2><p>The question reviewed project ownership by <code>ubuntu:www-data</code>, directories at <code>755</code>, files at <code>644</code>, then recursive <code>775</code> on Laravel’s writable directories.</p><div class="note">Recursive chmod 775 gives regular files execute permission too. Use different permissions for directories and files. Match the owner to the actual deployment account.</div></section><section><h2>The reviewed baseline</h2><div class="code"><div class="codebar"><span>Bash · example paths</span><button class="copy">Copy</button></div><pre><code>PROJECT=/var/www/your-project
+sudo chown -R ubuntu:www-data &quot;$PROJECT&quot;
+
+# Directories: owner rwx, group rx, others no access
+sudo find &quot;$PROJECT&quot; -type d -exec chmod 750 {} \;
+# Files: owner rw, group r, others no access
+sudo find &quot;$PROJECT&quot; -type f -exec chmod 640 {} \;
+
+# Laravel writable paths
+sudo find &quot;$PROJECT/storage&quot; &quot;$PROJECT/bootstrap/cache&quot; \
+  -type d -exec chmod 2770 {} \;
+sudo find &quot;$PROJECT/storage&quot; &quot;$PROJECT/bootstrap/cache&quot; \
+  -type f -exec chmod 660 {} \;</code></pre></div><p>The setgid bit in <code>2770</code> makes newly created entries inherit the directory group. Group inheritance does not itself guarantee group write permission for new files; the creation mode and process umask still matter.</p></section><section><h2>Check the assumptions</h2><div class="code"><div class="codebar"><span>Adjust the PHP-FPM version</span><button class="copy">Copy</button></div><pre><code>id ubuntu
+ps -o user,group,cmd -C php-fpm8.5</code></pre></div><p>This layout assumes the web processes can access the project through the <code>www-data</code> group. Parent directories must also permit traversal. Keep <code>.env</code> restricted, and restrict web-process write access to the intended writable locations.</p><div class="note">Editorial correction: the source answer’s comment described “others” reading/traversing a 750 directory. With 750, others have no access. The comment above matches the actual mode.</div></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-localization" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Localization</div><h1>Laravel Multilingual Setup</h1><p class="lead">UI translations, three database designs, admin forms, and the 20-product English/Malay/Mandarin decision.</p><p class="muted">Expanded from shared conversation · Original chat title preserved</p><section><h2>Two kinds of translation</h2><p>Interface text belongs in Laravel language files and translation helpers. Product names and descriptions are business content stored in the database. The locale selects which version to display; changing it should not change the product’s SKU, price or identity.</p></section><section><h2>Compare the database designs</h2><div class="tablewrap"><table><thead><tr><th>Design</th><th>Shape</th><th>Add a language</th><th>Tradeoff</th></tr></thead><tbody><tr><td>Dedicated columns</td><td><code>name_en, name_ms, name_zh</code></td><td>Schema migration</td><td>Simple queries; wider table as locales grow.</td></tr><tr><td>JSON columns</td><td><code>name: {en, ms, zh}</code></td><td>Add a key</td><td>Compact structure; per-locale constraints and indexing need planning.</td></tr><tr><td>Translation table</td><td><code>product_translations</code> rows</td><td>Insert rows</td><td>More relationships; useful for translation workflows and reporting.</td></tr></tbody></table></div><p>Translation rows should have a unique constraint on <code>(product_id, locale)</code>. Eager-load the relevant translations, including fallback data, to avoid repeated queries. Ordinary contains searches are different from language-aware full-text search.</p></section><section><h2>The decision in your chat</h2><p>You specified <b>20 products</b>, English, Malay and Mandarin, an admin editing form, and customer search. The discussion chose <b>Spatie Laravel Translatable with JSON columns</b> for that scope.</p><div class="code"><div class="codebar"><span>Migration excerpt</span><button class="copy">Copy</button></div><pre><code>Schema::create(&#x27;products&#x27;, function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;string(&#x27;sku&#x27;)-&gt;unique();
+    $table-&gt;json(&#x27;name&#x27;);
+    $table-&gt;json(&#x27;description&#x27;)-&gt;nullable();
+    $table-&gt;decimal(&#x27;price&#x27;, 10, 2);
+    $table-&gt;boolean(&#x27;is_active&#x27;)-&gt;default(true);
+    $table-&gt;timestamps();
+});</code></pre></div><div class="code"><div class="codebar"><span>Product model excerpt</span><button class="copy">Copy</button></div><pre><code>use Spatie\Translatable\HasTranslations;
+
+class Product extends Model
+{
+    use HasTranslations;
+
+    public array $translatable = [&#x27;name&#x27;, &#x27;description&#x27;];
+    protected $fillable = [&#x27;sku&#x27;, &#x27;name&#x27;, &#x27;description&#x27;, &#x27;price&#x27;, &#x27;is_active&#x27;];
+}</code></pre></div></section><section><h2>Explore the same product in three languages</h2><div class="demo"><label>Display language<select id="locale"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文 · Zhōngwén</option></select></label><label>Search across all translations<input id="productSearch" placeholder="Car, Kereta, 汽车"></label><div id="products" aria-live="polite"></div></div><p class="muted">This browser demonstration uses a small example dataset. It is not connected to your application.</p><p><span lang="zh">汽车保险</span> · <i>qìchē bǎoxiǎn</i> means car insurance. <span lang="zh">汽车</span> modifies <span lang="zh">保险</span> without needing 的 here. In 汽, the 氵 radical relates to water or vapor; 车 means vehicle. Pinyin search requires its own search design.</p></section><section><h2>Search and fallback</h2><p>Decide whether a search covers the selected locale or all supported locales. Keep “active product” filtering outside a grouped set of OR conditions so alternate-language matches cannot bypass it.</p><div class="code"><div class="codebar"><span>Equivalent query-builder example</span><button class="copy">Copy</button></div><pre><code>$query = Product::query()-&gt;where(&#x27;is_active&#x27;, true);
+
+if ($search !== &#x27;&#x27;) {
+    $query-&gt;where(function ($q) use ($search) {
+        $pattern = &#x27;%&#x27;.$search.&#x27;%&#x27;;
+        $q-&gt;where(&#x27;name-&gt;en&#x27;, &#x27;like&#x27;, $pattern)
+          -&gt;orWhere(&#x27;name-&gt;ms&#x27;, &#x27;like&#x27;, $pattern)
+          -&gt;orWhere(&#x27;name-&gt;zh&#x27;, &#x27;like&#x27;, $pattern);
+    });
+}
+
+$products = $query-&gt;paginate(15)-&gt;withQueryString();</code></pre></div><p>This is wildcard matching: <code>%</code> and <code>_</code> in the search input have LIKE semantics. Configure translation fallback deliberately; selecting a fallback language does not create missing database translations.</p><div class="note">The earlier chat mentioned a version-specific <code>whereTranslationLike()</code> helper. This page uses an explicit JSON query instead of treating that historical package-version claim as verified.</div></section><section><h2>Implementation checklist</h2><ul><li>Validate locale against your supported-language allowlist.</li><li>Set the locale for each request.</li><li>Use translation helpers for interface strings.</li><li>Validate admin translation fields and authorize product edits.</li><li>Choose and test fallback behavior.</li><li>Use RTL for Arabic layouts and LTR for code.</li><li>Test searches and missing translations in every supported language.</li></ul><p>The source chat also requested a detailed Tailwind CSS v4 field guide. This collection uses embedded CSS so the new pages work offline.</p></section><section><h2>Translation files and helpers</h2><div class="code"><div class="codebar"><span>Publish the language directory</span><button class="copy">Copy</button></div><pre><code>php artisan lang:publish</code></pre></div><div class="code"><div class="codebar"><span>PHP language files</span><button class="copy">Copy</button></div><pre><code>// lang/en/messages.php
+return [&#x27;welcome&#x27; =&gt; &#x27;Welcome&#x27;, &#x27;balance&#x27; =&gt; &#x27;Your balance is :amount&#x27;];
+
+// lang/ar/messages.php
+return [&#x27;welcome&#x27; =&gt; &#x27;مرحباً&#x27;, &#x27;balance&#x27; =&gt; &#x27;رصيدك هو :amount&#x27;];</code></pre></div><div class="code"><div class="codebar"><span>Blade</span><button class="copy">Copy</button></div><pre><code>&lt;h1&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/h1&gt;
+&lt;p&gt;{{ __(&#x27;messages.balance&#x27;, [&#x27;amount&#x27; =&gt; &#x27;500 MYR&#x27;]) }}&lt;/p&gt;</code></pre></div><p>PHP files use keys such as <code>messages.welcome</code>. JSON language files can use the source string as the key. Validation, mail, notifications and API messages use the same translation system; product text remains a separate database concern.</p></section><section><h2>Persist and apply the selected locale</h2><p>For web visitors, store a validated locale in the session. For signed-in users, a <code>preferred_locale</code> field can retain the choice across devices. The example below uses a POST preference route with CSRF protection and an allowlist.</p><div class="code"><div class="codebar"><span>Language preference</span><button class="copy">Copy</button></div><pre><code>// routes/web.php
+Route::post(&#x27;/language/{locale}&#x27;, function (string $locale) {
+    abort_unless(in_array($locale, [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;], true), 404);
+    session([&#x27;locale&#x27; =&gt; $locale]);
+    return back();
+})-&gt;name(&#x27;language.switch&#x27;);</code></pre></div><div class="code"><div class="codebar"><span>Middleware body</span><button class="copy">Copy</button></div><pre><code>// Inside SetLocale::handle(), after session middleware
+$supported = [&#x27;en&#x27;, &#x27;ar&#x27;, &#x27;ms&#x27;, &#x27;zh&#x27;];
+$locale = $request-&gt;session()-&gt;get(&#x27;locale&#x27;, config(&#x27;app.locale&#x27;));
+app()-&gt;setLocale(in_array($locale, $supported, true) ? $locale : &#x27;en&#x27;);
+return $next($request);</code></pre></div><div class="code"><div class="codebar"><span>Register middleware</span><button class="copy">Copy</button></div><pre><code>// Inside the existing bootstrap/app.php withMiddleware callback
+$middleware-&gt;web(append: [
+    \App\Http\Middleware\SetLocale::class,
+]);</code></pre></div><div class="code"><div class="codebar"><span>Blade language switch</span><button class="copy">Copy</button></div><pre><code>&lt;form method=&quot;POST&quot; action=&quot;{{ route(&#x27;language.switch&#x27;, &#x27;ms&#x27;) }}&quot;&gt;
+    @csrf
+    &lt;button type=&quot;submit&quot;&gt;Bahasa Melayu&lt;/button&gt;
+&lt;/form&gt;</code></pre></div><p>The early source example used <code>zh_CN</code>; its product examples later used <code>zh</code>. This page consistently uses <code>zh</code>. Normalize language tags such as HTTP <code>zh-CN</code> to your chosen application locale rather than mixing keys.</p></section><section><h2>RTL and API/frontend boundaries</h2><div class="code"><div class="codebar"><span>Blade + Tailwind logical utilities</span><button class="copy">Copy</button></div><pre><code>&lt;html lang=&quot;{{ app()-&gt;getLocale() }}&quot;
+      dir=&quot;{{ app()-&gt;getLocale() === &#x27;ar&#x27; ? &#x27;rtl&#x27; : &#x27;ltr&#x27; }}&quot;&gt;
+
+&lt;div class=&quot;ms-4 ps-6 text-start&quot;&gt;{{ __(&#x27;messages.welcome&#x27;) }}&lt;/div&gt;</code></pre></div><p>Logical start/end spacing adapts to direction. Keep code blocks LTR. For APIs, negotiate supported languages from <code>Accept-Language</code>; do not assume that a raw header is a single valid locale.</p><div class="code"><div class="codebar"><span>Stable API code, localized message</span><button class="copy">Copy</button></div><pre><code>{
+  &quot;success&quot;: false,
+  &quot;code&quot;: &quot;INSUFFICIENT_BALANCE&quot;,
+  &quot;message&quot;: &quot;الرصيد غير كافٍ&quot;
+}</code></pre></div><div class="tablewrap"><table><thead><tr><th>Client</th><th>Translation responsibility</th></tr></thead><tbody><tr><td>Blade / Livewire</td><td>Laravel translation helpers</td></tr><tr><td>Inertia + Vue</td><td>Coordinate Laravel and frontend locale data</td></tr><tr><td>Standalone Vue SPA</td><td>Laravel handles backend text; vue-i18n handles UI text</td></tr><tr><td>Nuxt frontend</td><td>Laravel backend localization plus Nuxt i18n</td></tr></tbody></table></div><p>Clients should branch on stable machine-readable error codes, not translated message text.</p></section><section><h2>One admin form, three payload shapes</h2><div class="tablewrap"><table><thead><tr><th>Design</th><th>English name input</th><th>Where it is stored</th></tr></thead><tbody><tr><td>Dedicated columns</td><td><code>name_en</code></td><td>products.name_en</td></tr><tr><td>JSON / Spatie</td><td><code>name[en]</code></td><td>products.name JSON key en</td></tr><tr><td>Manual translation relation</td><td><code>translations[en][name]</code></td><td>product_translations row en</td></tr><tr><td>Astrotomic default locale shape</td><td><code>en[name]</code></td><td>Product translation model</td></tr></tbody></table></div><p>The visual form can have the same general section and language tabs in every design. The input names and persistence logic change. SKU and price belong to general information; each locale supplies its own name and description.</p><div class="code"><div class="codebar"><span>JSON / Spatie form</span><button class="copy">Copy</button></div><pre><code>&lt;form action=&quot;{{ route(&#x27;products.store&#x27;) }}&quot; method=&quot;POST&quot;&gt;
+    @csrf
+    &lt;input name=&quot;sku&quot; value=&quot;{{ old(&#x27;sku&#x27;) }}&quot;&gt;
+    &lt;input name=&quot;price&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.01&quot;&gt;
+
+    @foreach([&#x27;en&#x27; =&gt; &#x27;English&#x27;, &#x27;ms&#x27; =&gt; &#x27;Bahasa Melayu&#x27;, &#x27;zh&#x27; =&gt; &#x27;Mandarin&#x27;] as $locale =&gt; $label)
+        &lt;fieldset&gt;
+            &lt;legend&gt;{{ $label }}&lt;/legend&gt;
+            &lt;input name=&quot;name[{{ $locale }}]&quot; value=&quot;{{ old(&#x27;name.&#x27;.$locale) }}&quot;&gt;
+            &lt;textarea name=&quot;description[{{ $locale }}]&quot;&gt;{{ old(&#x27;description.&#x27;.$locale) }}&lt;/textarea&gt;
+        &lt;/fieldset&gt;
+    @endforeach
+    &lt;button type=&quot;submit&quot;&gt;Create product&lt;/button&gt;
+&lt;/form&gt;</code></pre></div><div class="code"><div class="codebar"><span>Validation and persistence</span><button class="copy">Copy</button></div><pre><code>// Run only in an authenticated, authorized admin endpoint.
+$validated = $request-&gt;validate([
+    &#x27;sku&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;, &#x27;unique:products,sku&#x27;],
+    &#x27;price&#x27; =&gt; [&#x27;required&#x27;, &#x27;numeric&#x27;, &#x27;min:0&#x27;],
+    &#x27;name&#x27; =&gt; [&#x27;required&#x27;, &#x27;array:en,ms,zh&#x27;],
+    &#x27;name.en&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;name.ms&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;name.zh&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:255&#x27;],
+    &#x27;description&#x27; =&gt; [&#x27;sometimes&#x27;, &#x27;array:en,ms,zh&#x27;],
+    &#x27;description.*&#x27; =&gt; [&#x27;nullable&#x27;, &#x27;string&#x27;],
+]);
+
+$product = Product::create($validated);</code></pre></div><p>This example requires all three names. If translations may be completed later, make that a deliberate validation and fallback policy. For plain JSON without Spatie, use array casts. With Spatie, use its translation trait rather than combining both approaches indiscriminately.</p><div class="code"><div class="codebar"><span>Parent and translation rows in one transaction</span><button class="copy">Copy</button></div><pre><code>// Manual relation version, after validating translations.en/ms/zh.name
+DB::transaction(function () use ($validated) {
+    $product = Product::create([
+        &#x27;sku&#x27; =&gt; $validated[&#x27;sku&#x27;],
+        &#x27;price&#x27; =&gt; $validated[&#x27;price&#x27;],
+    ]);
+    foreach ($validated[&#x27;translations&#x27;] as $locale =&gt; $translation) {
+        $product-&gt;translations()-&gt;create([
+            &#x27;locale&#x27; =&gt; $locale,
+            &#x27;name&#x27; =&gt; $translation[&#x27;name&#x27;],
+            &#x27;description&#x27; =&gt; $translation[&#x27;description&#x27;] ?? null,
+        ]);
+    }
+});</code></pre></div><p>In the three-language relation example, one parent and three child records are written. The transaction prevents a failed translation insert from leaving a partial product.</p></section><section><h2>Spatie versus Astrotomic</h2><div class="tablewrap"><table><thead><tr><th>Concern</th><th>Spatie</th><th>Astrotomic</th></tr></thead><tbody><tr><td>Storage</td><td>JSON attributes on Product</td><td>Product plus translation table/model</td></tr><tr><td>Current locale</td><td><code>$product->name</code></td><td><code>$product->name</code></td></tr><tr><td>Specific locale</td><td><code>getTranslation('name', 'zh')</code></td><td><code>translate('zh')?->name</code></td></tr><tr><td>Per-translation metadata</td><td>Requires additional design</td><td>Natural extension of a translation row</td></tr><tr><td>Admin UI</td><td>You build the form</td><td>You build the form</td></tr><tr><td>Your final scope</td><td>Selected for the 20-product catalog</td><td>Considered for richer translation workflows</td></tr></tbody></table></div><p>The initial discussion favored relation tables for a broadly expanding system. After you clarified the small product catalog and ordinary search requirements, the final choice was Spatie. The page preserves that final decision. Historical community popularity and release-number claims are not treated as a fresh package audit.</p></section><section><h2>Original shared conversation</h2><a href="https://chatgpt.com/share/6b16cdb7-d180-83ec-a617-e723fd27b00b">Open Laravel Multilingual Setup ↗</a><p class="muted">Duplicate links supplied in this chat were consolidated. This page is an organized adaptation; the source link retains the original conversation.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-github-connection" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Project history</div><h1>Connect project GitHub</h1><p class="lead">The original request to connect the project to GitHub.</p><p class="muted">Conversation record · Original chat title preserved</p><section><h2>Request</h2><blockquote>connect this project to github?</blockquote></section><section><h2>Recorded outcome</h2><p>The reply reported an empty workspace that was not a Git repository and asked for a project folder or repository URL. No connection was confirmed in this conversation.</p><p>The later “Prepare GitHub Pages” chat identified <code>dev-mo-ali/laravel-corse</code>.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-github-pages" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Project history</div><h1>Prepare GitHub Pages</h1><p class="lead">The target folder, repository, and unresolved move from the earlier setup attempts.</p><p class="muted">Conversation record · Original chat title preserved</p><section><h2>Your requested destination</h2><p>You requested <code>D:\laravel-corse</code> for the course website and GitHub deployment, then asked to move everything there. The conversation identified <a href="https://github.com/dev-mo-ali/laravel-corse">dev-mo-ali/laravel-corse</a>.</p></section><section><h2>What the discussion actually confirmed</h2><ol><li>The assistant reported that the destination existed but the session could not write there.</li><li>After “done”, the assistant reported the repository remote but still reported an old workspace permission boundary.</li><li>The final answer supplied a move command for <code>laravel-access-guide</code> and <code>laravel-roles-permissions-ar.html</code>.</li></ol><div class="note">These are records of the earlier conversation, not confirmation that a move or deployment succeeded.</div></section><section><h2>Using this new package</h2><p>Extract the ZIP and open <code>index.html</code>. The bundle contains linked static pages, a searchable index and the recovered Arabic lesson. There is no build step. It has not been pushed to GitHub or published.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-greeting" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Project history</div><h1>Respond to greeting</h1><p class="lead">The short greeting is included so the accessible chat inventory is accounted for.</p><p class="muted">Conversation record · Original chat title preserved</p><section><h2>Conversation</h2><div class="message"><span>YOU</span><p>hi</p></div><div class="message"><span>ASSISTANT</span><p>Hi! What can I help you with?</p></div><p class="muted">1 December 2026 · 5:35 PM, Malaysia time.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-previous-attempt" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Project history</div><h1>all chats in this projects, make it web pages</h1><p class="lead">An earlier conversion task marked as failed in the project sidebar.</p><p class="muted">Body unavailable · Original chat title preserved</p><section><h2>Source status</h2><div class="note">The Laravel project sidebar showed this task with a failure indicator. Its conversation body was not recovered. No missing messages or results have been invented.</div></section><section><h2>Available now</h2><p>The homepage indexes the recovered discussions and includes this status page to account for the project entry.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-previous-attempt-laravel" hidden><article class="article" lang="en" dir="ltr"><div class="eyebrow">Project history</div><h1>all chats in this project (Laravel) , make it web pages</h1><p class="lead">An earlier conversion task marked as failed in the project sidebar.</p><p class="muted">Body unavailable · Original chat title preserved</p><section><h2>Source status</h2><div class="note">The Laravel project sidebar showed this task with a failure indicator. Its conversation body was not recovered. No missing messages or results have been invented.</div></section><section><h2>Available now</h2><p>The homepage indexes the recovered discussions and includes this status page to account for the project entry.</p></section><div class="footnav"><a class="action" href="#home">← All conversations</a></div></article></div><div class="pageView" id="view-interactive-lab" hidden><h1>Arabic access lab</h1><iframe title="Arabic access lab" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:12px" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta name=&quot;theme-color&quot; content=&quot;#fbfaf8&quot;&gt;&lt;title&gt;الأدوار والصلاحيات في Laravel&lt;/title&gt;
+&lt;style&gt;
+:root{--ink:#28232d;--sub:#605b63;--edge:#ddd8d5;--paper:#fbfaf8;--red:#ac392f;--mono:&quot;IBM Plex Mono&quot;,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 &quot;Segoe UI&quot;,Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}button,select,summary{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e76b45;outline-offset:4px}.wrap{width:min(1180px,92%);margin:auto}.skip{position:absolute;top:-100px;background:white;padding:10px;z-index:5}.skip:focus{top:4px}.top{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--edge)}.brand,.mark,nav,.actions,.part{display:flex;align-items:center}.brand{gap:12px;font-weight:750;font-size:19px}.mark{justify-content:center;width:37px;height:37px;border-radius:10px;background:#332934;color:#ff997b;font:bold 19px var(--mono);direction:ltr}.top nav{gap:28px;color:var(--sub);font-size:15px}.top nav a:hover,.foot a:hover,.side a:hover{color:var(--red)}.hero{position:relative;isolation:isolate;margin-top:25px;overflow:hidden;border-radius:24px;background:#2b2330;color:#fff9f3;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;min-height:370px;padding:44px clamp(24px,4vw,68px);gap:20px}.version{direction:ltr;display:inline-flex;align-items:center;gap:9px;font:13px var(--mono);color:#ffd0bb}.version:before{content:&quot;&quot;;height:2px;width:23px;background:#fd986e}.hero h1{font-size:clamp(38px,5vw,72px);line-height:1.3;letter-spacing:-1.9px;margin:14px 0 10px}.hero p{margin:0;color:#e9dee7;max-width:460px}.actions{gap:20px;margin-top:25px;flex-wrap:wrap}.primary{background:#ffa987;color:#322129;font-weight:700;border-radius:9px;padding:8px 18px}.textlink{font-size:15px;color:#f2e6ee;border-bottom:1px solid #967e8c}.art{position:relative;direction:ltr;display:grid;place-items:center;height:285px;background:radial-gradient(ellipse at center, #67485755,transparent 70%)}.art:before{content:&quot;&quot;;position:absolute;inset:0;background-image:radial-gradient(#caa6b466 1px,transparent 1px);background-size:16px 16px;mask-image:radial-gradient(ellipse,black 15%,transparent 72%)}.layer{position:absolute;width:170px;height:170px;border-radius:27px;transform:rotate(-32deg) skew(16deg,9deg) scaleY(.77);box-shadow:-6px 9px 0 #201a2777}.l1{background:#6c5b7d;border:2px solid #a58daf;translate:0 60px}.l2{background:#be8185;border:2px solid #e2a5ab;translate:0 23px}.l3{background:linear-gradient(135deg,#ffd2aa,#ff9c81);border:2px solid #ffe2c8;translate:0 -16px;display:grid;place-items:center}.l3:before{content:&quot;&quot;;width:76%;height:76%;border:1px solid #ab604f77;border-radius:17px;position:absolute}.lock{width:52px;height:43px;border-radius:8px;background:#563646;position:relative;margin-top:14px}.lock:before{content:&quot;&quot;;position:absolute;width:26px;height:28px;border:6px solid #563646;border-radius:18px 18px 0 0;left:7px;bottom:33px}.lock:after{content:&quot;&quot;;position:absolute;width:7px;height:16px;background:#ffb593;left:23px;top:13px;border-radius:6px}.cap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:12px var(--mono);color:#e8c9d3;white-space:nowrap}.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(25px,4vw,58px);align-items:start;padding:38px 0}.side{position:sticky;top:24px;border-inline-end:1px solid var(--edge);padding-inline-end:16px}.side strong{font-size:16px}.side nav{display:grid;margin-top:13px;gap:5px}.side a{padding:5px 12px;color:var(--sub);font-size:15px;border-inline-start:2px solid transparent}.side a.active{color:var(--red);background:#f6e8e1;border-inline-start-color:var(--red);border-radius:4px}.content{min-width:0}section{margin:0 0 46px}h2{font-size:clamp(25px,3vw,36px);line-height:1.45;margin:0 0 8px;letter-spacing:-.8px}h3{margin:0;font-size:20px}p{margin:7px 0 16px}.muted{color:var(--sub)}.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.concept{padding:18px;border:1px solid var(--edge);border-radius:15px;background:#fff}.concept p{margin:6px 0 0;color:var(--sub);font-size:16px}.glyph{display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;font:bold 17px var(--mono);border-radius:10px}.concept:nth-child(1) .glyph{background:#ffded1;color:#8b4134}.concept:nth-child(2) .glyph{background:#e8e1f3;color:#624977}.concept:nth-child(3) .glyph{background:#dcece1;color:#356049}code,bdi[lang=en]{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}:not(pre)&gt;code{font-size:.86em;background:#efebea;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}.tablewrap{overflow:auto;border:1px solid var(--edge);border-radius:13px;background:white}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:start;padding:11px 14px;border-bottom:1px solid #e7e1dd}thead{background:#f1eeeb}tr:last-child td{border:0}.yes{color:#23624d}.lab{background:#efeaf4;border:1px solid #d9cfdf;border-radius:18px;padding:clamp(17px,3vw,30px)}.lab p{margin:4px 0 18px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:grid;font-weight:650;font-size:16px;gap:5px}select{width:100%;padding:7px 12px;background:#fff;color:var(--ink);border:1px solid #b9abbe;border-radius:8px}.result{margin-top:18px;padding:14px 18px;background:#fff;border-inline-start:4px solid #43765e;border-radius:9px}.result.deny{border-color:#b04842}.result strong{display:block}.result span{color:var(--sub);font-size:16px}.result code{float:left;margin:3px 8px}.steps{margin-top:16px}details{background:#fff;border:1px solid var(--edge);border-radius:12px;margin:10px 0;padding:0 18px}summary{padding:14px 0;font-weight:700}details[open] summary{border-bottom:1px solid var(--edge);margin-bottom:12px}details p,details ul{font-size:16px}.block{background:#292631;border-radius:10px;overflow:hidden;margin:13px 0 17px}.bar{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:1px solid #514752;color:#e9c5b8;font:13px var(--mono)}.bar span{overflow-wrap:anywhere}.bar button{color:#fff;background:#443e49;border:1px solid #675e6b;border-radius:5px;padding:2px 9px;font:14px &quot;Segoe UI&quot;,Tahoma,sans-serif}pre{direction:ltr;text-align:left;overflow:auto;margin:0;padding:14px;color:#f4eeec;line-height:1.65;font-size:14px;tab-size:4}.foot{border-top:1px solid var(--edge);padding:20px 0 35px}.foot nav{gap:12px 23px;flex-wrap:wrap}.foot a{color:var(--red);text-decoration:underline;text-underline-offset:4px}.foot h2{font-size:21px}.note{border-inline-start:3px solid #ce795e;padding-inline-start:13px;color:var(--sub)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:none}.hero{grid-template-columns:1.2fr .8fr}.art{transform:scale(.85)}}
+@media(max-width:620px){.wrap{width:92%}.top{padding:12px 0}.top nav a:first-child{display:none}.top nav{gap:13px}.hero{grid-template-columns:1fr;padding:22px;gap:0;margin-top:16px}.art{height:165px;transform:scale(.67);margin:-12px 0 4px;grid-row:1}.cap{display:none}.hero h1{font-size:38px}.layout{padding:25px 0}.concepts{grid-template-columns:1fr}.concept{display:grid;grid-template-columns:38px 1fr;gap:0 12px}.glyph{grid-row:span 2;margin:2px 0}.concept p{margin:0}.inputs{grid-template-columns:1fr}.top .brand{font-size:16px}.actions{margin-top:16px}td,th{padding:8px}section{margin-bottom:31px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div style=&quot;padding:12px 4%;font:14px system-ui;border-bottom:1px solid #ddd&quot;&gt;&lt;a href=&quot;#&quot;&gt;← All Laravel conversations&lt;/a&gt;&lt;/div&gt;&lt;a class=&quot;skip&quot; href=&quot;#concepts&quot;&gt;انتقل إلى الدرس&lt;/a&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;header class=&quot;top&quot;&gt;&lt;a class=&quot;brand&quot; href=&quot;#intro&quot;&gt;&lt;span class=&quot;mark&quot; aria-hidden=&quot;true&quot;&gt;&amp;lt;/&amp;gt;&lt;/span&gt; دليل &lt;bdi&gt;Laravel&lt;/bdi&gt;&lt;/a&gt;&lt;nav aria-label=&quot;روابط سريعة&quot;&gt;&lt;a href=&quot;#implementation&quot;&gt;خطوات التطبيق&lt;/a&gt;&lt;a href=&quot;#lab&quot;&gt;المختبر&lt;/a&gt;&lt;a href=&quot;#docs&quot;&gt;المراجع&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;&lt;div class=&quot;hero&quot; id=&quot;intro&quot;&gt;&lt;div&gt;&lt;span class=&quot;version&quot;&gt;Laravel 13 · Spatie Permission v8&lt;/span&gt;&lt;h1&gt;الأدوار والصلاحيات&lt;br&gt;في &lt;bdi&gt;Laravel&lt;/bdi&gt;&lt;/h1&gt;&lt;p&gt;عميلان لديهما الدور نفسه. لماذا يستطيع أحدهما فتح عرض السعر رقم ١٠٥ بينما يُمنع الآخر؟ تتبّع القرار من تسجيل الدخول حتى قراءة السجل.&lt;/p&gt;&lt;div class=&quot;actions&quot;&gt;&lt;a class=&quot;primary&quot; href=&quot;#concepts&quot;&gt;ابدأ الدرس&lt;/a&gt;&lt;a class=&quot;textlink&quot; href=&quot;#lab&quot;&gt;جرّب قرار الوصول&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;art&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;layer l1&quot;&gt;&lt;/div&gt;&lt;div class=&quot;layer l2&quot;&gt;&lt;/div&gt;&lt;div class=&quot;layer l3&quot;&gt;&lt;i class=&quot;lock&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class=&quot;cap&quot;&gt;User · Permission · Policy&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;layout&quot;&gt;&lt;aside class=&quot;side&quot;&gt;&lt;strong&gt;محتويات الدرس&lt;/strong&gt;&lt;nav id=&quot;toc&quot; aria-label=&quot;محتويات الدرس&quot;&gt;&lt;a class=&quot;active&quot; href=&quot;#concepts&quot;&gt;المفاهيم الأساسية&lt;/a&gt;&lt;a href=&quot;#matrix&quot;&gt;مصفوفة الصلاحيات&lt;/a&gt;&lt;a href=&quot;#lab&quot;&gt;مختبر الوصول&lt;/a&gt;&lt;a href=&quot;#implementation&quot;&gt;التطبيق في المشروع&lt;/a&gt;&lt;a href=&quot;#tests&quot;&gt;اختبار الصلاحيات&lt;/a&gt;&lt;a href=&quot;#docs&quot;&gt;المراجع الرسمية&lt;/a&gt;&lt;/nav&gt;&lt;/aside&gt;
+&lt;article class=&quot;content&quot;&gt;&lt;section id=&quot;concepts&quot;&gt;&lt;h2&gt;كيف يُتّخذ قرار الوصول؟&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;عند طلب &lt;code&gt;GET /api/quotations/105&lt;/code&gt;، تحتاج إلى إجابة عن ثلاثة أسئلة.&lt;/p&gt;&lt;div class=&quot;concepts&quot;&gt;&lt;div class=&quot;concept&quot;&gt;&lt;span class=&quot;glyph&quot; aria-hidden=&quot;true&quot;&gt;@&lt;/span&gt;&lt;h3&gt;من المستخدم؟&lt;/h3&gt;&lt;p&gt;يتعرّف &lt;bdi&gt;Sanctum&lt;/bdi&gt; على صاحب الطلب. يحدّد الـ &lt;bdi&gt;Guard&lt;/bdi&gt; طريقة المصادقة، ويحدّد الـ &lt;bdi&gt;Provider&lt;/bdi&gt; كيف تسترجع حسابه.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;concept&quot;&gt;&lt;span class=&quot;glyph&quot; aria-hidden=&quot;true&quot;&gt;::&lt;/span&gt;&lt;h3&gt;ماذا يُسمح له؟&lt;/h3&gt;&lt;p&gt;يجمع الدور صلاحيات مرتبطة بعمل المستخدم. مثلًا، يمنح دور العميل صلاحية قراءة عروضه.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;concept&quot;&gt;&lt;span class=&quot;glyph&quot; aria-hidden=&quot;true&quot;&gt;{ }&lt;/span&gt;&lt;h3&gt;أيّ سجل تحديدًا؟&lt;/h3&gt;&lt;p&gt;تفحص سياسة عرض السعر صلاحية المستخدم وملكية العرض قبل إعادة بياناته.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;يوفّر &lt;bdi&gt;Laravel Gate&lt;/bdi&gt; واجهة السؤال عن الوصول. تسجّل &lt;bdi&gt;Spatie&lt;/bdi&gt; الصلاحيات فيها، وتجمع الـ &lt;bdi&gt;Policy&lt;/bdi&gt; قواعد المورد في صنف واحد. لهذا يمكنك استخدام &lt;code&gt;can()&lt;/code&gt; في الحالتين.&lt;/p&gt;
+&lt;pre class=&quot;block&quot;&gt;&lt;code&gt;$user-&amp;gt;can(&#x27;quotations.view.own&#x27;);  // Permission
+$user-&amp;gt;can(&#x27;view&#x27;, $quotation);     // Decision for this record&lt;/code&gt;&lt;/pre&gt;&lt;/section&gt;
+&lt;section id=&quot;matrix&quot;&gt;&lt;h2&gt;صمّم مصفوفة الصلاحيات&lt;/h2&gt;&lt;p&gt;نفترض أن العميل يطلب عرض سعر، والموظف يراجع عروض المؤسسة، والمدير يراجع العروض والتقارير. كل صف أدناه صلاحية مستقلة.&lt;/p&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;الصلاحية&lt;/th&gt;&lt;th&gt;عميل&lt;/th&gt;&lt;th&gt;موظف&lt;/th&gt;&lt;th&gt;مدير&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;quotations.create&lt;/code&gt;&lt;/td&gt;&lt;td class=&quot;yes&quot;&gt;نعم&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;quotations.view.own&lt;/code&gt;&lt;/td&gt;&lt;td class=&quot;yes&quot;&gt;نعم&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;quotations.view.any&lt;/code&gt;&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td class=&quot;yes&quot;&gt;نعم&lt;/td&gt;&lt;td class=&quot;yes&quot;&gt;نعم&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;reports.view&lt;/code&gt;&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td class=&quot;yes&quot;&gt;نعم&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;«فرد» و«شركة» و«سيارة جديدة» فئات لعرض السعر. يمكن للعميل اختيار فئة مختلفة في كل طلب مع الاحتفاظ بدوره. وإذا كانت العضوية باشتراك ينتهي في تاريخ محدّد، فاحفظ حالة الاشتراك وتاريخ انتهائه في بيانات العضوية.&lt;/p&gt;&lt;/section&gt;
+&lt;section id=&quot;lab&quot; class=&quot;lab&quot;&gt;&lt;h2&gt;مختبر الوصول&lt;/h2&gt;&lt;p&gt;عرض السعر رقم ١٠٥ يخصّ سارة. غيّر هوية المستخدم والعملية لتعرف أيّ شرط حسم القرار.&lt;/p&gt;&lt;div class=&quot;inputs&quot;&gt;&lt;label&gt;صاحب الطلب&lt;select id=&quot;actor&quot;&gt;&lt;option value=&quot;sara&quot;&gt;سارة · عميلة وصاحبة العرض&lt;/option&gt;&lt;option value=&quot;omar&quot;&gt;عمر · عميل آخر&lt;/option&gt;&lt;option value=&quot;staff&quot;&gt;ليلى · موظفة&lt;/option&gt;&lt;option value=&quot;manager&quot;&gt;نور · مديرة&lt;/option&gt;&lt;option value=&quot;guest&quot;&gt;زائر · دون تسجيل دخول&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;العملية المطلوبة&lt;select id=&quot;action&quot;&gt;&lt;option value=&quot;view&quot;&gt;عرض تفاصيل عرض السعر ١٠٥&lt;/option&gt;&lt;option value=&quot;create&quot;&gt;إنشاء عرض سعر جديد&lt;/option&gt;&lt;option value=&quot;report&quot;&gt;فتح تقرير المؤسسة&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;result&quot; id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;&lt;code id=&quot;status&quot;&gt;200 OK&lt;/code&gt;&lt;strong id=&quot;verdict&quot;&gt;الوصول مسموح&lt;/strong&gt;&lt;span id=&quot;why&quot;&gt;تملك سارة صلاحية قراءة عروضها، ورقم المستخدم في العرض يطابق حسابها.&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;implementation&quot;&gt;&lt;h2&gt;التطبيق في المشروع&lt;/h2&gt;&lt;p&gt;يستخدم المثال حسابًا واحدًا للويب وتطبيق الهاتف، ومؤسسة واحدة. يشير العمود &lt;code&gt;quotations.user_id&lt;/code&gt; إلى صاحب العرض، ويستخدم المشروع &lt;bdi&gt;Sanctum&lt;/bdi&gt; لمصادقة طلبات الـ &lt;bdi&gt;API&lt;/bdi&gt;.&lt;/p&gt;&lt;div class=&quot;steps&quot; id=&quot;steps&quot;&gt;
+&lt;details open&gt;&lt;summary&gt;تثبيت الحزمة وتجهيز نموذج المستخدم&lt;/summary&gt;&lt;p&gt;تدعم النسخة الثامنة Laravel 12 و13 مع PHP 8.3 أو أحدث. انشر الإعدادات وملف الترحيل أولًا.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Terminal&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;composer require &quot;spatie/laravel-permission:^8.0&quot;
+php artisan vendor:publish --provider=&quot;Spatie\Permission\PermissionServiceProvider&quot;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Terminal&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;php artisan config:clear
+php artisan migrate&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;app/Models/User.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;use Spatie\Permission\Traits\HasRoles;
+
+// Inside the existing User class:
+use HasRoles;
+
+protected string $guard_name = &#x27;web&#x27;;
+
+protected function getDefaultGuardName(): string
+{
+    return $this-&amp;gt;guard_name;
+}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;قبل تنفيذ migrate، طابق نوع مفتاح المستخدم في ملف الترحيل إذا كنت تستخدم UUID أو ULID، وفعّل Teams إذا احتجت أدوارًا مختلفة لكل فريق. أضف الـ trait داخل صنف User واحتفظ بالـ traits الموجودة. نستخدم web كاسم مشترك لصلاحيات الويب والهاتف، وتبقى مصادقة المسار عبر auth:sanctum.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;فهم الجداول الخمسة&lt;/summary&gt;&lt;p&gt;تنشئ الحزمة جدولين للتعريفات وثلاثة جداول تربطها. لفهم صلاحية موظف، تتبّع دوره من حسابه إلى قائمة الصلاحيات الممنوحة لذلك الدور.&lt;/p&gt;&lt;div class=&quot;tablewrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;الجدول&lt;/th&gt;&lt;th&gt;ما الذي يمثّله؟&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;roles&lt;/code&gt;&lt;/td&gt;&lt;td&gt;الأدوار مثل موظف ومدير.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;permissions&lt;/code&gt;&lt;/td&gt;&lt;td&gt;أسماء العمليات التي قد يمنحها التطبيق.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;model_has_roles&lt;/code&gt;&lt;/td&gt;&lt;td&gt;ربط حساب المستخدم بدور واحد أو أكثر.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;role_has_permissions&lt;/code&gt;&lt;/td&gt;&lt;td&gt;تحديد ما يمنحه كل دور.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;model_has_permissions&lt;/code&gt;&lt;/td&gt;&lt;td&gt;منح صلاحية مباشرة لحساب معيّن.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p&gt;استخدم الأدوار للتعيينات المعتادة. عند سحب دور، قد يحتفظ المستخدم بالصلاحية عبر دور آخر أو منحة مباشرة. تتولّى الحزمة علاقة الأدوار، فتجنّب إضافة حقل باسم &lt;code&gt;role&lt;/code&gt; أو &lt;code&gt;roles&lt;/code&gt; إلى نموذج المستخدم.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;تعريف الأدوار والصلاحيات في Seeder&lt;/summary&gt;&lt;p&gt;أنشئ الفئة التالية. تمثّل المصفوفة قواعد العمل المتفق عليها، ويمكن مراجعة تغييراتها مع كود المشروع.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Terminal&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;php artisan make:seeder RolesAndPermissionsSeeder&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;database/seeders/RolesAndPermissionsSeeder.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;&amp;lt;?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+
+class RolesAndPermissionsSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $registrar = app(PermissionRegistrar::class);
+        $registrar-&amp;gt;forgetCachedPermissions();
+
+        $roles = [
+            &#x27;customer&#x27; =&amp;gt; [&#x27;quotations.create&#x27;, &#x27;quotations.view.own&#x27;],
+            &#x27;staff&#x27;    =&amp;gt; [&#x27;quotations.view.any&#x27;],
+            &#x27;manager&#x27;  =&amp;gt; [&#x27;quotations.view.any&#x27;, &#x27;reports.view&#x27;],
+        ];
+
+        foreach (array_unique(array_merge(...array_values($roles))) as $name) {
+            Permission::findOrCreate($name, &#x27;web&#x27;);
+        }
+
+        $registrar-&amp;gt;forgetCachedPermissions();
+
+        foreach ($roles as $name =&amp;gt; $permissions) {
+            Role::findOrCreate($name, &#x27;web&#x27;)-&amp;gt;syncPermissions($permissions);
+        }
+    }
+}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Terminal&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;php artisan db:seed --class=RolesAndPermissionsSeeder&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;تعيد findOrCreate استخدام السجلات الموجودة. أمّا syncPermissions فتستبدل صلاحيات الدور بالقائمة المحددة. إذا أضاف مسؤول صلاحية يدويًا ثم أعدت تشغيل هذا الـ Seeder، ستُزال المنحة الإضافية لذلك الدور.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;إسناد دور العميل عند التسجيل&lt;/summary&gt;&lt;p&gt;يختار الخادم دور الحساب الجديد. أنشئ الحساب وأسند دوره ضمن معاملة واحدة حتى تتراجع العمليتان معًا إذا فشل إسناد الدور.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Registration&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+$user = DB::transaction(function () use ($validated) {
+    $user = User::create([
+        &#x27;name&#x27; =&amp;gt; $validated[&#x27;name&#x27;],
+        &#x27;email&#x27; =&amp;gt; $validated[&#x27;email&#x27;],
+        &#x27;password&#x27; =&amp;gt; Hash::make($validated[&#x27;password&#x27;]),
+    ]);
+
+    $user-&amp;gt;assignRole(&#x27;customer&#x27;);
+
+    return $user;
+});&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Spatie API&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;$user-&amp;gt;assignRole(&#x27;staff&#x27;);     // Add a role
+$user-&amp;gt;removeRole(&#x27;staff&#x27;);     // Remove one role
+$user-&amp;gt;syncRoles([&#x27;manager&#x27;]);  // Replace all role assignments
+$user-&amp;gt;getAllPermissions();    // Inspect effective Spatie grants&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;اقتصر في التسجيل العام على حقول الحساب المسموحة. عيّن أدوار الموظفين والمديرين من عملية إدارية محمية. تحتاج الحسابات التي أُنشئت قبل هذا التعديل إلى إسناد أدوارها بحسب وصولها الفعلي.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;كتابة سياسة تتحقق من ملكية العرض&lt;/summary&gt;&lt;p&gt;تُستدعى viewAny لدخول صفحة القائمة، وview لقراءة عرض محدّد، وcreate قبل إنشاء العرض. يكتشف Laravel السياسة تلقائيًا عند اتباع أسماء الأصناف والمجلدات المعتادة.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Terminal&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;php artisan make:policy QuotationPolicy --model=Quotation&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;app/Policies/QuotationPolicy.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;&amp;lt;?php
+
+namespace App\Policies;
+
+use App\Models\Quotation;
+use App\Models\User;
+
+class QuotationPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user-&amp;gt;can(&#x27;quotations.view.own&#x27;)
+            || $user-&amp;gt;can(&#x27;quotations.view.any&#x27;);
+    }
+
+    public function view(User $user, Quotation $quotation): bool
+    {
+        if ($user-&amp;gt;can(&#x27;quotations.view.any&#x27;)) {
+            return true;
+        }
+
+        return $user-&amp;gt;can(&#x27;quotations.view.own&#x27;)
+            &amp;amp;&amp;amp; (string) $quotation-&amp;gt;user_id === (string) $user-&amp;gt;getKey();
+    }
+
+    public function create(User $user): bool
+    {
+        return $user-&amp;gt;can(&#x27;quotations.create&#x27;);
+    }
+}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;في تطبيق متعدد المؤسسات، قيّد السجلات بالمؤسسة الحالية التي يحقّ للمستخدم دخولها قبل قبول صلاحية قراءة جميع العروض. طبّق القيد نفسه في القائمة والتفاصيل والتصدير.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;ربط السياسة بمسارات API&lt;/summary&gt;&lt;p&gt;تحدّد طبقة المصادقة صاحب الطلب أولًا. بعد ذلك يرسل can اسم الإجراء والفئة أو السجل إلى Laravel. تطابق كلمة quotation اسم معامل المسار.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;routes/api.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\ReportController;
+use App\Models\Quotation;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(&#x27;auth:sanctum&#x27;)-&amp;gt;group(function () {
+    Route::get(&#x27;/quotations&#x27;, [QuotationController::class, &#x27;index&#x27;])
+        -&amp;gt;can(&#x27;viewAny&#x27;, Quotation::class);
+
+    Route::get(&#x27;/quotations/{quotation}&#x27;, [QuotationController::class, &#x27;show&#x27;])
+        -&amp;gt;can(&#x27;view&#x27;, &#x27;quotation&#x27;);
+
+    Route::post(&#x27;/quotations&#x27;, [QuotationController::class, &#x27;store&#x27;])
+        -&amp;gt;can(&#x27;create&#x27;, Quotation::class);
+
+    Route::get(&#x27;/reports&#x27;, [ReportController::class, &#x27;index&#x27;])
+        -&amp;gt;middleware(&#x27;can:reports.view&#x27;);
+});&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;طلب التقرير يفحص صلاحية عامة. عند فتح عرض محدّد، يمرّر ربط المسارات نموذج Quotation إلى السياسة لتفحص ملكيته.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;تصفية القائمة وتأمين إنشاء العرض&lt;/summary&gt;&lt;p&gt;السماح بفتح القائمة لا يحدّد الصفوف التي يحتويها الرد. قيّد الاستعلام قبل الترقيم كي تعكس البيانات وعدد النتائج نطاق المستخدم.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;QuotationController.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;use App\Http\Requests\StoreQuotationRequest;
+use App\Http\Resources\QuotationResource;
+use App\Models\Quotation;
+use Illuminate\Http\Request;
+
+// Inside QuotationController:
+public function index(Request $request)
+{
+    $user = $request-&amp;gt;user();
+    $query = Quotation::query();
+
+    if (! $user-&amp;gt;can(&#x27;quotations.view.any&#x27;)) {
+        $query-&amp;gt;where(&#x27;user_id&#x27;, $user-&amp;gt;getKey());
+    }
+
+    return QuotationResource::collection($query-&amp;gt;latest()-&amp;gt;paginate(20));
+}
+
+public function show(Quotation $quotation): QuotationResource
+{
+    return new QuotationResource($quotation);
+}
+
+public function store(StoreQuotationRequest $request): QuotationResource
+{
+    $quote = $request-&amp;gt;user()-&amp;gt;quotations()-&amp;gt;create($request-&amp;gt;validated());
+
+    return new QuotationResource($quote);
+}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;User.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;public function quotations(): \Illuminate\Database\Eloquent\Relations\HasMany
+{
+    return $this-&amp;gt;hasMany(Quotation::class);
+}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;اضبط StoreQuotationRequest لقبول الحقول التي يحرّرها العميل فقط، واستبعد المالك والسعر المعتمد وحالة المراجعة منها. اشتقّ المالك من الحساب المصادَق عليه. حدّد في QuotationResource الحقول التي تُعرض للعميل.&lt;/p&gt;&lt;/details&gt;&lt;details&gt;&lt;summary&gt;إظهار الإجراءات في React أو Vue&lt;/summary&gt;&lt;p&gt;إذا أضفت تعديل العروض لاحقًا، عرّف update في السياسة وطبّقها على مسار التعديل. أرسل قرار السياسة مع السجل كي تستخدم الواجهات القاعدة نفسها.&lt;/p&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;QuotationResource.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;&#x27;can&#x27; =&amp;gt; [
+    &#x27;update&#x27; =&amp;gt; $request-&amp;gt;user()-&amp;gt;can(&#x27;update&#x27;, $this-&amp;gt;resource),
+],&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;Vue&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;&amp;lt;button v-if=&quot;quotation.can.update&quot;&amp;gt;تعديل العرض&amp;lt;/button&amp;gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;إخفاء الزر يوضّح للمستخدم ما يستطيع فعله. يبقى التحقق في مسار التعديل ضروريًا لأن تطبيقات الهاتف والمتصفح تستطيع إرسال الطلب مباشرة.&lt;/p&gt;&lt;/details&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;tests&quot;&gt;&lt;h2&gt;اختبر مستخدمَين بالدور نفسه&lt;/h2&gt;&lt;p&gt;أنشئ عرضًا لسارة وآخر لعمر. سجّل الدخول باسم سارة ثم افحص التفاصيل والقائمة وعدد النتائج. يفترض الاختبار وجود &lt;bdi&gt;Quotation Factory&lt;/bdi&gt; واستخدام &lt;code&gt;RefreshDatabase&lt;/code&gt; وقيمة &lt;code&gt;id&lt;/code&gt; في المورد.&lt;/p&gt;&lt;details&gt;&lt;summary&gt;عرض اختبار Pest&lt;/summary&gt;&lt;div class=&quot;block&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;span&gt;tests/Feature/QuotationAccessTest.php&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;copy&quot; aria-label=&quot;نسخ الشيفرة&quot;&gt;نسخ&lt;/button&gt;&lt;/div&gt;&lt;pre&gt;&lt;code&gt;use App\Models\Quotation;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Laravel\Sanctum\Sanctum;
+
+it(&#x27;limits a customer to their own quotes&#x27;, function () {
+    $this-&amp;gt;seed(RolesAndPermissionsSeeder::class);
+
+    $sara = User::factory()-&amp;gt;create()-&amp;gt;assignRole(&#x27;customer&#x27;);
+    $omar = User::factory()-&amp;gt;create()-&amp;gt;assignRole(&#x27;customer&#x27;);
+    $mine = Quotation::factory()-&amp;gt;create([&#x27;user_id&#x27; =&amp;gt; $sara-&amp;gt;id]);
+    $other = Quotation::factory()-&amp;gt;create([&#x27;user_id&#x27; =&amp;gt; $omar-&amp;gt;id]);
+
+    Sanctum::actingAs($sara);
+
+    $this-&amp;gt;getJson(&quot;/api/quotations/{$mine-&amp;gt;id}&quot;)-&amp;gt;assertOk();
+    $this-&amp;gt;getJson(&quot;/api/quotations/{$other-&amp;gt;id}&quot;)-&amp;gt;assertForbidden();
+    $this-&amp;gt;getJson(&#x27;/api/quotations&#x27;)
+        -&amp;gt;assertOk()
+        -&amp;gt;assertJsonCount(1, &#x27;data&#x27;)
+        -&amp;gt;assertJsonPath(&#x27;data.0.id&#x27;, $mine-&amp;gt;id)
+        -&amp;gt;assertJsonPath(&#x27;meta.total&#x27;, 1);
+});&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/details&gt;&lt;p class=&quot;note&quot;&gt;أضف حالة زائر تتوقع فيها &lt;code&gt;401&lt;/code&gt;، وحالة موظف يستطيع قراءة العرضين، وحالة حساب مصادَق عليه دون صلاحيات يتلقى &lt;code&gt;403&lt;/code&gt;. في تطبيق الشركاء أضف اختبارًا لموظفين من مؤسستين مختلفتين.&lt;/p&gt;&lt;/section&gt;&lt;/article&gt;&lt;/div&gt;&lt;/main&gt;&lt;footer id=&quot;docs&quot; class=&quot;foot&quot;&gt;&lt;h2&gt;المراجع الرسمية&lt;/h2&gt;&lt;nav aria-label=&quot;المراجع&quot;&gt;&lt;a href=&quot;https://laravel.com/framework/docs/authentication&quot;&gt;المصادقة في Laravel&lt;/a&gt;&lt;a href=&quot;https://laravel.com/framework/docs/authorization&quot;&gt;البوابات والسياسات&lt;/a&gt;&lt;a href=&quot;https://spatie.be/docs/laravel-permission/v8/introduction&quot;&gt;دليل Spatie v8&lt;/a&gt;&lt;a href=&quot;https://spatie.be/docs/laravel-permission/v8/installation-laravel&quot;&gt;إعداد الحزمة&lt;/a&gt;&lt;/nav&gt;&lt;/footer&gt;&lt;/div&gt;
+&lt;script&gt;
+const actors = {
+  sara: {id: 10, role: &#x27;customer&#x27;}, omar: {id: 20, role: &#x27;customer&#x27;},
+  staff: {id: 30, role: &#x27;staff&#x27;}, manager: {id: 40, role: &#x27;manager&#x27;}
+};
+const grants = {
+  customer: [&#x27;quotations.create&#x27;, &#x27;quotations.view.own&#x27;],
+  staff: [&#x27;quotations.view.any&#x27;], manager: [&#x27;quotations.view.any&#x27;, &#x27;reports.view&#x27;]
+};
+function decide(actor, action) {
+  if (!actor) return [401, &#x27;تتطلّب هذه العملية حسابًا مصادَقًا عليه.&#x27;];
+  const permissions = grants[actor.role];
+  if (action === &#x27;view&#x27;) {
+    if (permissions.includes(&#x27;quotations.view.any&#x27;)) return [200, &#x27;يمنح الدور صلاحية قراءة كل عروض المؤسسة، ومنها عرض سارة.&#x27;];
+    if (permissions.includes(&#x27;quotations.view.own&#x27;) &amp;&amp; actor.id === 10) return [200, &#x27;تملك سارة صلاحية قراءة عروضها، ورقم المستخدم في العرض يطابق حسابها.&#x27;];
+    return [403, &#x27;يستطيع عمر قراءة عروضه فقط. هذا العرض مرتبط بحساب سارة.&#x27;];
+  }
+  if (action === &#x27;create&#x27;) return permissions.includes(&#x27;quotations.create&#x27;)
+    ? [201, &#x27;يمنح دور العميل صلاحية إنشاء عرض جديد مرتبط بحسابه.&#x27;]
+    : [403, &#x27;يتيح هذا الدور مراجعة العروض، ولم تُمنح له صلاحية إنشاء عرض في هذا المثال.&#x27;];
+  return permissions.includes(&#x27;reports.view&#x27;)
+    ? [200, &#x27;يتضمن دور المدير صلاحية فتح تقارير المؤسسة.&#x27;]
+    : [403, &#x27;يتطلّب مسار التقارير صلاحية reports.view، وهي غير ممنوحة لهذا الدور.&#x27;];
+}
+const actorSelect = document.getElementById(&#x27;actor&#x27;);
+const actionSelect = document.getElementById(&#x27;action&#x27;);
+function renderDecision() {
+  const [status, reason] = decide(actors[actorSelect.value], actionSelect.value);
+  document.getElementById(&#x27;result&#x27;).classList.toggle(&#x27;deny&#x27;, status &gt;= 400);
+  document.getElementById(&#x27;status&#x27;).textContent = {200:&#x27;200 OK&#x27;,201:&#x27;201 Created&#x27;,401:&#x27;401 Unauthorized&#x27;,403:&#x27;403 Forbidden&#x27;}[status];
+  document.getElementById(&#x27;verdict&#x27;).textContent = status === 401 ? &#x27;تسجيل الدخول مطلوب&#x27; : status === 403 ? &#x27;الوصول مرفوض&#x27; : &#x27;الوصول مسموح&#x27;;
+  document.getElementById(&#x27;why&#x27;).textContent = reason;
+}
+actorSelect.addEventListener(&#x27;change&#x27;, renderDecision);
+actionSelect.addEventListener(&#x27;change&#x27;, renderDecision);
+renderDecision();
+document.querySelectorAll(&#x27;.copy&#x27;).forEach(button =&gt; button.addEventListener(&#x27;click&#x27;, async () =&gt; {
+  const node = button.closest(&#x27;.block&#x27;).querySelector(&#x27;code&#x27;);
+  try {
+    await navigator.clipboard.writeText(node.textContent);
+    button.textContent = &#x27;تم النسخ&#x27;;
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    selection.removeAllRanges(); selection.addRange(range);
+    button.textContent = &#x27;النص محدّد للنسخ&#x27;;
+  }
+  setTimeout(() =&gt; button.textContent = &#x27;نسخ&#x27;, 2200);
+}));
+const links = Array.from(document.querySelectorAll(&#x27;#toc a&#x27;));
+function highlightSection() {
+  const current = links.filter(link =&gt; document.querySelector(link.hash).getBoundingClientRect().top &lt; 150).pop() || links[0];
+  const active = window.innerHeight + window.scrollY &gt;= document.documentElement.scrollHeight - 3 ? links[links.length - 1] : current;
+  for (const link of links) {
+    link.classList.toggle(&#x27;active&#x27;, link === active);
+    if (link === active) link.setAttribute(&#x27;aria-current&#x27;,&#x27;location&#x27;);
+    else link.removeAttribute(&#x27;aria-current&#x27;);
+  }
+}
+window.addEventListener(&#x27;scroll&#x27;, highlightSection, {passive:true});
+highlightSection();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe></div><footer>Laravel project collection · 7 December 2026 · Prepared from recovered conversations. No deployment performed.</footer></main></div><script>
+function setTheme(){let d=false;try{d=localStorage.getItem('laravel-pages-theme')==='dark'}catch{}document.body.classList.toggle('dark',d)}setTheme();
+document.querySelector('#theme').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.setItem('laravel-pages-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}};
+document.querySelector('#print').onclick=()=>window.print();
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const c=b.closest('.code').querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected · Ctrl+C'}setTimeout(()=>b.textContent='Copy',2200)});
+const q=document.querySelector('#search'),filter=document.querySelector('#category');
+if(q){function apply(){const term=q.value.trim().toLocaleLowerCase(),cat=filter.value;let n=0;document.querySelectorAll('.card').forEach(c=>{const yes=(!term||c.dataset.search.includes(term))&&(cat==='All'||c.dataset.category===cat);c.hidden=!yes;if(yes)n++});document.querySelector('#resultCount').textContent=n+' conversations shown';document.querySelector('#empty').hidden=n!==0}q.addEventListener('input',apply);filter.addEventListener('change',apply);apply()}
+const language=document.querySelector('#locale');if(language){const products=[{sku:'CAR-001',en:'Car Insurance',ms:'Insurans Kereta',zh:'汽车保险',pinyin:'qìchē bǎoxiǎn'},{sku:'LIFE-001',en:'Life Insurance',ms:'Insurans Hayat',zh:'人寿保险',pinyin:'rénshòu bǎoxiǎn'},{sku:'TRAVEL-001',en:'Travel Insurance',ms:'Insurans Perjalanan',zh:'旅游保险',pinyin:'lǚyóu bǎoxiǎn'}];function renderProducts(){const search=document.querySelector('#productSearch').value.trim().toLowerCase(),el=document.querySelector('#products');el.replaceChildren();let count=0;for(const p of products){if(![p.en,p.ms,p.zh].some(x=>x.toLowerCase().includes(search)))continue;const d=document.createElement('div');d.className='product';const b=document.createElement('b');b.textContent=p[language.value];const s=document.createElement('small');s.textContent=p.sku+(language.value==='zh'?' · '+p.pinyin:'');d.append(b,s);el.append(d);count++}if(!count)el.textContent='No matching products.'}language.onchange=renderProducts;document.querySelector('#productSearch').oninput=renderProducts;renderProducts()}
+</script><script>function route(){const id=location.hash.slice(1)||'home',target=document.getElementById('view-'+id);document.getElementById('homeView').hidden=!!target;document.querySelectorAll('.pageView').forEach(v=>v.hidden=v!==target);document.querySelectorAll('.side nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));window.scrollTo(0,0)}addEventListener('hashchange',route);route();</script></body></html>
