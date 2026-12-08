@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملكية عروض الأسعار وحالتها · دورة Laravel</title>
+<meta name="description" content="شرح عربي لفحص ملكية عرض السعر وحالته (مسودة أو مُرسل) في سياسات Laravel، مع أمثلة الكود.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson blockquote { @apply my-5 border-s-4 border-stone-300 ps-4 text-stone-600 italic dark:border-stone-700 dark:text-stone-400; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">انتقل إلى المحتوى</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>دورة Laravel
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="index.html#lessons">الدروس</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-4xl px-4 py-12">
+<article class="lesson" lang="ar" dir="rtl"><p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">الصلاحيات</p><h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">ملكية عروض الأسعار وحالتها</h1><p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">شرح عربي للملكية وحالة العرض، مع أمثلة RTL وكود LTR.</p><section><h2>الدور والصلاحية وقرار الوصول</h2><p>أحمد وسارة يحملان الدور نفسه <code>customer</code>. هذا لا يعني أن سارة تستطيع فتح عرض أحمد. المصادقة تحدد المستخدم، والصلاحية تحدد العملية، والسياسة تفحص السجل وملكيته وحالته.</p><div class="code"><div class="codebar"><span>Permission / Policy</span><button class="copy">نسخ</button></div><pre><code>$user-&gt;can(&#x27;quotes.update.own&#x27;); // صلاحية عامة
+$user-&gt;can(&#x27;update&#x27;, $quote);   // قرار خاص بهذا العرض</code></pre></div></section><section><h2>قواعد العمل في هذا المثال</h2><div class="tablewrap"><table><thead><tr><th>العملية</th><th>العميل</th><th>الموظف</th><th>المدير</th></tr></thead><tbody><tr><td>إنشاء عرض</td><td>لنفسه</td><td>—</td><td>—</td></tr><tr><td>قراءة عرض</td><td>عروضه فقط</td><td>جميع العروض</td><td>جميع العروض</td></tr><tr><td>تعديل مسودة</td><td>عروضه فقط</td><td>—</td><td>جميع العروض</td></tr><tr><td>تعديل عرض مُرسل</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><div class="note">أسماء الصلاحيات هنا تستخدم <code>quotes.*</code>، بينما يستخدم الدرس الآخر <code>quotations.*</code>. هذان مثالان مختلفان؛ اختر تسمية واحدة عند التطبيق.</div></section><section><h2>الملكية والحالة معًا</h2><p>داخل <code>QuotePolicy::update()</code> افحص أولًا أن الحالة <code>draft</code>. بعد ذلك اسمح لصاحب صلاحية تعديل الجميع، أو لصاحب صلاحية تعديل عروضه إذا كان مالك السجل. بذلك يبقى العرض المُرسل غير قابل للتعديل حتى للمدير وفق قاعدة العمل في هذا المثال.</p><p>عند الإنشاء يحدد الخادم <code>user_id</code> والحالة الابتدائية. وعند التعديل لا تقبل من العميل تغيير الملكية أو حالة سير العمل دون مسار مخوّل.</p></section><section><h2>قائمة العروض تحتاج استعلامًا مقيدًا</h2><div class="code"><div class="codebar"><span>بعد السماح بعملية viewAny</span><button class="copy">نسخ</button></div><pre><code>$query = Quote::query();
+
+if (! $user-&gt;can(&#x27;quotes.view.all&#x27;)) {
+    $query-&gt;where(&#x27;user_id&#x27;, $user-&gt;getKey());
+}
+
+return $query-&gt;latest(&#x27;id&#x27;)-&gt;paginate(20);</code></pre></div><p>طبّق القيد نفسه على البحث والتصدير. وفي تطبيق متعدد الشركات، يجب أيضًا تقييد البيانات بالشركة المسموح للمستخدم الوصول إليها.</p></section><section><h2>واجهة المستخدم والاختبارات</h2><div class="code"><div class="codebar"><span>Blade</span><button class="copy">نسخ</button></div><pre><code>@can(&#x27;update&#x27;, $quote)
+    &lt;button type=&quot;submit&quot;&gt;حفظ تعديلات العرض&lt;/button&gt;
+@endcan</code></pre></div><p>يبقى طلب التعديل محميًا على الخادم. اختبر أن سارة تفتح عرضها وتُمنع من عرض أحمد؛ وأن الموظف يقرأ ولا يعدّل؛ وأن المدير يعدّل المسودة ويُمنع من تعديل العرض المُرسل.</p></section><section><h2>ملاحظات التصميم</h2><p>الحساب في جدول <code>users</code>. الأدوار تعبّر عن مسؤوليات الوصول. نوع عرض السعر مثل <code>individual</code> أو <code>company</code> يُخزّن على العرض. العضوية المدفوعة ذات تاريخ انتهاء تحتاج بيانات عضوية وفحص صلاحيتها.</p><p class="text-sm text-stone-500 dark:text-stone-400">يشرح درس <a href="laravel-roles-permissions-ar.html">الأدوار والصلاحيات</a> القراءة والإنشاء والتقارير، ويضيف هذا الدرس قواعد المسودة والإرسال.</p></section><nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">→ كل الدروس</a></nav></article>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-4xl px-4 py-8 text-sm text-stone-500">دورة Laravel · دروس بالعربية والإنجليزية</div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

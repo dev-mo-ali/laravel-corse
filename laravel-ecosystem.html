@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Ecosystem Map · Laravel Course</title>
+<meta name="description" content="A map of Laravel's fourteen feature categories, one request traced end to end, and a suggested learning order.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson blockquote { @apply my-5 border-s-4 border-stone-300 ps-4 text-stone-600 italic dark:border-stone-700 dark:text-stone-400; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">Skip to content</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>Laravel Course
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="index.html#lessons">Lessons</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-4xl px-4 py-12">
+<article class="lesson" lang="en" dir="ltr"><p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">Architecture</p><h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">Laravel Ecosystem Map</h1><p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">Fourteen feature categories, one wallet top-up traced end to end, and a suggested learning order.</p><section><h2>A map of the whole application</h2><p>Laravel’s features fall into fourteen categories. Use this map to see where a concept belongs before you study it in depth.</p><div class="grid gap-3 sm:grid-cols-2 [&>details]:my-0"><details open><summary>Core framework</summary><p>Lifecycle, service container, dependency injection, service providers, facades, configuration, environment variables, Artisan, contracts, helpers, packages</p></details><details open><summary>Routing &amp; HTTP</summary><p>Web and API routes, controllers, middleware, requests, responses, validation, form requests, rate limiting, CSRF, CORS, sessions, cookies, uploads</p></details><details open><summary>Database &amp; Eloquent</summary><p>Models, relationships, Query Builder, migrations, seeders, factories, transactions, observers, casts, accessors, scopes, pagination, soft deletes, eager loading</p></details><details open><summary>Authentication &amp; security</summary><p>Guards, providers, authentication, authorization, policies, Gates, Sanctum, Passport, Fortify, hashing, encryption, signed URLs, password reset, MFA</p></details><details open><summary>Frontend &amp; UI</summary><p>Blade, components, slots, Livewire, Inertia, Vue, React, Tailwind, Vite, Alpine, forms, localization</p></details><details open><summary>APIs &amp; integrations</summary><p>API resources, versioning, HTTP client, webhooks, notifications, broadcasting, Reverb, OAuth, third-party SDKs, idempotency</p></details><details open><summary>Background processing</summary><p>Queues, jobs, workers, events, listeners, scheduling, batches, chains, failed jobs, Redis, Horizon</p></details><details open><summary>Caching &amp; performance</summary><p>Cache, Redis, tags, locks, query optimization, eager loading, Octane, OPcache, config cache, route cache, view cache</p></details><details open><summary>Files, mail &amp; notifications</summary><p>Filesystem, storage disks, S3, temporary URLs, mailables, queued mail, notifications, SMS channels, Markdown emails, file validation</p></details><details open><summary>Testing &amp; code quality</summary><p>PHPUnit, Pest, unit and feature tests, HTTP tests, database tests, factories, fakes, mocking, Dusk, Pint, Larastan</p></details><details open><summary>Observability &amp; debugging</summary><p>Logging, exception handling, Telescope, Pulse, Horizon dashboard, Pail, Sentry, metrics, tracing, health checks</p></details><details open><summary>Deployment &amp; DevOps</summary><p>Nginx, PHP-FPM, Supervisor, systemd, cron, Docker, Sail, Forge, Vapor, Cloud, environment config, CI/CD, AWS, scaling</p></details><details open><summary>Architecture &amp; patterns</summary><p>Services, actions, domain rules, DTOs, multi-tenancy, state machines, outbox, transaction boundaries</p></details><details open><summary>AI &amp; specialized ecosystem</summary><p>Laravel AI SDK, agents, tools, conversation memory, RAG, embeddings, vector search, Scout, Socialite, Cashier, Pennant</p></details></div></section><section><h2>Follow one wallet top-up</h2><ol><li><b>Route and authenticate:</b> identify the caller and tenant.</li><li><b>Validate and authorize:</b> check input, capability and wallet ownership.</li><li><b>Execute business logic:</b> coordinate the top-up action and provider integration.</li><li><b>Persist:</b> protect database changes with appropriate transactions and locking.</li><li><b>Dispatch background work:</b> coordinate events and jobs with successful commits.</li><li><b>Respond and observe:</b> return an API resource and record useful operational events.</li></ol><div class="note">Idempotency and retry behavior belong to the design of a monetary operation. An external payment call is not automatically rolled back by a database transaction.</div></section><section><h2>Your learning sequence</h2><ol><li>Framework internals</li><li>Transactions, locking and database performance</li><li>API security and authorization</li><li>Queues, retries, events and webhooks</li><li>Testing and maintainability</li><li>Performance and observability</li><li>AI agents, tools and RAG</li><li>Production reliability</li></ol></section><nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">← All lessons</a></nav></article>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-4xl px-4 py-8 text-sm text-stone-500">Laravel Course · Lessons in English and Arabic</div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

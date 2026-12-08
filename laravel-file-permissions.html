@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure File Permissions · Laravel Course</title>
+<meta name="description" content="Set safe ownership and file modes for a Laravel deployment: files versus directories, writable paths and the setgid bit.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson blockquote { @apply my-5 border-s-4 border-stone-300 ps-4 text-stone-600 italic dark:border-stone-700 dark:text-stone-400; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">Skip to content</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>Laravel Course
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="index.html#lessons">Lessons</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-4xl px-4 py-12">
+<article class="lesson" lang="en" dir="ltr"><p class="text-xs font-semibold tracking-widest text-red-700 uppercase dark:text-red-400">Operations</p><h1 class="mt-2 text-4xl leading-tight font-bold tracking-tight text-stone-900 sm:text-5xl dark:text-white">Secure File Permissions</h1><p class="mt-4 max-w-2xl text-lg text-stone-600 dark:text-stone-400">Understand ownership, file versus directory modes, writable paths and setgid.</p><section><h2>A common setup and its problem</h2><p>A common setup gives the project to <code>ubuntu:www-data</code>, sets directories to <code>755</code> and files to <code>644</code>, then runs a recursive <code>775</code> on Laravel’s writable directories.</p><div class="note">Recursive chmod 775 gives regular files execute permission too. Use different permissions for directories and files. Match the owner to the actual deployment account.</div></section><section><h2>A safer baseline</h2><div class="code"><div class="codebar"><span>Bash · example paths</span><button class="copy">Copy</button></div><pre><code>PROJECT=/var/www/your-project
+sudo chown -R ubuntu:www-data &quot;$PROJECT&quot;
+
+# Directories: owner rwx, group rx, others no access
+sudo find &quot;$PROJECT&quot; -type d -exec chmod 750 {} \;
+# Files: owner rw, group r, others no access
+sudo find &quot;$PROJECT&quot; -type f -exec chmod 640 {} \;
+
+# Laravel writable paths
+sudo find &quot;$PROJECT/storage&quot; &quot;$PROJECT/bootstrap/cache&quot; \
+  -type d -exec chmod 2770 {} \;
+sudo find &quot;$PROJECT/storage&quot; &quot;$PROJECT/bootstrap/cache&quot; \
+  -type f -exec chmod 660 {} \;</code></pre></div><p>The setgid bit in <code>2770</code> makes newly created entries inherit the directory group. Group inheritance does not itself guarantee group write permission for new files; the creation mode and process umask still matter.</p></section><section><h2>Check the assumptions</h2><div class="code"><div class="codebar"><span>Adjust the PHP-FPM version</span><button class="copy">Copy</button></div><pre><code>id ubuntu
+ps -o user,group,cmd -C php-fpm8.5</code></pre></div><p>This layout assumes the web processes can access the project through the <code>www-data</code> group. Parent directories must also permit traversal. Keep <code>.env</code> restricted, and restrict web-process write access to the intended writable locations.</p><div class="note">With mode <code>750</code>, “others” have no access at all: they can neither read nor traverse the directory.</div></section><nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">← All lessons</a></nav></article>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-4xl px-4 py-8 text-sm text-stone-500">Laravel Course · Lessons in English and Arabic</div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

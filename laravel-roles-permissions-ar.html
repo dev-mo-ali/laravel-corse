@@ -1,26 +1,107 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbfaf8"><title>الأدوار والصلاحيات في Laravel</title>
-<style>
-:root{--ink:#28232d;--sub:#605b63;--edge:#ddd8d5;--paper:#fbfaf8;--red:#ac392f;--mono:"IBM Plex Mono",Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 "Segoe UI",Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit}button,select,summary{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e76b45;outline-offset:4px}.wrap{width:min(1180px,92%);margin:auto}.skip{position:absolute;top:-100px;background:white;padding:10px;z-index:5}.skip:focus{top:4px}.top{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-bottom:1px solid var(--edge)}.brand,.mark,nav,.actions,.part{display:flex;align-items:center}.brand{gap:12px;font-weight:750;font-size:19px}.mark{justify-content:center;width:37px;height:37px;border-radius:10px;background:#332934;color:#ff997b;font:bold 19px var(--mono);direction:ltr}.top nav{gap:28px;color:var(--sub);font-size:15px}.top nav a:hover,.foot a:hover,.side a:hover{color:var(--red)}.hero{position:relative;isolation:isolate;margin-top:25px;overflow:hidden;border-radius:24px;background:#2b2330;color:#fff9f3;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;min-height:370px;padding:44px clamp(24px,4vw,68px);gap:20px}.version{direction:ltr;display:inline-flex;align-items:center;gap:9px;font:13px var(--mono);color:#ffd0bb}.version:before{content:"";height:2px;width:23px;background:#fd986e}.hero h1{font-size:clamp(38px,5vw,72px);line-height:1.3;letter-spacing:-1.9px;margin:14px 0 10px}.hero p{margin:0;color:#e9dee7;max-width:460px}.actions{gap:20px;margin-top:25px;flex-wrap:wrap}.primary{background:#ffa987;color:#322129;font-weight:700;border-radius:9px;padding:8px 18px}.textlink{font-size:15px;color:#f2e6ee;border-bottom:1px solid #967e8c}.art{position:relative;direction:ltr;display:grid;place-items:center;height:285px;background:radial-gradient(ellipse at center, #67485755,transparent 70%)}.art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#caa6b466 1px,transparent 1px);background-size:16px 16px;mask-image:radial-gradient(ellipse,black 15%,transparent 72%)}.layer{position:absolute;width:170px;height:170px;border-radius:27px;transform:rotate(-32deg) skew(16deg,9deg) scaleY(.77);box-shadow:-6px 9px 0 #201a2777}.l1{background:#6c5b7d;border:2px solid #a58daf;translate:0 60px}.l2{background:#be8185;border:2px solid #e2a5ab;translate:0 23px}.l3{background:linear-gradient(135deg,#ffd2aa,#ff9c81);border:2px solid #ffe2c8;translate:0 -16px;display:grid;place-items:center}.l3:before{content:"";width:76%;height:76%;border:1px solid #ab604f77;border-radius:17px;position:absolute}.lock{width:52px;height:43px;border-radius:8px;background:#563646;position:relative;margin-top:14px}.lock:before{content:"";position:absolute;width:26px;height:28px;border:6px solid #563646;border-radius:18px 18px 0 0;left:7px;bottom:33px}.lock:after{content:"";position:absolute;width:7px;height:16px;background:#ffb593;left:23px;top:13px;border-radius:6px}.cap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:12px var(--mono);color:#e8c9d3;white-space:nowrap}.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(25px,4vw,58px);align-items:start;padding:38px 0}.side{position:sticky;top:24px;border-inline-end:1px solid var(--edge);padding-inline-end:16px}.side strong{font-size:16px}.side nav{display:grid;margin-top:13px;gap:5px}.side a{padding:5px 12px;color:var(--sub);font-size:15px;border-inline-start:2px solid transparent}.side a.active{color:var(--red);background:#f6e8e1;border-inline-start-color:var(--red);border-radius:4px}.content{min-width:0}section{margin:0 0 46px}h2{font-size:clamp(25px,3vw,36px);line-height:1.45;margin:0 0 8px;letter-spacing:-.8px}h3{margin:0;font-size:20px}p{margin:7px 0 16px}.muted{color:var(--sub)}.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.concept{padding:18px;border:1px solid var(--edge);border-radius:15px;background:#fff}.concept p{margin:6px 0 0;color:var(--sub);font-size:16px}.glyph{display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;font:bold 17px var(--mono);border-radius:10px}.concept:nth-child(1) .glyph{background:#ffded1;color:#8b4134}.concept:nth-child(2) .glyph{background:#e8e1f3;color:#624977}.concept:nth-child(3) .glyph{background:#dcece1;color:#356049}code,bdi[lang=en]{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}:not(pre)>code{font-size:.86em;background:#efebea;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}.tablewrap{overflow:auto;border:1px solid var(--edge);border-radius:13px;background:white}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:start;padding:11px 14px;border-bottom:1px solid #e7e1dd}thead{background:#f1eeeb}tr:last-child td{border:0}.yes{color:#23624d}.lab{background:#efeaf4;border:1px solid #d9cfdf;border-radius:18px;padding:clamp(17px,3vw,30px)}.lab p{margin:4px 0 18px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:grid;font-weight:650;font-size:16px;gap:5px}select{width:100%;padding:7px 12px;background:#fff;color:var(--ink);border:1px solid #b9abbe;border-radius:8px}.result{margin-top:18px;padding:14px 18px;background:#fff;border-inline-start:4px solid #43765e;border-radius:9px}.result.deny{border-color:#b04842}.result strong{display:block}.result span{color:var(--sub);font-size:16px}.result code{float:left;margin:3px 8px}.steps{margin-top:16px}details{background:#fff;border:1px solid var(--edge);border-radius:12px;margin:10px 0;padding:0 18px}summary{padding:14px 0;font-weight:700}details[open] summary{border-bottom:1px solid var(--edge);margin-bottom:12px}details p,details ul{font-size:16px}.block{background:#292631;border-radius:10px;overflow:hidden;margin:13px 0 17px}.bar{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:1px solid #514752;color:#e9c5b8;font:13px var(--mono)}.bar span{overflow-wrap:anywhere}.bar button{color:#fff;background:#443e49;border:1px solid #675e6b;border-radius:5px;padding:2px 9px;font:14px "Segoe UI",Tahoma,sans-serif}pre{direction:ltr;text-align:left;overflow:auto;margin:0;padding:14px;color:#f4eeec;line-height:1.65;font-size:14px;tab-size:4}.foot{border-top:1px solid var(--edge);padding:20px 0 35px}.foot nav{gap:12px 23px;flex-wrap:wrap}.foot a{color:var(--red);text-decoration:underline;text-underline-offset:4px}.foot h2{font-size:21px}.note{border-inline-start:3px solid #ce795e;padding-inline-start:13px;color:var(--sub)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:none}.hero{grid-template-columns:1.2fr .8fr}.art{transform:scale(.85)}}
-@media(max-width:620px){.wrap{width:92%}.top{padding:12px 0}.top nav a:first-child{display:none}.top nav{gap:13px}.hero{grid-template-columns:1fr;padding:22px;gap:0;margin-top:16px}.art{height:165px;transform:scale(.67);margin:-12px 0 4px;grid-row:1}.cap{display:none}.hero h1{font-size:38px}.layout{padding:25px 0}.concepts{grid-template-columns:1fr}.concept{display:grid;grid-template-columns:38px 1fr;gap:0 12px}.glyph{grid-row:span 2;margin:2px 0}.concept p{margin:0}.inputs{grid-template-columns:1fr}.top .brand{font-size:16px}.actions{margin-top:16px}td,th{padding:8px}section{margin-bottom:31px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><a class="skip" href="#concepts">انتقل إلى الدرس</a><div class="wrap">
-<header class="top"><a class="brand" href="#intro"><span class="mark" aria-hidden="true">&lt;/&gt;</span> دليل <bdi>Laravel</bdi></a><nav aria-label="روابط سريعة"><a href="#implementation">خطوات التطبيق</a><a href="#lab">المختبر</a><a href="#docs">المراجع</a></nav></header>
-<main><div class="hero" id="intro"><div><span class="version">Laravel 13 · Spatie Permission v8</span><h1>الأدوار والصلاحيات<br>في <bdi>Laravel</bdi></h1><p>عميلان لديهما الدور نفسه. لماذا يستطيع أحدهما فتح عرض السعر رقم ١٠٥ بينما يُمنع الآخر؟ تتبّع القرار من تسجيل الدخول حتى قراءة السجل.</p><div class="actions"><a class="primary" href="#concepts">ابدأ الدرس</a><a class="textlink" href="#lab">جرّب قرار الوصول</a></div></div><div class="art" aria-hidden="true"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"><i class="lock"></i></div><span class="cap">User · Permission · Policy</span></div></div>
-<div class="layout"><aside class="side"><strong>محتويات الدرس</strong><nav id="toc" aria-label="محتويات الدرس"><a class="active" href="#concepts">المفاهيم الأساسية</a><a href="#matrix">مصفوفة الصلاحيات</a><a href="#lab">مختبر الوصول</a><a href="#implementation">التطبيق في المشروع</a><a href="#tests">اختبار الصلاحيات</a><a href="#docs">المراجع الرسمية</a></nav></aside>
-<article class="content"><section id="concepts"><h2>كيف يُتّخذ قرار الوصول؟</h2><p class="muted">عند طلب <code>GET /api/quotations/105</code>، تحتاج إلى إجابة عن ثلاثة أسئلة.</p><div class="concepts"><div class="concept"><span class="glyph" aria-hidden="true">@</span><h3>من المستخدم؟</h3><p>يتعرّف <bdi>Sanctum</bdi> على صاحب الطلب. يحدّد الـ <bdi>Guard</bdi> طريقة المصادقة، ويحدّد الـ <bdi>Provider</bdi> كيف تسترجع حسابه.</p></div><div class="concept"><span class="glyph" aria-hidden="true">::</span><h3>ماذا يُسمح له؟</h3><p>يجمع الدور صلاحيات مرتبطة بعمل المستخدم. مثلًا، يمنح دور العميل صلاحية قراءة عروضه.</p></div><div class="concept"><span class="glyph" aria-hidden="true">{ }</span><h3>أيّ سجل تحديدًا؟</h3><p>تفحص سياسة عرض السعر صلاحية المستخدم وملكية العرض قبل إعادة بياناته.</p></div></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأدوار والصلاحيات في Laravel · دورة Laravel</title>
+<meta name="description" content="درس عربي تفاعلي عن الأدوار والصلاحيات في Laravel 13 مع Spatie Permission v8: المصادقة والسياسات وملكية السجلات واختبارها.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson blockquote { @apply my-5 border-s-4 border-stone-300 ps-4 text-stone-600 italic dark:border-stone-700 dark:text-stone-400; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">انتقل إلى المحتوى</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+    <a href="index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>دورة Laravel
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="index.html#lessons">الدروس</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-6xl px-4 py-8">
+<div class="relative isolate grid items-center gap-8 overflow-hidden rounded-3xl bg-stone-900 px-6 py-12 text-stone-50 sm:px-12 md:grid-cols-[1.1fr_1fr]">
+  <div>
+    <span class="inline-flex items-center gap-2 font-mono text-sm text-orange-200 before:h-0.5 before:w-6 before:bg-orange-400" dir="ltr">Laravel 13 · Spatie Permission v8</span>
+    <h1 class="mt-4 mb-3 text-4xl leading-snug font-bold tracking-tight sm:text-6xl">الأدوار والصلاحيات<br>في <bdi>Laravel</bdi></h1>
+    <p class="max-w-md text-stone-300">عميلان لديهما الدور نفسه. لماذا يستطيع أحدهما فتح عرض السعر رقم ١٠٥ بينما يُمنع الآخر؟ تتبّع القرار من تسجيل الدخول حتى قراءة السجل.</p>
+    <div class="mt-6 flex flex-wrap items-center gap-5">
+      <a class="rounded-lg bg-orange-300 px-5 py-2 font-bold text-stone-900 hover:bg-orange-200" href="#concepts">ابدأ الدرس</a>
+      <a class="border-b border-stone-500 text-sm text-stone-200 hover:border-stone-200" href="#lab">جرّب قرار الوصول</a>
+    </div>
+  </div>
+  <div class="relative hidden h-64 place-items-center md:grid" dir="ltr" aria-hidden="true">
+    <div class="absolute size-40 translate-y-14 -rotate-32 skew-x-12 scale-y-75 rounded-3xl border-2 border-violet-300 bg-violet-700/80"></div>
+    <div class="absolute size-40 translate-y-5 -rotate-32 skew-x-12 scale-y-75 rounded-3xl border-2 border-rose-300 bg-rose-400/90"></div>
+    <div class="absolute grid size-40 -translate-y-4 -rotate-32 skew-x-12 scale-y-75 place-items-center rounded-3xl border-2 border-orange-100 bg-gradient-to-br from-orange-200 to-orange-400"></div>
+    <span class="absolute bottom-0 font-mono text-xs text-stone-300">User · Permission · Policy</span>
+  </div>
+</div>
+<div class="grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
+  <aside class="top-6 self-start lg:sticky lg:border-e lg:border-stone-200 lg:pe-4 dark:lg:border-stone-800">
+    <strong>محتويات الدرس</strong>
+    <nav id="toc" class="mt-3 grid gap-1 text-sm" aria-label="محتويات الدرس"><a href="#concepts" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">المفاهيم الأساسية</a><a href="#matrix" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">مصفوفة الصلاحيات</a><a href="#lab" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">مختبر الوصول</a><a href="#implementation" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">التطبيق في المشروع</a><a href="#tests" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">اختبار الصلاحيات</a><a href="#docs" class="rounded-e-md border-s-2 border-transparent px-3 py-1.5 text-stone-600 hover:text-red-700 aria-[current]:border-red-700 aria-[current]:bg-red-50 aria-[current]:text-red-700 dark:text-stone-400 dark:aria-[current]:bg-red-950/40 dark:aria-[current]:text-red-400">المراجع الرسمية</a></nav>
+  </aside>
+  <article class="lesson min-w-0 [&>section:first-child]:mt-0">
+<section id="concepts"><h2>كيف يُتّخذ قرار الوصول؟</h2><p class="text-stone-500 dark:text-stone-400">عند طلب <code>GET /api/quotations/105</code>، تحتاج إلى إجابة عن ثلاثة أسئلة.</p>
+<div class="mt-5 grid gap-3 md:grid-cols-3"><div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><span class="mb-3 grid size-9 place-items-center rounded-lg font-mono font-bold bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300" dir="ltr" aria-hidden="true">@</span><h3 class="!mt-0">من المستخدم؟</h3><p class="!my-0 text-stone-600 dark:text-stone-400">يتعرّف <bdi>Sanctum</bdi> على صاحب الطلب. يحدّد الـ <bdi>Guard</bdi> طريقة المصادقة، ويحدّد الـ <bdi>Provider</bdi> كيف تسترجع حسابه.</p></div><div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><span class="mb-3 grid size-9 place-items-center rounded-lg font-mono font-bold bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300" dir="ltr" aria-hidden="true">::</span><h3 class="!mt-0">ماذا يُسمح له؟</h3><p class="!my-0 text-stone-600 dark:text-stone-400">يجمع الدور صلاحيات مرتبطة بعمل المستخدم. مثلًا، يمنح دور العميل صلاحية قراءة عروضه.</p></div><div class="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"><span class="mb-3 grid size-9 place-items-center rounded-lg font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" dir="ltr" aria-hidden="true">{ }</span><h3 class="!mt-0">أيّ سجل تحديدًا؟</h3><p class="!my-0 text-stone-600 dark:text-stone-400">تفحص سياسة عرض السعر صلاحية المستخدم وملكية العرض قبل إعادة بياناته.</p></div></div>
 <p>يوفّر <bdi>Laravel Gate</bdi> واجهة السؤال عن الوصول. تسجّل <bdi>Spatie</bdi> الصلاحيات فيها، وتجمع الـ <bdi>Policy</bdi> قواعد المورد في صنف واحد. لهذا يمكنك استخدام <code>can()</code> في الحالتين.</p>
-<pre class="block"><code>$user-&gt;can('quotations.view.own');  // Permission
-$user-&gt;can('view', $quotation);     // Decision for this record</code></pre></section>
+<div class="code"><pre><code>$user-&gt;can('quotations.view.own');  // Permission
+$user-&gt;can('view', $quotation);     // Decision for this record</code></pre></div></section>
 <section id="matrix"><h2>صمّم مصفوفة الصلاحيات</h2><p>نفترض أن العميل يطلب عرض سعر، والموظف يراجع عروض المؤسسة، والمدير يراجع العروض والتقارير. كل صف أدناه صلاحية مستقلة.</p><div class="tablewrap"><table><thead><tr><th>الصلاحية</th><th>عميل</th><th>موظف</th><th>مدير</th></tr></thead><tbody>
-<tr><td><code>quotations.create</code></td><td class="yes">نعم</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.own</code></td><td class="yes">نعم</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.any</code></td><td>—</td><td class="yes">نعم</td><td class="yes">نعم</td></tr><tr><td><code>reports.view</code></td><td>—</td><td>—</td><td class="yes">نعم</td></tr></tbody></table></div><p class="note">«فرد» و«شركة» و«سيارة جديدة» فئات لعرض السعر. يمكن للعميل اختيار فئة مختلفة في كل طلب مع الاحتفاظ بدوره. وإذا كانت العضوية باشتراك ينتهي في تاريخ محدّد، فاحفظ حالة الاشتراك وتاريخ انتهائه في بيانات العضوية.</p></section>
-<section id="lab" class="lab"><h2>مختبر الوصول</h2><p>عرض السعر رقم ١٠٥ يخصّ سارة. غيّر هوية المستخدم والعملية لتعرف أيّ شرط حسم القرار.</p><div class="inputs"><label>صاحب الطلب<select id="actor"><option value="sara">سارة · عميلة وصاحبة العرض</option><option value="omar">عمر · عميل آخر</option><option value="staff">ليلى · موظفة</option><option value="manager">نور · مديرة</option><option value="guest">زائر · دون تسجيل دخول</option></select></label><label>العملية المطلوبة<select id="action"><option value="view">عرض تفاصيل عرض السعر ١٠٥</option><option value="create">إنشاء عرض سعر جديد</option><option value="report">فتح تقرير المؤسسة</option></select></label></div><div class="result" id="result" aria-live="polite"><code id="status">200 OK</code><strong id="verdict">الوصول مسموح</strong><span id="why">تملك سارة صلاحية قراءة عروضها، ورقم المستخدم في العرض يطابق حسابها.</span></div></section>
-<section id="implementation"><h2>التطبيق في المشروع</h2><p>يستخدم المثال حسابًا واحدًا للويب وتطبيق الهاتف، ومؤسسة واحدة. يشير العمود <code>quotations.user_id</code> إلى صاحب العرض، ويستخدم المشروع <bdi>Sanctum</bdi> لمصادقة طلبات الـ <bdi>API</bdi>.</p><div class="steps" id="steps">
-<details open><summary>تثبيت الحزمة وتجهيز نموذج المستخدم</summary><p>تدعم النسخة الثامنة Laravel 12 و13 مع PHP 8.3 أو أحدث. انشر الإعدادات وملف الترحيل أولًا.</p><div class="block"><div class="bar"><span>Terminal</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>composer require "spatie/laravel-permission:^8.0"
-php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"</code></pre></div><div class="block"><div class="bar"><span>Terminal</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan config:clear
-php artisan migrate</code></pre></div><div class="block"><div class="bar"><span>app/Models/User.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use Spatie\Permission\Traits\HasRoles;
+<tr><td><code>quotations.create</code></td><td class="font-semibold text-emerald-700 dark:text-emerald-400">نعم</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.own</code></td><td class="font-semibold text-emerald-700 dark:text-emerald-400">نعم</td><td>—</td><td>—</td></tr><tr><td><code>quotations.view.any</code></td><td>—</td><td class="font-semibold text-emerald-700 dark:text-emerald-400">نعم</td><td class="font-semibold text-emerald-700 dark:text-emerald-400">نعم</td></tr><tr><td><code>reports.view</code></td><td>—</td><td>—</td><td class="font-semibold text-emerald-700 dark:text-emerald-400">نعم</td></tr></tbody></table></div><p class="note">«فرد» و«شركة» و«سيارة جديدة» فئات لعرض السعر. يمكن للعميل اختيار فئة مختلفة في كل طلب مع الاحتفاظ بدوره. وإذا كانت العضوية باشتراك ينتهي في تاريخ محدّد، فاحفظ حالة الاشتراك وتاريخ انتهائه في بيانات العضوية.</p></section>
+<section id="lab" class="rounded-2xl border border-violet-200 bg-violet-50 p-5 sm:p-8 dark:border-violet-900 dark:bg-violet-950/30">
+<h2>مختبر الوصول</h2>
+<p>عرض السعر رقم ١٠٥ يخصّ سارة. غيّر هوية المستخدم والعملية لتعرف أيّ شرط حسم القرار.</p>
+<div class="grid gap-4 sm:grid-cols-2">
+<label class="grid gap-1.5 text-sm font-semibold">صاحب الطلب<select id="actor" class="w-full rounded-lg border border-violet-300 bg-white px-3 py-2 font-normal dark:border-violet-800 dark:bg-stone-950"><option value="sara">سارة · عميلة وصاحبة العرض</option><option value="omar">عمر · عميل آخر</option><option value="staff">ليلى · موظفة</option><option value="manager">نور · مديرة</option><option value="guest">زائر · دون تسجيل دخول</option></select></label>
+<label class="grid gap-1.5 text-sm font-semibold">العملية المطلوبة<select id="action" class="w-full rounded-lg border border-violet-300 bg-white px-3 py-2 font-normal dark:border-violet-800 dark:bg-stone-950"><option value="view">عرض تفاصيل عرض السعر ١٠٥</option><option value="create">إنشاء عرض سعر جديد</option><option value="report">فتح تقرير المؤسسة</option></select></label>
+</div>
+<div id="result" class="mt-5 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 rounded-lg border-s-4 border-emerald-600 bg-white px-4 py-3 dark:bg-stone-900" aria-live="polite">
+<div><strong id="verdict" class="block">الوصول مسموح</strong><span id="why" class="text-sm text-stone-600 dark:text-stone-400">تملك سارة صلاحية قراءة عروضها، ورقم المستخدم في العرض يطابق حسابها.</span></div>
+<code id="status" class="rounded bg-stone-100 px-2 py-0.5 font-mono text-sm dark:bg-stone-800">200 OK</code>
+</div>
+</section>
+<section id="implementation"><h2>التطبيق في المشروع</h2><p>يستخدم المثال حسابًا واحدًا للويب وتطبيق الهاتف، ومؤسسة واحدة. يشير العمود <code>quotations.user_id</code> إلى صاحب العرض، ويستخدم المشروع <bdi>Sanctum</bdi> لمصادقة طلبات الـ <bdi>API</bdi>.</p><div class="mt-4">
+<details open><summary>تثبيت الحزمة وتجهيز نموذج المستخدم</summary><p>تدعم النسخة الثامنة Laravel 12 و13 مع PHP 8.3 أو أحدث. انشر الإعدادات وملف الترحيل أولًا.</p><div class="code"><div class="codebar"><span>Terminal</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>composer require "spatie/laravel-permission:^8.0"
+php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"</code></pre></div><div class="code"><div class="codebar"><span>Terminal</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan config:clear
+php artisan migrate</code></pre></div><div class="code"><div class="codebar"><span>app/Models/User.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use Spatie\Permission\Traits\HasRoles;
 
 // Inside the existing User class:
 use HasRoles;
@@ -30,7 +111,7 @@ protected string $guard_name = 'web';
 protected function getDefaultGuardName(): string
 {
     return $this-&gt;guard_name;
-}</code></pre></div><p>قبل تنفيذ migrate، طابق نوع مفتاح المستخدم في ملف الترحيل إذا كنت تستخدم UUID أو ULID، وفعّل Teams إذا احتجت أدوارًا مختلفة لكل فريق. أضف الـ trait داخل صنف User واحتفظ بالـ traits الموجودة. نستخدم web كاسم مشترك لصلاحيات الويب والهاتف، وتبقى مصادقة المسار عبر auth:sanctum.</p></details><details><summary>فهم الجداول الخمسة</summary><p>تنشئ الحزمة جدولين للتعريفات وثلاثة جداول تربطها. لفهم صلاحية موظف، تتبّع دوره من حسابه إلى قائمة الصلاحيات الممنوحة لذلك الدور.</p><div class="tablewrap"><table><thead><tr><th>الجدول</th><th>ما الذي يمثّله؟</th></tr></thead><tbody><tr><td><code>roles</code></td><td>الأدوار مثل موظف ومدير.</td></tr><tr><td><code>permissions</code></td><td>أسماء العمليات التي قد يمنحها التطبيق.</td></tr><tr><td><code>model_has_roles</code></td><td>ربط حساب المستخدم بدور واحد أو أكثر.</td></tr><tr><td><code>role_has_permissions</code></td><td>تحديد ما يمنحه كل دور.</td></tr><tr><td><code>model_has_permissions</code></td><td>منح صلاحية مباشرة لحساب معيّن.</td></tr></tbody></table></div><p>استخدم الأدوار للتعيينات المعتادة. عند سحب دور، قد يحتفظ المستخدم بالصلاحية عبر دور آخر أو منحة مباشرة. تتولّى الحزمة علاقة الأدوار، فتجنّب إضافة حقل باسم <code>role</code> أو <code>roles</code> إلى نموذج المستخدم.</p></details><details><summary>تعريف الأدوار والصلاحيات في Seeder</summary><p>أنشئ الفئة التالية. تمثّل المصفوفة قواعد العمل المتفق عليها، ويمكن مراجعة تغييراتها مع كود المشروع.</p><div class="block"><div class="bar"><span>Terminal</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan make:seeder RolesAndPermissionsSeeder</code></pre></div><div class="block"><div class="bar"><span>database/seeders/RolesAndPermissionsSeeder.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;?php
+}</code></pre></div><p>قبل تنفيذ migrate، طابق نوع مفتاح المستخدم في ملف الترحيل إذا كنت تستخدم UUID أو ULID، وفعّل Teams إذا احتجت أدوارًا مختلفة لكل فريق. أضف الـ trait داخل صنف User واحتفظ بالـ traits الموجودة. نستخدم web كاسم مشترك لصلاحيات الويب والهاتف، وتبقى مصادقة المسار عبر auth:sanctum.</p></details><details><summary>فهم الجداول الخمسة</summary><p>تنشئ الحزمة جدولين للتعريفات وثلاثة جداول تربطها. لفهم صلاحية موظف، تتبّع دوره من حسابه إلى قائمة الصلاحيات الممنوحة لذلك الدور.</p><div class="tablewrap"><table><thead><tr><th>الجدول</th><th>ما الذي يمثّله؟</th></tr></thead><tbody><tr><td><code>roles</code></td><td>الأدوار مثل موظف ومدير.</td></tr><tr><td><code>permissions</code></td><td>أسماء العمليات التي قد يمنحها التطبيق.</td></tr><tr><td><code>model_has_roles</code></td><td>ربط حساب المستخدم بدور واحد أو أكثر.</td></tr><tr><td><code>role_has_permissions</code></td><td>تحديد ما يمنحه كل دور.</td></tr><tr><td><code>model_has_permissions</code></td><td>منح صلاحية مباشرة لحساب معيّن.</td></tr></tbody></table></div><p>استخدم الأدوار للتعيينات المعتادة. عند سحب دور، قد يحتفظ المستخدم بالصلاحية عبر دور آخر أو منحة مباشرة. تتولّى الحزمة علاقة الأدوار، فتجنّب إضافة حقل باسم <code>role</code> أو <code>roles</code> إلى نموذج المستخدم.</p></details><details><summary>تعريف الأدوار والصلاحيات في Seeder</summary><p>أنشئ الفئة التالية. تمثّل المصفوفة قواعد العمل المتفق عليها، ويمكن مراجعة تغييراتها مع كود المشروع.</p><div class="code"><div class="codebar"><span>Terminal</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan make:seeder RolesAndPermissionsSeeder</code></pre></div><div class="code"><div class="codebar"><span>database/seeders/RolesAndPermissionsSeeder.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;?php
 
 namespace Database\Seeders;
 
@@ -62,7 +143,7 @@ class RolesAndPermissionsSeeder extends Seeder
             Role::findOrCreate($name, 'web')-&gt;syncPermissions($permissions);
         }
     }
-}</code></pre></div><div class="block"><div class="bar"><span>Terminal</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan db:seed --class=RolesAndPermissionsSeeder</code></pre></div><p>تعيد findOrCreate استخدام السجلات الموجودة. أمّا syncPermissions فتستبدل صلاحيات الدور بالقائمة المحددة. إذا أضاف مسؤول صلاحية يدويًا ثم أعدت تشغيل هذا الـ Seeder، ستُزال المنحة الإضافية لذلك الدور.</p></details><details><summary>إسناد دور العميل عند التسجيل</summary><p>يختار الخادم دور الحساب الجديد. أنشئ الحساب وأسند دوره ضمن معاملة واحدة حتى تتراجع العمليتان معًا إذا فشل إسناد الدور.</p><div class="block"><div class="bar"><span>Registration</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Models\User;
+}</code></pre></div><div class="code"><div class="codebar"><span>Terminal</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan db:seed --class=RolesAndPermissionsSeeder</code></pre></div><p>تعيد findOrCreate استخدام السجلات الموجودة. أمّا syncPermissions فتستبدل صلاحيات الدور بالقائمة المحددة. إذا أضاف مسؤول صلاحية يدويًا ثم أعدت تشغيل هذا الـ Seeder، ستُزال المنحة الإضافية لذلك الدور.</p></details><details><summary>إسناد دور العميل عند التسجيل</summary><p>يختار الخادم دور الحساب الجديد. أنشئ الحساب وأسند دوره ضمن معاملة واحدة حتى تتراجع العمليتان معًا إذا فشل إسناد الدور.</p><div class="code"><div class="codebar"><span>Registration</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -76,10 +157,10 @@ $user = DB::transaction(function () use ($validated) {
     $user-&gt;assignRole('customer');
 
     return $user;
-});</code></pre></div><div class="block"><div class="bar"><span>Spatie API</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>$user-&gt;assignRole('staff');     // Add a role
+});</code></pre></div><div class="code"><div class="codebar"><span>Spatie API</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>$user-&gt;assignRole('staff');     // Add a role
 $user-&gt;removeRole('staff');     // Remove one role
 $user-&gt;syncRoles(['manager']);  // Replace all role assignments
-$user-&gt;getAllPermissions();    // Inspect effective Spatie grants</code></pre></div><p>اقتصر في التسجيل العام على حقول الحساب المسموحة. عيّن أدوار الموظفين والمديرين من عملية إدارية محمية. تحتاج الحسابات التي أُنشئت قبل هذا التعديل إلى إسناد أدوارها بحسب وصولها الفعلي.</p></details><details><summary>كتابة سياسة تتحقق من ملكية العرض</summary><p>تُستدعى viewAny لدخول صفحة القائمة، وview لقراءة عرض محدّد، وcreate قبل إنشاء العرض. يكتشف Laravel السياسة تلقائيًا عند اتباع أسماء الأصناف والمجلدات المعتادة.</p><div class="block"><div class="bar"><span>Terminal</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan make:policy QuotationPolicy --model=Quotation</code></pre></div><div class="block"><div class="bar"><span>app/Policies/QuotationPolicy.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;?php
+$user-&gt;getAllPermissions();    // Inspect effective Spatie grants</code></pre></div><p>اقتصر في التسجيل العام على حقول الحساب المسموحة. عيّن أدوار الموظفين والمديرين من عملية إدارية محمية. تحتاج الحسابات التي أُنشئت قبل هذا التعديل إلى إسناد أدوارها بحسب وصولها الفعلي.</p></details><details><summary>كتابة سياسة تتحقق من ملكية العرض</summary><p>تُستدعى viewAny لدخول صفحة القائمة، وview لقراءة عرض محدّد، وcreate قبل إنشاء العرض. يكتشف Laravel السياسة تلقائيًا عند اتباع أسماء الأصناف والمجلدات المعتادة.</p><div class="code"><div class="codebar"><span>Terminal</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>php artisan make:policy QuotationPolicy --model=Quotation</code></pre></div><div class="code"><div class="codebar"><span>app/Policies/QuotationPolicy.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;?php
 
 namespace App\Policies;
 
@@ -108,7 +189,7 @@ class QuotationPolicy
     {
         return $user-&gt;can('quotations.create');
     }
-}</code></pre></div><p>في تطبيق متعدد المؤسسات، قيّد السجلات بالمؤسسة الحالية التي يحقّ للمستخدم دخولها قبل قبول صلاحية قراءة جميع العروض. طبّق القيد نفسه في القائمة والتفاصيل والتصدير.</p></details><details><summary>ربط السياسة بمسارات API</summary><p>تحدّد طبقة المصادقة صاحب الطلب أولًا. بعد ذلك يرسل can اسم الإجراء والفئة أو السجل إلى Laravel. تطابق كلمة quotation اسم معامل المسار.</p><div class="block"><div class="bar"><span>routes/api.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Http\Controllers\QuotationController;
+}</code></pre></div><p>في تطبيق متعدد المؤسسات، قيّد السجلات بالمؤسسة الحالية التي يحقّ للمستخدم دخولها قبل قبول صلاحية قراءة جميع العروض. طبّق القيد نفسه في القائمة والتفاصيل والتصدير.</p></details><details><summary>ربط السياسة بمسارات API</summary><p>تحدّد طبقة المصادقة صاحب الطلب أولًا. بعد ذلك يرسل can اسم الإجراء والفئة أو السجل إلى Laravel. تطابق كلمة quotation اسم معامل المسار.</p><div class="code"><div class="codebar"><span>routes/api.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ReportController;
 use App\Models\Quotation;
 use Illuminate\Support\Facades\Route;
@@ -125,7 +206,7 @@ Route::middleware('auth:sanctum')-&gt;group(function () {
 
     Route::get('/reports', [ReportController::class, 'index'])
         -&gt;middleware('can:reports.view');
-});</code></pre></div><p>طلب التقرير يفحص صلاحية عامة. عند فتح عرض محدّد، يمرّر ربط المسارات نموذج Quotation إلى السياسة لتفحص ملكيته.</p></details><details><summary>تصفية القائمة وتأمين إنشاء العرض</summary><p>السماح بفتح القائمة لا يحدّد الصفوف التي يحتويها الرد. قيّد الاستعلام قبل الترقيم كي تعكس البيانات وعدد النتائج نطاق المستخدم.</p><div class="block"><div class="bar"><span>QuotationController.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Http\Requests\StoreQuotationRequest;
+});</code></pre></div><p>طلب التقرير يفحص صلاحية عامة. عند فتح عرض محدّد، يمرّر ربط المسارات نموذج Quotation إلى السياسة لتفحص ملكيته.</p></details><details><summary>تصفية القائمة وتأمين إنشاء العرض</summary><p>السماح بفتح القائمة لا يحدّد الصفوف التي يحتويها الرد. قيّد الاستعلام قبل الترقيم كي تعكس البيانات وعدد النتائج نطاق المستخدم.</p><div class="code"><div class="codebar"><span>QuotationController.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Http\Requests\StoreQuotationRequest;
 use App\Http\Resources\QuotationResource;
 use App\Models\Quotation;
 use Illuminate\Http\Request;
@@ -153,12 +234,12 @@ public function store(StoreQuotationRequest $request): QuotationResource
     $quote = $request-&gt;user()-&gt;quotations()-&gt;create($request-&gt;validated());
 
     return new QuotationResource($quote);
-}</code></pre></div><div class="block"><div class="bar"><span>User.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>public function quotations(): \Illuminate\Database\Eloquent\Relations\HasMany
+}</code></pre></div><div class="code"><div class="codebar"><span>User.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>public function quotations(): \Illuminate\Database\Eloquent\Relations\HasMany
 {
     return $this-&gt;hasMany(Quotation::class);
-}</code></pre></div><p>اضبط StoreQuotationRequest لقبول الحقول التي يحرّرها العميل فقط، واستبعد المالك والسعر المعتمد وحالة المراجعة منها. اشتقّ المالك من الحساب المصادَق عليه. حدّد في QuotationResource الحقول التي تُعرض للعميل.</p></details><details><summary>إظهار الإجراءات في React أو Vue</summary><p>إذا أضفت تعديل العروض لاحقًا، عرّف update في السياسة وطبّقها على مسار التعديل. أرسل قرار السياسة مع السجل كي تستخدم الواجهات القاعدة نفسها.</p><div class="block"><div class="bar"><span>QuotationResource.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>'can' =&gt; [
+}</code></pre></div><p>اضبط StoreQuotationRequest لقبول الحقول التي يحرّرها العميل فقط، واستبعد المالك والسعر المعتمد وحالة المراجعة منها. اشتقّ المالك من الحساب المصادَق عليه. حدّد في QuotationResource الحقول التي تُعرض للعميل.</p></details><details><summary>إظهار الإجراءات في React أو Vue</summary><p>إذا أضفت تعديل العروض لاحقًا، عرّف update في السياسة وطبّقها على مسار التعديل. أرسل قرار السياسة مع السجل كي تستخدم الواجهات القاعدة نفسها.</p><div class="code"><div class="codebar"><span>QuotationResource.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>'can' =&gt; [
     'update' =&gt; $request-&gt;user()-&gt;can('update', $this-&gt;resource),
-],</code></pre></div><div class="block"><div class="bar"><span>Vue</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;button v-if="quotation.can.update"&gt;تعديل العرض&lt;/button&gt;</code></pre></div><p>إخفاء الزر يوضّح للمستخدم ما يستطيع فعله. يبقى التحقق في مسار التعديل ضروريًا لأن تطبيقات الهاتف والمتصفح تستطيع إرسال الطلب مباشرة.</p></details></div></section><section id="tests"><h2>اختبر مستخدمَين بالدور نفسه</h2><p>أنشئ عرضًا لسارة وآخر لعمر. سجّل الدخول باسم سارة ثم افحص التفاصيل والقائمة وعدد النتائج. يفترض الاختبار وجود <bdi>Quotation Factory</bdi> واستخدام <code>RefreshDatabase</code> وقيمة <code>id</code> في المورد.</p><details><summary>عرض اختبار Pest</summary><div class="block"><div class="bar"><span>tests/Feature/QuotationAccessTest.php</span><button type="button" class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Models\Quotation;
+],</code></pre></div><div class="code"><div class="codebar"><span>Vue</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>&lt;button v-if="quotation.can.update"&gt;تعديل العرض&lt;/button&gt;</code></pre></div><p>إخفاء الزر يوضّح للمستخدم ما يستطيع فعله. يبقى التحقق في مسار التعديل ضروريًا لأن تطبيقات الهاتف والمتصفح تستطيع إرسال الطلب مباشرة.</p></details></div></section><section id="tests"><h2>اختبر مستخدمَين بالدور نفسه</h2><p>أنشئ عرضًا لسارة وآخر لعمر. سجّل الدخول باسم سارة ثم افحص التفاصيل والقائمة وعدد النتائج. يفترض الاختبار وجود <bdi>Quotation Factory</bdi> واستخدام <code>RefreshDatabase</code> وقيمة <code>id</code> في المورد.</p><details><summary>عرض اختبار Pest</summary><div class="code"><div class="codebar"><span>tests/Feature/QuotationAccessTest.php</span><button class="copy" aria-label="نسخ الشيفرة">نسخ</button></div><pre><code>use App\Models\Quotation;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Laravel\Sanctum\Sanctum;
@@ -180,7 +261,17 @@ it('limits a customer to their own quotes', function () {
         -&gt;assertJsonCount(1, 'data')
         -&gt;assertJsonPath('data.0.id', $mine-&gt;id)
         -&gt;assertJsonPath('meta.total', 1);
-});</code></pre></div></details><p class="note">أضف حالة زائر تتوقع فيها <code>401</code>، وحالة موظف يستطيع قراءة العرضين، وحالة حساب مصادَق عليه دون صلاحيات يتلقى <code>403</code>. في تطبيق الشركاء أضف اختبارًا لموظفين من مؤسستين مختلفتين.</p></section></article></div></main><footer id="docs" class="foot"><h2>المراجع الرسمية</h2><nav aria-label="المراجع"><a href="https://laravel.com/framework/docs/authentication">المصادقة في Laravel</a><a href="https://laravel.com/framework/docs/authorization">البوابات والسياسات</a><a href="https://spatie.be/docs/laravel-permission/v8/introduction">دليل Spatie v8</a><a href="https://spatie.be/docs/laravel-permission/v8/installation-laravel">إعداد الحزمة</a></nav></footer></div>
+});</code></pre></div></details><p class="note">أضف حالة زائر تتوقع فيها <code>401</code>، وحالة موظف يستطيع قراءة العرضين، وحالة حساب مصادَق عليه دون صلاحيات يتلقى <code>403</code>. في تطبيق الشركاء أضف اختبارًا لموظفين من مؤسستين مختلفتين.</p></section>
+<section id="docs"><h2>المراجع الرسمية</h2><ul><li><a href="https://laravel.com/framework/docs/authentication">المصادقة في Laravel</a></li><li><a href="https://laravel.com/framework/docs/authorization">البوابات والسياسات</a></li><li><a href="https://spatie.be/docs/laravel-permission/v8/introduction">دليل Spatie v8</a></li><li><a href="https://spatie.be/docs/laravel-permission/v8/installation-laravel">إعداد الحزمة</a></li></ul>
+<p>للتطبيق نفسه بالإنجليزية، راجع درس <a href="laravel-roles-permissions.html" lang="en">Laravel Roles &amp; Permissions</a>، ولقواعد المسودة والإرسال راجع <a href="laravel-quote-ownership-ar.html">ملكية عروض الأسعار وحالتها</a>.</p></section>
+<nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="index.html">→ كل الدروس</a></nav>
+  </article>
+</div>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-stone-500">دورة Laravel · دروس بالعربية والإنجليزية</div>
+</footer>
+<script src="assets/site.js" defer></script>
 <script>
 const actors = {
   sara: {id: 10, role: 'customer'}, omar: {id: 20, role: 'customer'},
@@ -209,7 +300,9 @@ const actorSelect = document.getElementById('actor');
 const actionSelect = document.getElementById('action');
 function renderDecision() {
   const [status, reason] = decide(actors[actorSelect.value], actionSelect.value);
-  document.getElementById('result').classList.toggle('deny', status >= 400);
+  const box = document.getElementById('result');
+  box.classList.toggle('border-emerald-600', status < 400);
+  box.classList.toggle('border-red-600', status >= 400);
   document.getElementById('status').textContent = {200:'200 OK',201:'201 Created',401:'401 Unauthorized',403:'403 Forbidden'}[status];
   document.getElementById('verdict').textContent = status === 401 ? 'تسجيل الدخول مطلوب' : status === 403 ? 'الوصول مرفوض' : 'الوصول مسموح';
   document.getElementById('why').textContent = reason;
@@ -217,30 +310,18 @@ function renderDecision() {
 actorSelect.addEventListener('change', renderDecision);
 actionSelect.addEventListener('change', renderDecision);
 renderDecision();
-document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
-  const node = button.closest('.block').querySelector('code');
-  try {
-    await navigator.clipboard.writeText(node.textContent);
-    button.textContent = 'تم النسخ';
-  } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    selection.removeAllRanges(); selection.addRange(range);
-    button.textContent = 'النص محدّد للنسخ';
-  }
-  setTimeout(() => button.textContent = 'نسخ', 2200);
-}));
 const links = Array.from(document.querySelectorAll('#toc a'));
 function highlightSection() {
-  const current = links.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < 150).pop() || links[0];
-  const active = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3 ? links[links.length - 1] : current;
+  const current = links.filter((link) => document.querySelector(link.hash).getBoundingClientRect().top < 150).pop() || links[0];
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+  const active = atEnd ? links[links.length - 1] : current;
   for (const link of links) {
-    link.classList.toggle('active', link === active);
-    if (link === active) link.setAttribute('aria-current','location');
+    if (link === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
-window.addEventListener('scroll', highlightSection, {passive:true});
+window.addEventListener('scroll', highlightSection, { passive: true });
 highlightSection();
-</script></body></html>
+</script>
+</body>
+</html>
