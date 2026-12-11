@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Mind Map &amp; Atlas · Laravel Course</title>
+<meta name="description" content="Every page of the Laravel 13 documentation on one interactive mind map, plus a searchable atlas with a one-line summary and key topics for each page.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Mind map motion: nodes pop in, pages rise in, links draw themselves. */
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  --animate-rise: rise 0.3s ease-out backwards;
+  --animate-draw: draw 0.5s ease-out backwards;
+  @keyframes pop { from { opacity: 0; scale: 0.85; } }
+  @keyframes rise { from { opacity: 0; translate: 0 6px; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { @apply bg-stone-50 text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200; }
+  :focus-visible { @apply outline-3 outline-offset-4 outline-orange-500; }
+  code, bdi[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+  [hidden] { display: none !important; }
+}
+@layer components {
+  .lesson { @apply leading-relaxed; }
+  .lesson section { @apply mt-12; }
+  .lesson h2 { @apply mb-3 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lesson h3 { @apply mt-6 mb-2 text-lg font-semibold text-stone-900 dark:text-white; }
+  .lesson p { @apply my-4; }
+  .lesson a { @apply text-red-700 underline-offset-2 hover:underline dark:text-red-400; }
+  .lesson ol { @apply my-4 list-decimal space-y-1.5 ps-6; }
+  .lesson ul { @apply my-4 list-disc space-y-1.5 ps-6; }
+  .lesson blockquote { @apply my-5 border-s-4 border-stone-300 ps-4 text-stone-600 italic dark:border-stone-700 dark:text-stone-400; }
+  .lesson :not(pre) > code { @apply rounded bg-stone-200/70 px-1 py-0.5 font-mono text-[0.875em] break-words dark:bg-stone-800; }
+  .lesson details { @apply my-3 rounded-xl border border-stone-200 bg-white px-4 dark:border-stone-800 dark:bg-stone-900; }
+  .lesson summary { @apply cursor-pointer py-3 font-semibold; }
+  .lesson details[open] > summary { @apply mb-1 border-b border-stone-200 dark:border-stone-800; }
+  .code { @apply my-5 overflow-hidden rounded-xl bg-stone-900 text-stone-100 ring-1 ring-stone-800; direction: ltr; }
+  .codebar { @apply flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 font-mono text-xs text-stone-400; }
+  .copy { @apply cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-sans text-xs text-stone-200 hover:bg-white/10; }
+  .code pre { @apply overflow-x-auto p-4 font-mono text-sm leading-6; }
+  .tablewrap { @apply my-5 overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900; }
+  .tablewrap table { @apply w-full border-collapse text-sm; }
+  .tablewrap th { @apply bg-stone-100 px-4 py-2.5 text-start font-semibold dark:bg-stone-800; }
+  .tablewrap td { @apply border-t border-stone-200 px-4 py-2.5 align-top dark:border-stone-800; }
+  .note { @apply my-5 rounded-e-lg border-s-4 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100; }
+
+  /* One colour per documentation section, shared by the map and the atlas. */
+  .s0 { --c: #57534e; } .s1 { --c: #b91c1c; } .s2 { --c: #c2410c; } .s3 { --c: #b45309; }
+  .s4 { --c: #4d7c0f; } .s5 { --c: #047857; } .s6 { --c: #0e7490; } .s7 { --c: #1d4ed8; }
+  .s8 { --c: #6d28d9; } .s9 { --c: #a21caf; } .s10 { --c: #be185d; }
+  @media (prefers-color-scheme: dark) {
+    .s0 { --c: #a8a29e; } .s1 { --c: #f87171; } .s2 { --c: #fb923c; } .s3 { --c: #fbbf24; }
+    .s4 { --c: #a3e635; } .s5 { --c: #34d399; } .s6 { --c: #22d3ee; } .s7 { --c: #60a5fa; }
+    .s8 { --c: #a78bfa; } .s9 { --c: #e879f9; } .s10 { --c: #f472b6; }
+  }
+
+  .h2 { @apply text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-white; }
+  .lead { @apply mt-2 max-w-2xl text-stone-600 dark:text-stone-400; }
+  .btn { @apply inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 hover:border-stone-400 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800; }
+  .btn-primary { @apply inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500; }
+  .topics { @apply mt-3 flex flex-wrap gap-1.5; }
+  .topics li { @apply rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-600 dark:bg-stone-800 dark:text-stone-400; }
+  .dot { @apply inline-block size-2 shrink-0 rounded-full; background: var(--c); }
+
+  /* Mind map: real buttons positioned by script, joined by SVG curves. */
+  .mm { @apply relative; }
+  .mm svg { @apply pointer-events-none absolute inset-0; }
+  .mm path { fill: none; stroke: var(--c, #a8a29e); stroke-width: 1.25; stroke-linecap: round; opacity: 0.6; }
+  .mm path.bough { stroke-width: 2.5; opacity: 0.85; }
+  .mm-root { @apply absolute flex flex-col items-center justify-center rounded-2xl bg-stone-900 text-center leading-tight font-bold text-white shadow-md dark:bg-stone-800 dark:ring-1 dark:ring-stone-700; }
+  .mm-root small { @apply font-mono text-xs font-normal text-orange-300; }
+  .mm.is-stack .mm-root { @apply flex-row gap-2 rounded-xl; }
+  .mm-sec { @apply absolute flex h-10 cursor-pointer items-center justify-between gap-2 rounded-full border-2 bg-white px-3 text-[13px] font-semibold whitespace-nowrap text-stone-900 dark:bg-stone-900 dark:text-white; border-color: var(--c); }
+  .mm-sec:hover, .mm-sec[aria-expanded="true"] { box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--c) 14%, transparent); }
+  .mm-count { @apply rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none font-medium text-white dark:text-stone-950; background: var(--c); }
+  .mm-leaf { @apply absolute flex h-[26px] cursor-pointer items-center gap-2 rounded-md px-1 text-[13px] whitespace-nowrap text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800; }
+  .mm-leaf::before { content: ""; @apply size-2 shrink-0 rounded-full; background: var(--c); }
+  .mm-leaf.is-left { @apply flex-row-reverse; }
+  .mm-leaf[aria-pressed="true"] { @apply font-semibold text-stone-950 dark:text-white; box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--c) 18%, transparent), 0 0 0 1.5px var(--c); }
+  .mm-leaf:focus-visible, .mm-sec:focus-visible { outline-offset: 1px; }
+  .mm .is-dim { opacity: 0.32; }
+  .mm-root, .mm-sec { @apply animate-pop motion-reduce:animate-none; }
+  .mm-leaf { @apply animate-rise motion-reduce:animate-none; }
+  .mm path.is-new { stroke-dasharray: 1; @apply animate-draw motion-reduce:animate-none; }
+  /* Arabic labels read better in the text face than in the monospace one. */
+  :is(.stop-no, .region-count, .mm-root small):lang(ar) { @apply font-sans; }
+
+  /* Request route */
+  .stop { @apply rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900; }
+  .stop-no { @apply font-mono text-xs text-red-700 dark:text-red-400; }
+  .stop h3 { @apply mt-1 font-semibold text-stone-900 dark:text-white; }
+  .stop p { @apply mt-1 text-sm text-stone-600 dark:text-stone-400; }
+  .stop ul { @apply mt-3 flex flex-wrap gap-1.5; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-stone-700 hover:border-stone-400 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-stone-500; }
+
+  /* Atlas */
+  .region { @apply mt-10; }
+  .region-head { @apply flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 pb-2; border-color: var(--c); }
+  .region-no { @apply font-mono text-sm font-semibold; color: var(--c); }
+  .region-head h3 { @apply text-xl font-bold text-stone-900 dark:text-white; }
+  .region-head p { @apply text-sm text-stone-600 dark:text-stone-400; }
+  .region-en { @apply ms-1 text-sm font-normal text-stone-500; }
+  .region-count { @apply ms-auto font-mono text-xs text-stone-500; }
+  .region-grid { @apply mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3; }
+  .entry { @apply rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900; }
+  .entry:target { box-shadow: 0 0 0 2px var(--c); }
+  .entry h4 { @apply font-semibold text-stone-900 dark:text-white; }
+  .entry h4 a { @apply underline-offset-2 hover:underline; }
+  .entry h4 a:hover { color: var(--c); }
+  .entry-slug { @apply mt-0.5 font-mono text-xs text-stone-500; }
+  .entry-desc { @apply mt-2 text-sm text-stone-600 dark:text-stone-400; }
+}
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-stone-900">Skip to content</a>
+<header class="border-b border-stone-200 dark:border-stone-800">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+    <a href="../../index.html" class="flex items-center gap-3 text-lg font-bold">
+      <span class="grid size-9 place-items-center rounded-lg bg-stone-900 font-mono text-orange-300 dark:bg-stone-800" dir="ltr" aria-hidden="true">&lt;/&gt;</span>Laravel Course
+    </a>
+    <nav class="flex items-center gap-5 text-sm text-stone-600 dark:text-stone-400">
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="../../index.html#lessons">Lessons</a>
+      <a class="hover:text-red-700 dark:hover:text-red-400" href="../ar/mind-map-atlas.html" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="mx-auto max-w-6xl px-4 py-12">
+<article lang="en" dir="ltr">
+
+  <section class="rounded-3xl bg-stone-900 px-6 py-10 text-stone-50 sm:px-12 sm:py-12">
+    <p class="font-mono text-sm text-orange-200">Reference · Laravel 13.x</p>
+    <h1 class="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">Laravel Mind Map &amp; Atlas</h1>
+    <p class="mt-4 max-w-2xl text-lg text-stone-300">Every page of the official Laravel documentation in one place. Use the mind map to see how the framework is organised, then look up any page in the atlas for a one-line summary and its key topics.</p>
+    <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+      <div><dt class="text-sm text-stone-400">Sections</dt><dd class="font-mono text-3xl font-semibold" id="stat-sections">11</dd></div>
+      <div><dt class="text-sm text-stone-400">Pages</dt><dd class="font-mono text-3xl font-semibold" id="stat-pages">105</dd></div>
+      <div><dt class="text-sm text-stone-400">Source</dt><dd class="mt-1.5"><a class="font-semibold text-orange-200 underline underline-offset-4 hover:text-white" href="https://laravel.com/php/docs" target="_blank" rel="noopener">laravel.com/php/docs <span aria-hidden="true">↗</span></a></dd></div>
+    </dl>
+  </section>
+
+  <noscript><p class="note">This page builds the map and the atlas with JavaScript. With scripts turned off, read the documentation directly at <a class="underline" href="https://laravel.com/php/docs">laravel.com/php/docs</a>.</p></noscript>
+
+  <div class="sticky top-0 z-20 -mx-4 mt-8 border-b border-stone-200 bg-stone-50/90 px-4 py-3 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <label class="sr-only" for="q">Search the documentation pages</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search: queue, policy, vector" class="min-w-0 flex-1 basis-64 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 dark:border-stone-700 dark:bg-stone-900 dark:text-white">
+      <p id="status" class="font-mono text-xs text-stone-500" role="status"></p>
+      <nav class="flex gap-4 text-sm font-medium text-stone-600 dark:text-stone-400" aria-label="On this page">
+        <a class="hover:text-red-700 dark:hover:text-red-400" href="#mind-map">Mind map</a>
+        <a class="hover:text-red-700 dark:hover:text-red-400" href="#route">Request route</a>
+        <a class="hover:text-red-700 dark:hover:text-red-400" href="#atlas-top">Atlas</a>
+      </nav>
+    </div>
+  </div>
+
+  <section id="mind-map" class="mt-10">
+    <h2 class="h2">Mind map</h2>
+    <p class="lead">The documentation has eleven branches. Select a branch to open or close it, and select a page to see what it covers.</p>
+    <div class="mt-6 rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-4 py-3 dark:border-stone-800">
+        <p class="text-sm text-stone-500">Branches follow the order of the documentation sidebar.</p>
+        <div class="flex gap-2">
+          <button type="button" class="btn" id="expand-all">Open all</button>
+          <button type="button" class="btn" id="collapse-all">Close all</button>
+        </div>
+      </div>
+      <div class="p-4"><div id="map" class="mm"></div></div>
+      <div id="detail" class="sticky bottom-0 z-10 rounded-b-2xl border-t border-stone-200 bg-white/95 px-4 py-4 backdrop-blur dark:border-stone-800 dark:bg-stone-900/95" aria-live="polite">
+        <p id="detail-empty" class="text-sm text-stone-500">No page selected yet.</p>
+        <div id="detail-body" hidden>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p id="d-sec" class="flex items-center gap-2 text-xs font-semibold tracking-wider text-stone-500 uppercase"></p>
+              <h3 id="d-title" class="mt-1 text-lg font-bold text-stone-900 dark:text-white"></h3>
+            </div>
+            <button type="button" class="btn" id="d-close" aria-label="Clear the selected page">Close</button>
+          </div>
+          <p id="d-desc" class="mt-1 max-w-3xl text-sm text-stone-600 dark:text-stone-400"></p>
+          <ul id="d-topics" class="topics"></ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a id="d-docs" class="btn-primary" target="_blank" rel="noopener">Read the docs <span aria-hidden="true">↗</span></a>
+            <a id="d-atlas" class="btn" data-jump>Find in the atlas <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="route" class="mt-16">
+    <h2 class="h2">Follow one request across the map</h2>
+    <p class="lead">A single HTTP request visits most of the core branches. Each stop lists the pages that explain it; select one to jump to its atlas entry.</p>
+    <ol id="journey" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ol>
+  </section>
+
+  <section id="atlas-top" class="mt-16">
+    <h2 class="h2">Atlas</h2>
+    <p class="lead">All pages, grouped by section. Each title opens the official documentation page for Laravel 13.x.</p>
+    <nav id="regions" class="mt-5 flex flex-wrap gap-2" aria-label="Atlas sections"></nav>
+    <p id="atlas-empty" class="note" hidden>No pages match your search. Try a shorter word, or clear the search box.</p>
+    <div id="atlas"></div>
+  </section>
+
+  <nav class="mt-14 border-t border-stone-200 pt-6 dark:border-stone-800"><a class="font-semibold text-red-700 hover:underline dark:text-red-400" href="../../index.html">← All lessons</a></nav>
+</article>
+</main>
+<footer class="border-t border-stone-200 dark:border-stone-800">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-stone-500">Laravel Course · Lessons in English and Arabic</div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/mind-map-atlas.js" defer></script>
+</body>
+</html>
